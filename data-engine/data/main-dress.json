@@ -1,0 +1,375 @@
+{
+ "note": "Main dress marks and house seeded channels for the style baskets. Written only by hand from house verified evidence (see each source line); the engine reads it on every run. The radar candidates file is rewritten by the sweeps and lost these records three times in one evening, so the seeded channels live here: the engine injects any whose id no pool already carries, and stamps the marks onto whichever pool record won.",
+ "marks": {
+  "UCZdEh7toy6ifuHmPoIIXUAQ": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCZiIcUeoKMHbw5kB6xf-4yw": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCMqcyJVNcV2L6vhk79m9wCg": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCHAHblMJOcoSE1cBlIsCzEA": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCNaHxwBlYKOSPkMkC-tze9A": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCEzrcp8suDtbpeD-UOkB6Uw": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UC6wH9uHrlc71wC9y4YQai9w": {
+   "dress": "bodycam led documentary",
+   "source": "house verified dec 4: yt-dlp latest 8 average 184,287 views, every video police bodycam"
+  },
+  "UCyVDZzuRMWcn3wbaBOrcgXA": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCWMOGlWXSuOCD2eAHL_uPCw": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCGPQI07vvkGN0mi4HYZnwJg": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCUxcj29E_xzwt8DbJJxyhuQ": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCSxXs1OCwRtXo4LldPk2EOQ": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCIsS7eRWfSSxg6zA4uQ5HgQ": {
+   "dress": "bodycam led documentary",
+   "source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  "UCnJ1CnZ3ECavmLhwvigHy6w": {
+   "dress": "bodycam led documentary",
+   "source": "house verified dec 4: yt-dlp latest 8 average 22,450 views, police bodycam"
+  },
+  "UC6sSJ_Mm8F6jT53MckuOkOQ": {
+   "dress": "bodycam led documentary",
+   "source": "house style inventory dec 4: bodycam led true crime, on the radar pile"
+  },
+  "UCTK2986C8O0q-payPUtNFSQ": {
+   "dress": "ai narrated documentary",
+   "source": "house style inventory dec 4: house verified, health 10.8, ai narrated documentary"
+  },
+  "UCQJgSVcwIyWiBu3gsw2IK5Q": {
+   "dress": "ai narrated documentary",
+   "source": "house verified dec 4: yt-dlp, image led ai narrated true crime, 15 videos"
+  }
+ },
+ "channels": [
+  {
+   "channel_id": "UCZdEh7toy6ifuHmPoIIXUAQ",
+   "name": "PATROL WATCH",
+   "url": "https://youtube.com/channel/UCZdEh7toy6ifuHmPoIIXUAQ",
+   "source": "radar",
+   "subscribers": 6090,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "KQzc5d02AZg",
+     "title": "Substitute Teacher Has NO CLUE Her Secret Student Meetings Will End In HANDCUFFS",
+     "views": 455281
+    }
+   ],
+   "video_count": null,
+   "avg_override": 49773,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCZiIcUeoKMHbw5kB6xf-4yw",
+   "name": "VigilantCam",
+   "url": "https://youtube.com/channel/UCZiIcUeoKMHbw5kB6xf-4yw",
+   "source": "radar",
+   "subscribers": 89200,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "C2sBKP4ZmmQ",
+     "title": "This is What an Amazon Fake Cop Looks Like... (Until He Gets Cuffed)!",
+     "views": 456935
+    }
+   ],
+   "video_count": null,
+   "avg_override": 227684,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCMqcyJVNcV2L6vhk79m9wCg",
+   "name": "Detective Brad",
+   "url": "https://youtube.com/channel/UCMqcyJVNcV2L6vhk79m9wCg",
+   "source": "radar",
+   "subscribers": 15300,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "PbFGToNKypE",
+     "title": "Entitled Off Duty Cop Meets No Nonsense Florida Cop l Airport Bodycam Analysis",
+     "views": 558415
+    }
+   ],
+   "video_count": null,
+   "avg_override": 126071,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCHAHblMJOcoSE1cBlIsCzEA",
+   "name": "Mr Eye Sight",
+   "url": "https://youtube.com/channel/UCHAHblMJOcoSE1cBlIsCzEA",
+   "source": "radar",
+   "subscribers": 3880,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "Qe-kSUifjRs",
+     "title": "Policia No Sabia Que Iba a Ser EMBOSCADO",
+     "views": 113639
+    }
+   ],
+   "video_count": null,
+   "avg_override": 18252,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCNaHxwBlYKOSPkMkC-tze9A",
+   "name": "REDACTED CAM",
+   "url": "https://youtube.com/channel/UCNaHxwBlYKOSPkMkC-tze9A",
+   "source": "radar",
+   "subscribers": 62200,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "oj8zvIoQROQ",
+     "title": "Detective Leaves the Interview After He Realizes the Killer Is Insane",
+     "views": 325188
+    }
+   ],
+   "video_count": null,
+   "avg_override": 164670,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCEzrcp8suDtbpeD-UOkB6Uw",
+   "name": "Only Interrogations",
+   "url": "https://youtube.com/channel/UCEzrcp8suDtbpeD-UOkB6Uw",
+   "source": "radar",
+   "subscribers": 14100,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "FZyGadFX2QE",
+     "title": "Idiot Killer Thinks He's Helping The Police, Gets Mad When They Won't Let Him Leave",
+     "views": 246945
+    }
+   ],
+   "video_count": null,
+   "avg_override": 32323,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UC6wH9uHrlc71wC9y4YQai9w",
+   "name": "RawCam Files",
+   "url": "https://youtube.com/channel/UC6wH9uHrlc71wC9y4YQai9w",
+   "source": "radar",
+   "subscribers": 7670,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "HAaDiKNb3-Q",
+     "title": "Traffic Stop Ends 4-Year FBI Murder Manhunt",
+     "views": 212888
+    }
+   ],
+   "video_count": null,
+   "avg_override": 184287,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "house verified dec 4: yt-dlp latest 8 average 184,287 views, every video police bodycam"
+  },
+  {
+   "channel_id": "UCyVDZzuRMWcn3wbaBOrcgXA",
+   "name": "Body Cam Tube",
+   "url": "https://youtube.com/channel/UCyVDZzuRMWcn3wbaBOrcgXA",
+   "source": "radar",
+   "subscribers": 47800,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "fuAYd79I2Lg",
+     "title": "Police Surprise AutoZone Thief in the Act, Doesn't End Well",
+     "views": 296345
+    }
+   ],
+   "video_count": null,
+   "avg_override": 229609,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCWMOGlWXSuOCD2eAHL_uPCw",
+   "name": "GAU Bodycam",
+   "url": "https://youtube.com/channel/UCWMOGlWXSuOCD2eAHL_uPCw",
+   "source": "radar",
+   "subscribers": 3710,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "V1Hy8coo5EM",
+     "title": "Police Chief Arrested on Vacation as His Wife Finds Out",
+     "views": 191461
+    }
+   ],
+   "video_count": null,
+   "avg_override": 37655,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCGPQI07vvkGN0mi4HYZnwJg",
+   "name": "AllAboutCrime",
+   "url": "https://youtube.com/channel/UCGPQI07vvkGN0mi4HYZnwJg",
+   "source": "radar",
+   "subscribers": 37400,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "Z_WTmKN1w1E",
+     "title": "Police Surprise Newly Hired Teacher After Coworker Secretly Call 911",
+     "views": 432123
+    }
+   ],
+   "video_count": null,
+   "avg_override": 82759,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCUxcj29E_xzwt8DbJJxyhuQ",
+   "name": "Trial Cam Network",
+   "url": "https://youtube.com/channel/UCUxcj29E_xzwt8DbJJxyhuQ",
+   "source": "radar",
+   "subscribers": 5200,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "do8oJDfA5Zk",
+     "title": "Sergeant Gets Caught in His Own Lie \u2014 Case Dismissed",
+     "views": 196134
+    }
+   ],
+   "video_count": null,
+   "avg_override": 50209,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCSxXs1OCwRtXo4LldPk2EOQ",
+   "name": "Judge Elias",
+   "url": "https://youtube.com/channel/UCSxXs1OCwRtXo4LldPk2EOQ",
+   "source": "radar",
+   "subscribers": 3890,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "sMCLhadk7pg",
+     "title": "Cop CAUGHT Lying \u2014 Attorney EXPOSES Him in Zoom Court!",
+     "views": 146183
+    }
+   ],
+   "video_count": null,
+   "avg_override": 31071,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCIsS7eRWfSSxg6zA4uQ5HgQ",
+   "name": "MrHaos",
+   "url": "https://youtube.com/channel/UCIsS7eRWfSSxg6zA4uQ5HgQ",
+   "source": "radar",
+   "subscribers": 23400,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "pbz7a-w-Hcw",
+     "title": "When Criminals Are Smarter Than The Police...",
+     "views": 2568804
+    }
+   ],
+   "video_count": null,
+   "avg_override": 1625384,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "nexlev bodycam sweep dec 4: the channel surfaced on its police bodycam videos"
+  },
+  {
+   "channel_id": "UCnJ1CnZ3ECavmLhwvigHy6w",
+   "name": "Right to Remain",
+   "url": "https://youtube.com/channel/UCnJ1CnZ3ECavmLhwvigHy6w",
+   "source": "radar",
+   "subscribers": 2020,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "vuaAcganU3Q",
+     "title": "Police Put Couple in the Same Back Seat on Purpose, Then Listen",
+     "views": 309558
+    }
+   ],
+   "video_count": null,
+   "avg_override": 22450,
+   "found_by": "bodycam documentary nexlev sweep dec 4",
+   "main_dress": "bodycam led documentary",
+   "main_dress_source": "house verified dec 4: yt-dlp latest 8 average 22,450 views, police bodycam"
+  },
+  {
+   "channel_id": "UCQJgSVcwIyWiBu3gsw2IK5Q",
+   "name": "Mr. Silence",
+   "url": "https://youtube.com/channel/UCQJgSVcwIyWiBu3gsw2IK5Q",
+   "source": "radar",
+   "subscribers": 3980,
+   "category": "True Crime & Mystery",
+   "videos": [
+    {
+     "id": "mDtdX9vr06Q",
+     "title": "74-Year-Old Serial Killer Has No Idea The Woman At His Door Is With Police",
+     "views": 383000
+    }
+   ],
+   "video_count": null,
+   "avg_override": 97700,
+   "found_by": "ai narrated documentary house verification dec 4",
+   "main_dress": "ai narrated documentary",
+   "main_dress_source": "house verified dec 4: yt-dlp, image led ai narrated true crime, 15 videos"
+  }
+ ]
+}

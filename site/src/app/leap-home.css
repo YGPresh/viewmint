@@ -1,0 +1,1730 @@
+/* ============================================================
+   ViewMint 10X Visual Leap · Homepage (Dec 3, 2026)
+   Scoped to the homepage only: every selector is prefixed
+   with .leap-home, the class on this page's <main>. Surfaces
+   gain depth, numbers lead, the hero becomes the product and
+   the movement tape learns to move as a ticker. Data, logic
+   and words are untouched; this sheet is presentation only.
+   ============================================================ */
+
+@keyframes leapRise {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes leapTicker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Section spacing rises inside the leap scope only. */
+.leap-home .section {
+  margin-top: 56px;
+}
+
+.leap-home .section-lg {
+  margin-top: 56px;
+}
+
+.leap-home .section:first-of-type {
+  margin-top: 0;
+}
+
+/* ---------- Hero ---------- */
+
+.leap-home .leap-hero {
+  position: relative;
+  min-width: 0;
+}
+
+.leap-home .hero-panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.22fr);
+  gap: 28px;
+  align-items: center;
+  margin-top: 28px;
+  padding: 26px;
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  animation: leapRise 0.55s ease backwards;
+}
+
+.leap-home .hero-panel::before {
+  content: "";
+  position: absolute;
+  inset: -46px -30px;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(560px 300px at 82% 0%, rgba(16, 185, 129, 0.13), transparent 65%),
+    radial-gradient(720px 380px at 18% 110%, rgba(16, 185, 129, 0.19), transparent 65%);
+  animation: leapGlowDrift 16s ease-in-out infinite alternate;
+  will-change: transform, opacity;
+}
+
+.leap-home .hero-panel-solo {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.leap-home .hero-body {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.leap-home .hero-media {
+  order: 2;
+  position: relative;
+  min-width: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.leap-home .hero-media .mover-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.leap-home .hero-media-link {
+  display: block;
+}
+
+.leap-home .hero-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent, rgba(7, 10, 14, 0.72));
+}
+
+.leap-home .hero-media-chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  background: rgba(7, 10, 14, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 5px 11px;
+  max-width: calc(100% - 24px);
+}
+
+.leap-home .hero-media-line {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  margin: 0;
+  font-size: 13.5px;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(7, 10, 14, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  padding: 8px 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.leap-home .hero-name {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+}
+
+.leap-home .hero-name .row-avatar,
+.leap-home .hero-name .avatar-fallback {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.55);
+}
+
+.leap-home .hero-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.2;
+  min-width: 0;
+}
+
+.leap-home .hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 30px;
+  padding: 16px 18px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 14px;
+  box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.leap-home .hero-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.leap-home .hero-stat-v {
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.5px;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.leap-home .hero-stat-lead .hero-stat-v {
+  font-size: 54px;
+  letter-spacing: -1px;
+  color: var(--accent-bright);
+}
+
+.leap-home .hero-stat-k {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.leap-home .hero-spark {
+  width: 100%;
+  min-width: 0;
+}
+
+.leap-home .hero-spark svg {
+  display: block;
+  width: 100%;
+}
+
+.leap-home .hero-actions {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.leap-home .hero-actions .cta {
+  padding: 15px 26px;
+  font-size: 16px;
+  border-radius: 12px;
+}
+
+.leap-home .hero-actions .ghost {
+  padding: 14px 22px;
+  font-size: 15px;
+  border-radius: 12px;
+}
+
+/* ---------- Movement ticker ---------- */
+
+.leap-home .tape-ticker {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  margin-top: 26px;
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  min-width: 0;
+}
+
+.leap-home .ticker-label {
+  position: relative;
+  z-index: 2;
+  flex: none;
+  display: flex;
+  align-items: center;
+  padding: 10px 14px;
+  background: #0c1219;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+
+.leap-home .ticker-label::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  right: -30px;
+  width: 30px;
+  pointer-events: none;
+  background: linear-gradient(90deg, #0c1219, transparent);
+}
+
+.leap-home .ticker-viewport {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.leap-home .ticker-track {
+  display: flex;
+  width: max-content;
+  animation: leapTicker 45s linear infinite;
+}
+
+.leap-home .tape-ticker:hover .ticker-track,
+.leap-home .tape-ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+.leap-home .ticker-list {
+  display: flex;
+  align-items: center;
+  flex: none;
+}
+
+.leap-home .ticker-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 20px;
+  white-space: nowrap;
+  font-size: 13.5px;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.leap-home .ticker-item-name {
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.leap-home .ticker-item-title {
+  white-space: nowrap;
+}
+
+.leap-home .ticker-item-gain {
+  font-weight: 800;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+
+.leap-home .ticker-item-nocount {
+  color: var(--muted);
+}
+
+.leap-home .ticker-item-time {
+  color: var(--faint);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* ---------- Indexes strip ---------- */
+
+.leap-home .indexes-rail {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.leap-home .index-card {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 14px 16px;
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.leap-home .index-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.leap-home .index-card-name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.leap-home .index-card-value {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1.15;
+}
+
+.leap-home .index-card-move {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.leap-home .index-card-move.up {
+  color: var(--accent-bright);
+}
+
+.leap-home .index-card-move.down {
+  color: #f0766b;
+}
+
+/* ---------- Top Movers ---------- */
+
+.leap-home .movers {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 16px;
+}
+
+.leap-home .mover-card {
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+  animation: leapRise 0.55s ease backwards;
+}
+
+.leap-home .mover-card:nth-child(2) {
+  animation-delay: 0.06s;
+}
+
+.leap-home .mover-card:nth-child(3) {
+  animation-delay: 0.12s;
+}
+
+.leap-home .mover-card:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+.leap-home .mover-card:nth-child(5) {
+  animation-delay: 0.24s;
+}
+
+.leap-home .mover-card:nth-child(6) {
+  animation-delay: 0.3s;
+}
+
+.leap-home .mover-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(16, 185, 129, 0.45);
+}
+
+.leap-home .mover-name {
+  font-size: 16px;
+}
+
+.leap-home .mover-gain {
+  font-size: 26px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Latest movement tape ---------- */
+
+.leap-home .tape {
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+}
+
+.leap-home .tape-row {
+  transition: background 0.15s ease;
+}
+
+.leap-home .tape-row:hover {
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.leap-home .tape-gain {
+  font-size: 19px;
+}
+
+/* ---------- Proof band ---------- */
+
+.leap-home .proof-band .stat-band {
+  border: 0;
+  background: transparent;
+  overflow: visible;
+  gap: 14px;
+}
+
+.leap-home .proof-band .band-cell {
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  padding: 20px;
+}
+
+.leap-home .proof-band .band-v {
+  font-size: 38px;
+  letter-spacing: -0.5px;
+}
+
+/* ---------- The Index ---------- */
+
+.leap-home .controls .tab {
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+
+.leap-home .rows {
+  border-top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.leap-home .rows .row.channel-row {
+  background: linear-gradient(180deg, rgba(22, 32, 44, 0.72), rgba(12, 18, 25, 0.72));
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.leap-home .rows .row.channel-row:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.4);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 14px 30px rgba(0, 0, 0, 0.42),
+    0 0 0 1px rgba(16, 185, 129, 0.3);
+}
+
+.leap-home .channel-row .healthmark-num {
+  font-size: 19px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.leap-home .channel-row .move-chip {
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Creator doors ---------- */
+
+.leap-home .intake-door {
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.leap-home .intake-door:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 48px rgba(0, 0, 0, 0.5),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(16, 185, 129, 0.45);
+}
+
+/* ---------- Phone ---------- */
+
+@media (max-width: 760px) {
+  .leap-home .section {
+    margin-top: 40px;
+  }
+
+  .leap-home .section-lg {
+    margin-top: 40px;
+  }
+
+  .leap-home .hero-panel {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 18px;
+  }
+
+  .leap-home .hero-media {
+    order: 1;
+  }
+
+  /* Index road shortening (Dec 3, 2026): the hero ends sooner
+     on a phone. The thumbnail takes a wider, shorter crop, the
+     avatar steps down to 48px (the size arrives as an inline
+     style, so the override must be explicit), the hero numbers
+     drop one notch, and the body's gaps and the stats tray
+     tighten, so the Index board's first rows land inside the
+     first screen and a half. Desktop keeps the hero as it was. */
+  .leap-home .hero-media .mover-thumb {
+    aspect-ratio: 21 / 9;
+  }
+
+  .leap-home .hero-body {
+    order: 2;
+    gap: 16px;
+  }
+
+  .leap-home .hero-name .row-avatar,
+  .leap-home .hero-name .avatar-fallback {
+    width: 48px !important;
+    height: 48px !important;
+  }
+
+  .leap-home .hero-name .avatar-fallback {
+    font-size: 16px !important;
+  }
+
+  .leap-home .hero-stats {
+    gap: 10px 22px;
+    padding: 12px 14px;
+  }
+
+  .leap-home .hero-stat-lead .hero-stat-v {
+    font-size: 36px;
+  }
+
+  .leap-home .hero-stat-v {
+    font-size: 22px;
+  }
+
+  .leap-home .hero-title {
+    font-size: 24px;
+  }
+
+  /* Top Movers tighten one more notch on a phone: a shorter
+     thumbnail crop and the gain one step down again. */
+  .leap-home .mover-thumb {
+    aspect-ratio: 2 / 1;
+  }
+
+  .leap-home .mover-gain {
+    font-size: 22px;
+  }
+
+  .leap-home .hero-actions .cta,
+  .leap-home .hero-actions .ghost {
+    flex: 1;
+    text-align: center;
+  }
+
+  .leap-home .proof-band .band-v {
+    font-size: 32px;
+  }
+
+  .leap-home .ticker-item-title {
+    max-width: 200px;
+  }
+}
+
+/* ---------- Predict strip ---------- */
+
+/* The three Predict markets ending soonest, in the Predict
+   cards' own dress translated onto the homepage: a lit slab,
+   a picture band with glass chips, the question, and the
+   Yes / No split as the closing visual. The whole card is
+   one deep link to its market on /predict. */
+
+.leap-home .ps-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+  gap: 18px;
+}
+
+.leap-home .ps-card {
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: var(--text);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.leap-home .ps-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.55),
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(16, 185, 129, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.leap-home .ps-media {
+  position: relative;
+  display: block;
+  max-width: 100%;
+}
+
+.leap-home .ps-media::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 46%;
+  background: linear-gradient(180deg, transparent, rgba(7, 10, 14, 0.72));
+  pointer-events: none;
+  z-index: 1;
+}
+
+.leap-home .ps-media .mover-thumb {
+  width: 100%;
+  display: block;
+}
+
+.leap-home .ps-media.versus,
+.leap-home .ps-media.basket {
+  display: flex;
+}
+
+.leap-home .ps-media-cell {
+  flex: 1;
+  min-width: 0;
+  display: block;
+}
+
+.leap-home .ps-media .vs-medallion {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #0c1219;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Glass chips over the picture. */
+.leap-home .ps-media-badge,
+.leap-home .ps-basket-count,
+.leap-home .ps-media-ends {
+  position: absolute;
+  z-index: 2;
+  background: rgba(7, 10, 14, 0.66);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.leap-home .ps-media-badge {
+  top: 12px;
+  left: 12px;
+  color: var(--accent-bright);
+}
+
+.leap-home .ps-basket-count {
+  bottom: 12px;
+  right: 12px;
+}
+
+.leap-home .ps-media-ends {
+  top: 12px;
+  right: 12px;
+}
+
+.leap-home .ps-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 16px 20px 20px;
+  flex: 1;
+}
+
+.leap-home .ps-question {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.leap-home .ps-split {
+  display: flex;
+  gap: 6px;
+  height: 52px;
+  width: 100%;
+  margin-top: auto;
+}
+
+.leap-home .ps-seg {
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 0 8px;
+  overflow: hidden;
+  transition: width 0.6s ease;
+  /* Same fix as the Predict split (honesty fix wave, Dec 3,
+     2026): no width floor, so a lopsided price can never push
+     the small side's percent out of its box. */
+  min-width: 0;
+}
+
+.leap-home .ps-seg.yes {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.32), rgba(16, 185, 129, 0.14));
+  border: 1px solid rgba(16, 185, 129, 0.5);
+}
+
+.leap-home .ps-seg.no {
+  background: linear-gradient(135deg, rgba(248, 113, 113, 0.3), rgba(248, 113, 113, 0.12));
+  border: 1px solid rgba(248, 113, 113, 0.5);
+}
+
+.leap-home .ps-seg-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  font-weight: 700;
+}
+
+.leap-home .ps-seg-v {
+  font-size: clamp(13px, 4.2vw, 19px);
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+/* ============================================================
+   Launch proof layer (Dec 3, 2026, Bami's go): the homepage
+   dressed like a product launch, not a dashboard. The hero
+   breathes, the headline goes poster scale, the numbers count
+   up and settle with a glow (driven by LaunchFx), sections
+   rise as they enter, the cards carry a sheen like trading
+   cards, and a Predict price that moves on refresh flashes
+   once. Emerald is the only accent. Presentation only.
+   ============================================================ */
+
+@keyframes leapGlowDrift {
+  from {
+    transform: translate3d(-2.5%, -1.5%, 0) scale(1);
+    opacity: 0.85;
+  }
+  to {
+    transform: translate3d(2.5%, 2%, 0) scale(1.07);
+    opacity: 1;
+  }
+}
+
+@keyframes leapPanelBreathe {
+  from {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.35),
+      0 0 34px rgba(16, 185, 129, 0.07);
+  }
+  to {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.05),
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.35),
+      0 0 60px rgba(16, 185, 129, 0.17);
+  }
+}
+
+@keyframes leapKenBurns {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.07) translateY(-1.2%);
+  }
+}
+
+@keyframes leapPulseDot {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes leapSettle {
+  0% {
+    text-shadow: 0 0 0 rgba(52, 211, 153, 0);
+  }
+  35% {
+    text-shadow: 0 0 18px rgba(52, 211, 153, 0.55);
+  }
+  100% {
+    text-shadow: 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+@keyframes leapPriceFlash {
+  0% {
+    box-shadow:
+      0 0 0 0 rgba(16, 185, 129, 0.55),
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  100% {
+    box-shadow:
+      0 0 0 16px rgba(16, 185, 129, 0),
+      0 18px 40px rgba(0, 0, 0, 0.45),
+      0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+}
+
+/* Poster scale headline. */
+.leap-home .leap-hero .t-display {
+  font-size: clamp(34px, 8.6vw, 62px);
+  font-weight: 850;
+  letter-spacing: -1.6px;
+  line-height: 1.03;
+  max-width: 820px;
+  text-shadow: 0 0 44px rgba(16, 185, 129, 0.14);
+}
+
+/* The completing line under the headline (Dec 4, 2026,
+   Bami's own words): one breath carrying the coins, the
+   formats and Predict, in a warm reading voice under the
+   display face. */
+.leap-home .hero-completing {
+  margin-top: 16px;
+  max-width: 620px;
+  font-size: clamp(16.5px, 2.4vw, 20px);
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* The hero breathes: its outer glow swells and eases on a slow
+   loop after the entrance rise has finished. */
+.leap-home .hero-panel {
+  animation:
+    leapRise 0.55s ease backwards,
+    leapPanelBreathe 7s ease-in-out 1.4s infinite alternate;
+}
+
+/* The featured picture drifts, slow and small, like a screen
+   that is awake. */
+.leap-home .hero-media .mover-thumb {
+  animation: leapKenBurns 22s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+/* The spotlight chip carries a still dot. It pulsed in the
+   launch set; the honesty fix wave (Dec 3, 2026) stopped the
+   pulse, because the spotlight stands on hourly check data,
+   not a live feed, and only genuinely live reads may move
+   like one. */
+.leap-home .hero-media-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.leap-home .hero-media-chip::before {
+  content: "";
+  flex: none;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+}
+
+/* The hero sparkline glows like a live trace. */
+.leap-home .hero-spark polyline {
+  filter: drop-shadow(0 0 6px rgba(62, 207, 142, 0.5));
+}
+
+/* A counted figure glows once as it lands on its true value. */
+.leap-home .lx-settled {
+  animation: leapSettle 0.9s ease;
+}
+
+/* Reveal on entry (classes are set by LaunchFx, and only on
+   blocks that start below the fold). */
+.leap-home .lx-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.7s ease,
+    transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.leap-home .lx-reveal.lx-in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Trading card sheen: a band of light crosses the card on
+   hover, over the glass, never touching the words. */
+.leap-home .mover-card,
+.leap-home .ps-card {
+  position: relative;
+}
+
+.leap-home .mover-card::after,
+.leap-home .ps-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    rgba(255, 255, 255, 0.07) 48%,
+    transparent 62%
+  );
+  transform: translateX(-110%);
+  transition: transform 0.9s ease;
+  z-index: 3;
+}
+
+.leap-home .mover-card:hover::after,
+.leap-home .ps-card:hover::after {
+  transform: translateX(110%);
+}
+
+/* A strip price that moved on the 30 second refresh flashes
+   once: a ring of light out of the card and a glow on the
+   split figures. */
+.leap-home .ps-card.ps-flash {
+  animation: leapPriceFlash 1.15s ease-out;
+  border-color: rgba(16, 185, 129, 0.65);
+}
+
+.leap-home .ps-seg-v {
+  transition: text-shadow 0.45s ease;
+}
+
+.leap-home .ps-card.ps-flash .ps-seg-v {
+  text-shadow: 0 0 16px rgba(52, 211, 153, 0.85);
+}
+
+/* The ticker reads richer: its edges fade into the dark and
+   the gains carry a soft light. */
+.leap-home .ticker-viewport {
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 5%,
+    #000 95%,
+    transparent
+  );
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
+}
+
+.leap-home .ticker-item-gain {
+  text-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+}
+
+/* The alerts strip joins the lit family. */
+.leap-home .alerts-strip {
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    0 0 34px rgba(16, 185, 129, 0.06);
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .leap-home .hero-panel,
+  .leap-home .mover-card {
+    animation: none;
+  }
+
+  .leap-home .hero-panel::before,
+  .leap-home .hero-media .mover-thumb,
+  .leap-home .hero-media-chip::before,
+  .leap-home .lx-settled,
+  .leap-home .ps-card.ps-flash {
+    animation: none;
+  }
+
+  .leap-home .lx-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
+  .leap-home .mover-card::after,
+  .leap-home .ps-card::after {
+    display: none;
+  }
+
+  .leap-home .mover-card,
+  .leap-home .ps-card,
+  .leap-home .ps-seg,
+  .leap-home .intake-door,
+  .leap-home .rows .row.channel-row {
+    transition: none;
+  }
+
+  .leap-home .ticker-track {
+    animation: none;
+  }
+
+  .leap-home .ticker-viewport {
+    overflow-x: auto;
+  }
+}
+
+/* ============================================================
+   REDESIGN WAVE 2 · THE FIVE BEATS' DRESS
+   (Dec 3, 2026; Redesign Plan v2, Movement 4, Rulings 1
+   and 5, R2, and the motion law of Plan v1 §3.7)
+   Appended last in this sheet so it wins the cascade over
+   the launch proof layer above.
+   ============================================================ */
+
+/* Beat 2: the hero market card. Card-plus size — larger
+   than a market card, smaller than the old hero panel —
+   centred in the wrap, the media band and split in the
+   Predict cards' own dress (the ps- classes above), with
+   the names row as its first read: two channels and a
+   contest before the question, the split as the second
+   read, so the card never opens as a betting slip. */
+.leap-home .hm-card {
+  display: flex;
+  flex-direction: column;
+  max-width: 980px;
+  margin: 0 auto;
+  background: linear-gradient(180deg, #16202c, #0c1219);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text);
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.leap-home .hm-card:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+.leap-home .hm-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 18px 20px 20px;
+}
+.leap-home .hm-names {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.leap-home .hm-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.leap-home .hm-side-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.leap-home .hm-side-name {
+  font-size: clamp(16px, 4.4vw, 21px);
+  font-weight: 800;
+  line-height: 1.2;
+}
+.leap-home .hm-side-views {
+  font-size: 13.5px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.leap-home .hm-vs {
+  color: var(--faint);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  padding-top: 12px;
+}
+.leap-home .hm-question {
+  font-size: 16.5px;
+  font-weight: 650;
+  line-height: 1.4;
+}
+/* The live treatment attaches only to the genuinely live
+   read (R2): this line and the split render only once a
+   chain price has actually landed. */
+.leap-home .hm-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+.leap-home .hm-counted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+/* The one motion the beat keeps: a price that moved on the
+   30 second refresh flashes once (data changed; the flash
+   is the record of it). */
+.leap-home .hm-card.hm-flash {
+  animation: leapPriceFlash 1.15s ease-out;
+  border-color: rgba(16, 185, 129, 0.65);
+}
+.leap-home .hm-card.hm-flash .ps-seg-v {
+  text-shadow: 0 0 16px rgba(52, 211, 153, 0.85);
+}
+
+/* Beat 3: the movers as a horizontal snap rail. On phone
+   it swipes, card by card; on desktop the cards row and
+   wrap like the grid they replace. One number per card —
+   the card's own markup already carries only the gain. */
+.leap-home .movers-rail {
+  display: flex;
+  align-items: flex-start;
+  grid-template-columns: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  gap: 14px;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.leap-home .movers-rail::-webkit-scrollbar { display: none; }
+.leap-home .movers-rail .mover-card {
+  flex: 0 0 min(258px, 76vw);
+  scroll-snap-align: start;
+}
+@media (min-width: 980px) {
+  .leap-home .movers-rail {
+    flex-wrap: wrap;
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .leap-home .movers-rail .mover-card { flex: 1 1 210px; }
+}
+
+/* The motion law, enforced on the homepage (Plan v1 §3.7):
+   motion happens only when data changes or a hand acts.
+   The launch proof layer's entrance rises and staggers,
+   its breathing glow, its drifting picture and its hover
+   sheen sweeps are retired here — banned by name in the
+   plan, and now off the page in fact. (LaunchFx no longer
+   mounts on the homepage at all; the reveal override below
+   stands so no class it ever set can hide or lift a beat.)
+   What survives: hover states (a control's own change),
+   the price flash above, and the split's width change when
+   a live price moves. */
+.leap-home .lx-reveal {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+.leap-home .mover-card,
+.leap-home .hero-panel {
+  animation: none;
+}
+.leap-home .hero-panel::before,
+.leap-home .hero-media .mover-thumb {
+  animation: none;
+}
+.leap-home .mover-card::after,
+.leap-home .ps-card::after {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .leap-home .hm-card.hm-flash { animation: none; }
+}
+
+/* ============================================================
+   FIX WAVE 6 · THE HERO MARKET (Dec 3, 2026)
+   The hero order repair: the claim block compresses so the
+   market card's contest is the first screen's main event.
+   ============================================================ */
+
+/* The versus thumbnails get real size: side by side at 16/9
+   they shrank to a thin strip, so in the hero card each cell
+   stands at 4/3 — the pictures pop, the contest reads as two
+   videos, not a banner. */
+.leap-home .hm-card .ps-media-cell .mover-thumb {
+  aspect-ratio: 4 / 3;
+}
+
+/* The VS leaves the pictures entirely: no medallion rides the
+   thumbnails (it covered their titles), and the VS in the
+   names row stands in its own solid badge box. */
+.leap-home .hm-vs {
+  align-self: center;
+  padding: 5px 10px;
+  padding-top: 5px;
+  background: #0c1219;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  color: var(--text);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+/* The claim compresses on phone: a smaller display line and
+   tighter spacing, so the hero market's thumbnails, names
+   and counts land above the fold. */
+@media (max-width: 640px) {
+  .leap-home .leap-hero { margin-top: 10px; }
+  .leap-home .leap-hero .t-display {
+    font-size: clamp(27px, 7.4vw, 34px);
+    line-height: 1.08;
+  }
+  .leap-home .hero-market-beat { margin-top: 22px; }
+  .leap-home .hm-body { padding: 14px 16px 16px; gap: 11px; }
+}
+
+/* ============================================================
+   FIX WAVE 6D · THE HERO CARD (Dec 3, 2026, from Bami's
+   23:36 screenshot and the 23:37 re verification scan)
+   Five repairs on the hero surface only: the black band
+   inside the versus pictures, the one image read, the
+   clipped count, the phone claim stack, and the loud
+   quiet link. No figure and no wording changes.
+   ============================================================ */
+
+/* Items 1 and 2: the versus pictures read as two framed
+   contestants. A real gap stands at the seam with the
+   card's own ground showing through it, each cell carries
+   its own ring and rounded corners, the picture inside
+   cover fills its cell edge to edge (the hq720 source in
+   HeroThumb carries no letterbox bars for the frame to
+   show), and the VS stands in its solid badge box on the
+   seam itself, where the contest actually is. */
+.leap-home .hm-card .ps-media.versus {
+  gap: 6px;
+}
+.leap-home .hm-card .ps-media.versus .ps-media-cell {
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.13);
+}
+.leap-home .hm-card .ps-media-cell .mover-thumb {
+  object-fit: cover;
+}
+.leap-home .hm-vs-badge {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 3;
+  padding: 6px 11px;
+  background: #0c1219;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 9px;
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+}
+
+/* Item 3: the names row always fits inside the card. The
+   count line stood nowrap inside a half width side, so a
+   full count ran past the side's box and the card's
+   overflow cut it at the edge ("1,105,379 view"). It wraps
+   now, the board rows' own answer since Fix Wave 6, and
+   the name wraps whole with it: nothing in the row can
+   truncate or overflow at phone width. */
+.leap-home .hm-side-views {
+  white-space: normal;
+  overflow-wrap: break-word;
+}
+.leap-home .hm-side-name {
+  overflow-wrap: break-word;
+}
+
+/* Item 5: the Pick a side action under the card is a
+   genuinely quiet text link now: small, regular weight,
+   the plain muted colour with a low underline that keeps
+   it plainly tappable, ranked below the card and level
+   with the doors beside it. Its words are unchanged. */
+.leap-home .beat-quiet-action {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: rgba(255, 255, 255, 0.25);
+}
+.leap-home .beat-quiet-action:hover {
+  color: var(--text);
+  text-decoration-color: currentColor;
+}
+
+/* Item 4: the claim stack compresses on phone. The tagline,
+   the heading and the freshness line stood tall enough to
+   push the hero card's question off the first screen (the
+   scan measured the claim at the top ~40 percent of it).
+   The words do not change; the stack tightens: the intro
+   line closer to the header, the heading a step smaller
+   and tighter, the freshness line smaller, and the gap
+   before the card cut, so the card's top and its question
+   reach the first screen. Desktop keeps its presence:
+   every rule here is phone only. */
+@media (max-width: 640px) {
+  .leap-home .tagline {
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .leap-home .leap-hero .t-display {
+    font-size: clamp(24px, 6.9vw, 30px);
+    line-height: 1.06;
+    margin-bottom: 6px;
+  }
+  .leap-home .hero-line .fresh-line {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .leap-home .hero-market-beat { margin-top: 14px; }
+  .leap-home .hm-names { gap: 10px; }
+  .leap-home .hm-side { gap: 8px; }
+}
+
+/* ============================================================
+   FIX WAVE 6F · THE FRAME OWNS THE RATIO (Dec 4, 2026)
+   The black band's third appearance, proven at the rendered
+   level this time (report: fix-wave-6f-2026-12-04.md). The
+   hq720 files the hero serves are full frame pictures, pixel
+   clean in every band; the band was painted by the sizing
+   chain the picture travelled through — an img sized by
+   width 100%, height auto, a stylesheet aspect-ratio and
+   width/height attributes, with object-fit left to make the
+   painted content meet a box the layout never guaranteed.
+   On the phone's engine the painted picture and the box part
+   company and the card's dark ground shows through as a
+   solid band under a thin strip of picture.
+
+   The cure removes the img from layout sizing entirely on
+   the hero card: the FRAME owns the ratio (the versus and
+   basket cells stand at the Wave 6 4/3, the single picture
+   at 16/9), and the img is absolutely filled into its frame
+   — inset 0, width and height 100% — so its box IS the
+   frame's box on every engine, and object-fit only ever
+   crops content, never negotiates size. The two superseded
+   img rules above (the Wave 6 aspect-ratio on the img, the
+   6d object-fit line) are overridden where they stand.
+   ============================================================ */
+.leap-home .hm-card .ps-media-cell {
+  position: relative;
+  aspect-ratio: 4 / 3;
+}
+.leap-home .hm-card .ps-media.basket .ps-media-cell {
+  border-radius: 10px;
+  overflow: hidden;
+}
+.leap-home .hm-card .ps-media:not(.versus):not(.basket) {
+  aspect-ratio: 16 / 9;
+}
+.leap-home .hm-card .ps-media .mover-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: auto;
+  object-fit: cover;
+}
+
+/* ============================================================
+   HERO VIDEO TITLES (Dec 4, 2026)
+   Under each channel name in the hero's names row, the
+   racing video's own title in a small quiet line, so a
+   stranger can tell which videos the two pictures are. The
+   line wraps whole to two lines at most and clamps there —
+   never a word cut mid way — inside the side's own half of
+   the row, so the count beneath it can never be pushed off
+   the card and the names row layout stands as 6d settled
+   it.
+   ============================================================ */
+.leap-home .hm-side-title {
+  font-size: 12.5px;
+  line-height: 1.3;
+  color: var(--faint);
+}
+
+/* Each side's video title on the hero carries its side's
+   colour (Dec 5, Bami's ruling): the first side wears the
+   YES family emerald, the second the NO family red, the
+   same pairing the Predict cards use, so the two racing
+   videos separate at a glance on the Spotlight card too. */
+.leap-home .hm-side-title.qt-a {
+  color: var(--accent-bright);
+}
+.leap-home .hm-side-title.qt-b {
+  color: var(--red);
+}
+
+/* The hero's split segments carry a side pick on tap (Dec 4):
+   the pointer matches the promise. The look does not change. */
+.leap-home .hm-card .ps-seg {
+  cursor: pointer;
+}
+
+/* ============================================================
+   THE HERO'S KIND LABEL (Dec 4, 2026, Bami's final shape
+   ruling; this section succeeds the morning's top row
+   section, which itself succeeded the pills on the media)
+   No pill stands on the hero card in any form. The versus
+   state carries no label at all: its two pictures and the
+   VS badge say head to head, and its media stands at the
+   card's very top. The basket and single states cannot say
+   their kind, so they keep it as one small quiet line of
+   plain text at the card's top left — small caps, muted,
+   no fill, no border, no glass: a label, not a pill. The
+   Ends words ride the hero's counted line as plain text.
+   The media stands clean; only the VS badge rides it, on
+   the seam, where it covers no face.
+   Scoped to .hm-card: the Predict strip's cards keep their
+   standing treatment, untouched by this section.
+   ============================================================ */
+.leap-home .hm-card-kind {
+  padding: 14px 20px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .leap-home .hm-card-kind {
+    padding: 12px 16px 10px;
+  }
+}
+
+/* The hero's top row and its Spotlight tag (Dec 4, 2026,
+   Bami's catch: the featured market carried no mark of
+   what it is). The row holds the perch the kind label
+   stood on and the kind words follow muted where they
+   stand, the kind label giving up its own padding to the
+   row. The tag itself first stood as bare green text and
+   Bami called it cheap on sight; it is a filled badge now,
+   brand green with dark letters and a soft glow, the same
+   weight as the site's own buttons. Nothing rides the
+   media. */
+.leap-home .hm-card-toprow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 20px 10px;
+}
+
+.leap-home .hm-card-toprow .hm-card-kind {
+  padding: 0;
+}
+
+.leap-home .hm-card-spot {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--accent-bright), var(--accent));
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: #04120b;
+}
+
+.leap-home .hm-card-spot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #04120b;
+}
+
+@media (max-width: 640px) {
+  .leap-home .hm-card-toprow {
+    padding: 12px 16px 10px;
+  }
+}
+
+/* ============================================================
+   CLAIM SPACING (Dec 4, 2026, from Bami's 07:34 phone catch)
+   The crowned claim rendered squeezed on his phone: at the
+   phone size its two lines sat almost touching (the 6D
+   block's line height of 1.06 against the 850 weight
+   display face leaves the glyphs no air), and the whole
+   headline crowded the TEST MODE chip row standing directly
+   above it — the hero section is the page's first section,
+   so its margin stood at 0 and almost nothing separated
+   the chip from the claim's first line. Two cures, the
+   homepage hero only: the claim's line height loosens so
+   its lines read as two lines with air between them (1.08
+   in the base rule, 1.10 on phone, where the squeeze was
+   photographed), and the hero section gains real top air
+   (20px) so the claim stands apart from the chip — on
+   phone the visible separation is that 20px plus the
+   first line's half leading, about 21px in total. The
+   words are word for word, the size keeps its standing
+   values, and the freshness line, the hero card and
+   everything below are untouched.
+   ============================================================ */
+.leap-home .leap-hero .t-display {
+  line-height: 1.08;
+}
+
+.leap-home .section.leap-hero {
+  margin-top: 20px;
+}
+
+@media (max-width: 640px) {
+  .leap-home .leap-hero .t-display {
+    line-height: 1.1;
+  }
+}
+
+/* ============================================================
+   SPOTLIGHT ON THE EDGE (Dec 5, 2026, Bami's 05:19 catch
+   and design ruling)
+   The Spotlight tag sat inside the card, in its top row,
+   and Bami ruled it out of the interior: the pill belongs
+   ON the edge of the rectangle, like an extra pill stuck
+   onto the border, a tag on a folder's edge. So the card
+   becomes the pill's perch: the card takes position
+   relative and gives up its overflow hidden (nothing the
+   card holds paints over its own rounded corners — the
+   media cells carry their own rings and radii, and the
+   card's ground still clips to its border box), and the
+   pill stands absolutely on the top border, translated up
+   by half its own height, so it straddles the line exactly:
+   half above the card, half over it, at the card's own
+   content inset. Its look is untouched — the filled brand
+   green, the dark letters, the dot, the glow all stand in
+   the base rule above; only the perch changes.
+   Two clearances guard the perch. Above the card, the
+   beat's top margin grows past the pill's upper half with
+   air to spare, so the pill never crowds the freshness
+   line standing over it (the phone margin rules earlier in
+   this file give way to the ones below). Below the border,
+   the card's top row keeps its standing padding in every
+   state — in the versus state it stands empty for exactly
+   this — so the pill's lower half lands on that padding,
+   never on the thumbnails.
+   ============================================================ */
+.leap-home .hm-card {
+  position: relative;
+  overflow: visible;
+}
+
+.leap-home .hero-market-beat {
+  margin-top: 36px;
+}
+
+.leap-home .hm-card-spot {
+  position: absolute;
+  top: 0;
+  left: 20px;
+  transform: translateY(-50%);
+  z-index: 4;
+}
+
+@media (max-width: 640px) {
+  .leap-home .hero-market-beat {
+    margin-top: 30px;
+  }
+
+  .leap-home .hm-card-spot {
+    left: 16px;
+  }
+}

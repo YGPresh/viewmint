@@ -1,0 +1,6006 @@
+:root {
+  --bg: #070a0e;
+  --bg-2: #0a0f14;
+  --panel: #10161e;
+  --panel-2: #141c26;
+  --line: #1e293b;
+  --line-soft: #16202e;
+  --text: #e8eef4;
+  --muted: #8b98a9;
+  --faint: #5b6b7f;
+  --accent: #10b981;
+  --accent-bright: #34d399;
+  --accent-dim: rgba(16, 185, 129, 0.12);
+  --red: #f87171;
+  --red-dim: rgba(248, 113, 113, 0.12);
+  --amber: #fbbf24;
+  --amber-dim: rgba(251, 191, 36, 0.12);
+  --violet: #a78bfa;
+  --violet-dim: rgba(167, 139, 250, 0.12);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  /* Nothing on the page may widen the layout viewport: phone
+     WebViews that size the page by its widest element otherwise
+     shrink the whole site and leave a black band at the right.
+     clip (not hidden) so the sticky header keeps working. */
+  overflow-x: clip;
+}
+
+body {
+  /* Fix Wave 6f (Dec 4, 2026): the emerald radial glow that
+     used to ride this background is gone. Its falloff edge
+     swept diagonally across the top band of the short pages
+     (at 85% -10% of a short document, the 480px ellipse's
+     lower edge lands in the first ~120px), washing through
+     the transparent test mode chip on /claim, straddling the
+     freshness pill on /watchlist and flashing at the top of
+     /coins — the green swoosh the post Wave 7 scan named.
+     A decorative wash whose edge crosses pills and text is
+     in the wrong place at any strength; the ground is the
+     flat --bg the sticky header already stands on. */
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
+    sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-bright);
+  text-decoration: none;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 20px 16px 72px;
+}
+
+/* Header */
+
+.site-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  padding: 10px 0 14px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--text);
+}
+
+.wordmark {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.wordmark em {
+  font-style: normal;
+  color: var(--accent-bright);
+}
+
+.head-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.nav {
+  display: flex;
+  gap: 4px;
+}
+
+.nav a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid transparent;
+}
+
+.nav a:hover {
+  color: var(--text);
+}
+
+.nav a.active {
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+.live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  padding: 7px 12px;
+  border-radius: 999px;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+}
+
+/* The pulse is a state, not a decoration: it beats only where a
+   live read or a fresh snapshot earns it. */
+.live-dot.pulse {
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  animation: pulse 1.8s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(52, 211, 153, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(52, 211, 153, 0);
+  }
+}
+
+/* The alerts bell: the permanent home of the breakout alerts
+   ask, a quiet dark pill in the header corner beside the live
+   badge and the wallet control. It carries no words; the
+   emerald glyph and the aria label say what it is. It is a
+   fixed 34px square that never grows, so the header line keeps
+   its shape at every width: on a phone the brand, the live
+   badge and the bell share the first row, and the wallet
+   control wraps under them exactly as it did before the bell. */
+.alerts-bell {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  color: var(--accent-bright);
+  cursor: pointer;
+  font: inherit;
+}
+.alerts-bell:hover {
+  background: var(--accent-dim);
+  border-color: rgba(16, 185, 129, 0.4);
+}
+.alerts-bell svg {
+  width: 18px;
+  height: 18px;
+  display: block;
+}
+/* The bell's word: phones show it, desktops keep the quiet
+   glyph alone (the aria label covers the rest). */
+.alerts-bell-label {
+  display: none;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.tagline {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 14px 0 0;
+}
+
+/* Titles */
+
+.section-title {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.4px;
+  margin: 26px 0 6px;
+}
+
+.section-sub {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 0 0 20px;
+  max-width: 720px;
+}
+
+/* Summary cards */
+
+.summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 22px 0 6px;
+}
+
+.sum-card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+
+.sum-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  color: var(--faint);
+  text-transform: uppercase;
+}
+
+.sum-value {
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  margin-top: 6px;
+  font-variant-numeric: tabular-nums;
+}
+
+.sum-value.green {
+  color: var(--accent-bright);
+}
+
+.sum-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+/* Controls: tabs and search */
+
+.controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 22px 0 14px;
+}
+
+.tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.tab {
+  appearance: none;
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 8px 15px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.tab:hover {
+  color: var(--text);
+  border-color: var(--faint);
+}
+
+.tab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04150d;
+}
+
+.search {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 14px;
+  padding: 9px 13px;
+  min-width: 230px;
+  font-family: inherit;
+}
+
+.search::placeholder {
+  color: var(--faint);
+}
+
+.search:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+/* Channel rows */
+
+.rows-head,
+.row {
+  display: grid;
+  grid-template-columns: 46px minmax(210px, 1.5fr) repeat(3, minmax(92px, 0.62fr)) 150px 128px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+}
+
+.rows-head {
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+}
+
+.rows {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.row {
+  color: var(--text);
+  border-top: 1px solid var(--line-soft);
+  transition: background 0.12s ease;
+}
+
+.row:first-child {
+  border-top: none;
+}
+
+.row:hover {
+  background: var(--panel-2);
+}
+
+.rank {
+  color: var(--faint);
+  font-weight: 800;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-name {
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.row-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 5px;
+}
+
+.cat-chip {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+}
+
+.row-stat b {
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.row-stat small {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.health-cell {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.health-score {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-bright);
+  font-variant-numeric: tabular-nums;
+  min-width: 40px;
+}
+
+.healthbar {
+  flex: 1;
+  height: 6px;
+  border-radius: 999px;
+  background: #0b1118;
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+
+.healthbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669, var(--accent-bright));
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+}
+
+.row-spark {
+  opacity: 0.95;
+}
+
+.empty-note {
+  color: var(--muted);
+  padding: 26px 16px;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* Badges */
+
+.badges {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.badge {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--panel-2);
+}
+
+.badge.breakout {
+  color: #052e1b;
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
+}
+
+.badge.fading {
+  color: var(--red);
+  background: var(--red-dim);
+  border-color: rgba(248, 113, 113, 0.4);
+}
+
+.badge.spike {
+  color: var(--amber);
+  background: var(--amber-dim);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+/* Panels and cards */
+
+.card,
+.panel {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  margin: 14px 0;
+}
+
+/* Slimming pass: a stat box or fee box nested inside a panel or
+   card drops its own border and background, so the panel reads as
+   one surface with rows instead of a stack of bordered boxes. */
+.panel .stat-box,
+.card .stat-box,
+.card .fee-box {
+  background: transparent;
+  border-color: transparent;
+  padding-left: 2px;
+  padding-right: 2px;
+}
+
+.panel h2,
+.card h2 {
+  margin-top: 0;
+}
+
+/* Guide clothing: instruction and walkthrough blocks wear one
+   quiet style everywhere, so guidance never dresses like goods.
+   Flat background, a soft border instead of the strong card
+   border, and a smaller, quieter title. Market, coin and channel
+   cards keep the strong .card and .panel style above. */
+.guide {
+  background: var(--panel);
+  border: 1px solid var(--line-soft);
+}
+
+.guide .panel-title {
+  font-size: 12px;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.guide-tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  margin-bottom: 10px;
+}
+
+.panel-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--faint);
+  margin: 0 0 12px;
+}
+
+.channel-name {
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.3px;
+  margin: 0;
+}
+
+.grid {
+  display: grid;
+  gap: 14px;
+}
+
+.grid.two {
+  grid-template-columns: 1fr 1fr;
+}
+
+.stat-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+/* A stat grid held at two columns at every width (the channel
+   page head stats): a lone trailing box takes the full row
+   instead of sitting in one half against empty space. */
+.stat-grid-two > .stat-box:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.stat-box {
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.stat-box .k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.stat-box .v {
+  font-size: 22px;
+  font-weight: 800;
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.stat-box .s {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.stat-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 15px;
+}
+
+.stat-row:last-child {
+  border-bottom: none;
+}
+
+.stat-row .k {
+  color: var(--muted);
+}
+
+.stat-row .v {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+/* Progress bars */
+
+.bigbar {
+  height: 14px;
+  border-radius: 999px;
+  background: #0b1118;
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.bigbar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669, var(--accent-bright));
+  box-shadow: 0 0 12px rgba(52, 211, 153, 0.45);
+  transition: width 0.6s ease;
+}
+
+.bar-caption {
+  display: flex;
+  justify-content: space-between;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Guard indicator */
+
+.guard {
+  border-radius: 12px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+
+.guard.active {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: var(--accent-dim);
+}
+
+.guard-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.3px;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.guard.active .guard-title {
+  color: var(--accent-bright);
+}
+
+.guard-count {
+  font-size: 30px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  margin-top: 4px;
+}
+
+.guard p {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 6px 0 0;
+}
+
+/* Fee counters */
+
+.fee-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  align-items: start;
+}
+
+.fee-box {
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 16px 18px;
+}
+
+.fee-box .k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+.fee-box .v {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--accent-bright);
+  margin-top: 4px;
+  font-variant-numeric: tabular-nums;
+}
+
+.fee-box .s {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Forms and buttons */
+
+.wallet-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.field {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 7px;
+}
+
+.amount {
+  width: 100%;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  padding: 11px 13px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+}
+
+.amount:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+
+.action {
+  width: 100%;
+  margin-top: 12px;
+  background: var(--accent);
+  color: #04150d;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 800;
+  padding: 12px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.action:hover:not(:disabled) {
+  background: var(--accent-bright);
+}
+
+.action:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ghost {
+  background: transparent;
+  color: var(--accent-bright);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  padding: 9px 15px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.ghost:hover:not(:disabled) {
+  background: var(--accent-dim);
+}
+
+.ghost:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.status {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 12px 0 0;
+}
+
+.status.ok {
+  color: var(--accent-bright);
+}
+
+.status.err {
+  color: var(--red);
+}
+
+.banner {
+  background: var(--amber-dim);
+  border: 1px solid rgba(251, 191, 36, 0.35);
+  color: #fde9b8;
+  border-radius: 12px;
+  padding: 14px 18px;
+  font-size: 15px;
+  margin: 16px 0;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 26px 0 0;
+  max-width: 760px;
+}
+
+.health-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 12px 0 0;
+  max-width: 760px;
+}
+
+.chart-caption {
+  color: var(--muted);
+  font-size: 13.5px;
+  line-height: 1.5;
+  margin: 8px 0 0;
+}
+
+.index-chart {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.index-day-list {
+  margin-top: 12px;
+  border-top: 1px solid var(--line-soft);
+}
+
+.index-day-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-size: 13.5px;
+}
+
+.index-day-date {
+  color: var(--muted);
+  flex: 0 0 92px;
+}
+
+.index-day-value {
+  color: var(--text);
+  font-weight: 700;
+  flex: 0 0 64px;
+}
+
+.index-day-views {
+  color: var(--muted);
+}
+
+.format-card-spark {
+  margin: 2px 0 8px;
+  opacity: 0.9;
+}
+
+.new-upload-body {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.new-upload-thumb {
+  flex: 0 1 300px;
+  min-width: 220px;
+  border-radius: 12px;
+  overflow: hidden;
+  display: block;
+}
+.new-upload-main {
+  flex: 1 1 320px;
+  min-width: 0;
+}
+
+.chart-label {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+
+.back-link {
+  display: inline-block;
+  margin: 18px 0 0;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.back-button {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  color: var(--accent);
+  font-family: inherit;
+}
+
+.cta-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+
+.cta {
+  display: inline-block;
+  background: var(--accent);
+  color: #04150d;
+  font-weight: 800;
+  font-size: 15px;
+  padding: 11px 20px;
+  border-radius: 10px;
+}
+
+.cta:hover {
+  background: var(--accent-bright);
+  color: #04150d;
+}
+
+/* YouTube link inside a channel row: a quiet chip that behaves like a
+   link. It is a span because the row itself is one big link and real
+   anchors cannot nest. */
+
+.yt-link {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.yt-link:hover,
+.yt-link:focus {
+  color: var(--accent-bright);
+  border-color: rgba(16, 185, 129, 0.45);
+  outline: none;
+}
+
+/* Test page: wallet actions and the live chart head */
+
+.wallet-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.chart-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.chart-head .channel-name {
+  margin: 0;
+}
+
+/* Recent trades table */
+
+.trades-wrap {
+  overflow-x: auto;
+}
+
+.trades {
+  width: 100%;
+  min-width: 520px;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.trades th {
+  white-space: nowrap;
+  text-align: left;
+  color: var(--faint);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.1px;
+  text-transform: uppercase;
+  padding: 6px 12px 8px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.trades td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.trades tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.side-buy {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+.side-sell {
+  color: var(--red);
+  font-weight: 700;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+  .summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .stat-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  /* In the two column layout, a lone trailing stat box takes
+     the full row instead of sitting stretched in one half
+     against empty space. */
+  .stat-grid > .stat-box:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+  .rows-head {
+    display: none;
+  }
+  .row {
+    grid-template-columns: 34px 1fr 110px;
+    grid-template-areas:
+      "rank name health"
+      "rank spark spark";
+    row-gap: 8px;
+  }
+  .row .rank {
+    grid-area: rank;
+  }
+  .row .row-main {
+    grid-area: name;
+  }
+  .row .health-cell {
+    grid-area: health;
+  }
+  .row .row-spark {
+    grid-area: spark;
+  }
+  .row .row-stat {
+    display: none;
+  }
+  .grid.two,
+  .fee-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Avatars, tickers, thumbnails, spotlight, presets */
+
+.row-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.row-avatar {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+
+.avatar-lg {
+  border-radius: 50%;
+  object-fit: cover;
+  flex: none;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+}
+
+.ticker-chip {
+  display: inline-block;
+  margin-left: 9px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border: 1px solid rgba(16, 185, 129, 0.4);
+  border-radius: 999px;
+  padding: 1px 8px;
+  vertical-align: middle;
+}
+
+.ticker-chip.big {
+  margin-left: 0;
+  font-size: 13px;
+  padding: 3px 11px;
+}
+
+.thumb-card {
+  display: block;
+}
+
+.thumb-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+
+.thumb-title {
+  display: block;
+  margin-top: 10px;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.spotlight {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), var(--panel) 55%);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  border-radius: 16px;
+  padding: 18px;
+  margin: 28px 0 10px;
+}
+
+.spotlight-media {
+  flex: none;
+}
+
+.spotlight-media img {
+  display: block;
+  width: 340px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+}
+
+.spotlight-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.spotlight-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--accent-bright);
+}
+
+.spotlight-name {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.spotlight-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.spotlight-sub {
+  color: var(--muted);
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.spotlight-video {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+.spotlight-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.coin-id {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.coin-id-name {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 19px;
+  font-weight: 800;
+}
+
+.coin-id-sub {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.preset-row {
+  display: flex;
+  gap: 8px;
+  margin: 8px 0 10px;
+  flex-wrap: wrap;
+}
+
+.preset {
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.preset.active {
+  background: var(--accent-dim);
+  color: var(--accent-bright);
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.status.warn {
+  color: var(--amber);
+}
+
+@media (max-width: 900px) {
+  .spotlight {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .spotlight-media img {
+    width: 100%;
+  }
+}
+
+/* Live views layer: freshness line, movers strip, movement chips,
+   activity feed, calm price line and the interactive chart. */
+.fresh-line {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0 0 18px;
+}
+.movers {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+  margin: 6px 0 28px;
+  align-items: start;
+}
+.mover-card {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  text-decoration: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.mover-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-2px);
+}
+.mover-thumb {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+.mover-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.2)),
+    var(--panel-2);
+  color: var(--accent-bright);
+  font-weight: 800;
+  font-size: 46px;
+  letter-spacing: 1px;
+}
+.mover-body {
+  display: block;
+  padding: 12px 14px 14px;
+}
+.mover-name {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-weight: 600;
+  font-size: 15px;
+}
+.mover-gain {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent-bright);
+  font-size: 22px;
+  font-weight: 700;
+}
+.mover-gain small {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+}
+.mover-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.mover-state.is-market {
+  color: var(--accent-bright);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+}
+.mover-state.is-basket {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+}
+.mover-state.is-none {
+  color: var(--muted);
+  border: 1px dashed var(--line);
+}
+.move-chip {
+  color: var(--accent-bright);
+  border: 1px solid rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.1);
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.feed {
+  list-style: none;
+  margin: 6px 0 28px;
+  padding: 0;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+.feed li {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--line);
+  font-size: 15px;
+}
+.feed li:last-child {
+  border-bottom: none;
+}
+.feed-time {
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap;
+}
+.calm-line {
+  color: var(--text);
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 15px;
+  margin: 0 0 16px;
+}
+.ichart {
+  width: 100%;
+}
+.ichart-wrap {
+  position: relative;
+}
+/* The pulse dot rides the head of the chart line, the latest real
+   point. Its beat is the same pulse the live dots use. */
+.chart-live-dot {
+  position: absolute;
+  display: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-bright);
+  border: 2px solid #04150d;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 0 rgba(52, 211, 153, 0.55);
+  animation: pulse 1.8s infinite;
+  pointer-events: none;
+  z-index: 3;
+}
+.live-price-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  margin: 4px 0 10px;
+}
+.live-price-row .live-dot {
+  align-self: center;
+}
+.big-price {
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--text);
+}
+.big-price.flash-up {
+  animation: priceFlashUp 0.95s ease;
+}
+.big-price.flash-down {
+  animation: priceFlashDown 0.95s ease;
+}
+@keyframes priceFlashUp {
+  0% { color: var(--accent-bright); }
+  100% { color: var(--text); }
+}
+@keyframes priceFlashDown {
+  0% { color: #f0766b; }
+  100% { color: var(--text); }
+}
+.big-price-unit {
+  color: var(--muted);
+  font-size: 13px;
+}
+.price-change {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.price-change.up {
+  color: var(--accent-bright);
+}
+.price-change.down {
+  color: #f0766b;
+}
+
+/* Mobile fix pass: compact rows, full width controls, no clipped
+   numbers, pills that never split their words. */
+.cat-chip {
+  white-space: nowrap;
+}
+.bar-caption {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.trades th,
+.trades td {
+  white-space: nowrap;
+}
+.feed-text {
+  min-width: 0;
+}
+.feed li {
+  align-items: flex-start;
+}
+
+@media (max-width: 900px) {
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    padding: 10px 12px;
+  }
+  .row .row-avatar {
+    width: 36px;
+    height: 36px;
+  }
+  .row .row-name {
+    font-size: 15px;
+  }
+  .row .rank {
+    order: 0;
+  }
+  .row .row-main {
+    order: 1;
+    flex: 1 1 52%;
+    min-width: 0;
+  }
+  .row .health-cell {
+    order: 2;
+    margin-left: auto;
+  }
+  .row .row-stat {
+    display: flex;
+    order: 3;
+    flex: 1 1 30%;
+    flex-direction: row;
+    align-items: baseline;
+    gap: 5px;
+  }
+  .row .row-stat b {
+    font-size: 13px;
+  }
+  .row .row-stat small {
+    font-size: 10px;
+  }
+  .row .row-spark {
+    display: none;
+  }
+  .controls .search,
+  .controls select {
+    flex: 1 1 100%;
+    max-width: none !important;
+  }
+  .spotlight-actions .cta,
+  .spotlight-actions .ghost,
+  .cta-row .cta {
+    width: 100%;
+    text-align: center;
+  }
+  .movers {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .mover-gain {
+    font-size: 17px;
+  }
+  .trades {
+    min-width: 480px;
+  }
+}
+
+/* Phone fit for the recent trades table. On a small phone the
+   table gives up its floor width and takes exactly the width of
+   its box, with fixed columns and wrapping cells, so no part of
+   it can reach past the edge of the screen. (Phone browsers that
+   size the page by the widest thing on it were stretching the
+   whole test page to fit this table's floor width, scroll wrap
+   or not.) Wider screens keep the roomier table above, scrolling
+   inside its wrap when it must. */
+@media (max-width: 640px) {
+  .trades {
+    min-width: 0;
+    width: 100%;
+    table-layout: fixed;
+    font-size: 13px;
+  }
+  .trades th {
+    padding-right: 8px;
+    white-space: nowrap;
+  }
+  .trades td {
+    padding-right: 8px;
+    white-space: normal;
+  }
+  .trades th:last-child,
+  .trades td:last-child {
+    padding-right: 0;
+  }
+  .trades th:nth-child(1),
+  .trades td:nth-child(1) {
+    width: 24%;
+  }
+  .trades th:nth-child(2),
+  .trades td:nth-child(2) {
+    width: 12%;
+  }
+  .trades th:nth-child(3),
+  .trades td:nth-child(3) {
+    width: 17%;
+  }
+  .trades th:nth-child(4),
+  .trades td:nth-child(4) {
+    width: 20%;
+  }
+  .trades th:nth-child(5),
+  .trades td:nth-child(5) {
+    width: 27%;
+  }
+}
+
+/* Format index and stage ladder */
+.badge.spark {
+  color: var(--amber);
+  background: var(--amber-dim);
+  border-color: rgba(251, 191, 36, 0.4);
+}
+
+.badge.climb {
+  color: var(--accent-bright);
+  background: var(--accent-dim);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.badge.spread {
+  color: #052e1b;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.badge.wave {
+  color: #052e1b;
+  background: var(--accent-bright);
+  border-color: var(--accent-bright);
+  box-shadow: 0 0 14px rgba(52, 211, 153, 0.55);
+}
+
+.format-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.format-card {
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.format-name {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.format-recipe {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.format-stats {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.format-stats b {
+  color: var(--text);
+  font-size: 15px;
+  display: block;
+}
+
+.format-members {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.format-members a,
+.format-members span {
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  text-decoration: none;
+}
+
+.format-members a:hover {
+  color: var(--accent-bright);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.fmt-chip {
+  white-space: nowrap;
+}
+
+/* Predict board */
+
+.predict-badge {
+  color: var(--accent-bright) !important;
+  border-color: rgba(16, 185, 129, 0.45) !important;
+  font-weight: 700;
+}
+
+.predict-focus {
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25), 0 0 22px rgba(52, 211, 153, 0.35);
+}
+
+.predict-linkbtn {
+  appearance: none;
+  background: none;
+  font-size: 12px;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 2px 9px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.predict-linkbtn:hover {
+  color: var(--accent-bright);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.predict-trade {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.predict-price {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 13px;
+  color: var(--faint);
+}
+
+.predict-price b {
+  color: var(--text);
+  font-size: 15px;
+  display: block;
+}
+
+.predict-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.predict-actions .action {
+  flex: 1;
+  min-width: 120px;
+}
+
+.predict-actions .action.no {
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+/* Living upgrade: bars grow to the width their number earns, the
+   stage distribution on the Format Index, format member rows and
+   previews, gain bars, the terms tick and the terms page. Every
+   motion here is driven by a real number or a real state. */
+
+.healthbar-fill {
+  transition: width 0.8s ease;
+}
+
+a.format-name {
+  color: var(--text);
+}
+
+a.format-name:hover {
+  color: var(--accent-bright);
+}
+
+.format-open {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: auto;
+}
+
+/* Coin births (Dec 4, 2026): a birth is a public event, not
+   plumbing. The Formats page carries the full birth cards; the
+   homepage carries one slim strip. A birth card shows the day
+   the coin was created and the engine evidence that earned it;
+   an expected birth shows no date unless the record holds a
+   real scheduled mint date, and only then a countdown. */
+.birth-section {
+  margin: 26px 0 6px;
+}
+
+.birth-badges {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.birth-badge {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--muted);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+
+.birth-badge-born {
+  color: #04120b;
+  background: linear-gradient(135deg, #34d399, #10b981);
+  border-color: transparent;
+}
+
+.birth-badge-soon {
+  color: var(--accent-bright);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.birth-badge-kind {
+  font-weight: 600;
+}
+
+.birth-asof {
+  color: var(--faint);
+  font-size: 12px;
+  margin: 0;
+}
+
+.birth-wait {
+  color: var(--muted);
+  font-size: 14px;
+  margin: 0;
+  margin-top: auto;
+  line-height: 1.5;
+}
+
+.birth-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 18px 0 4px;
+}
+
+.birth-strip-main {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  background: linear-gradient(180deg, var(--panel-2), var(--panel));
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 12px 16px;
+  text-decoration: none;
+  color: var(--text);
+}
+
+.birth-strip-main:hover {
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.birth-strip-name {
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.birth-strip-evidence {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.birth-strip-arrow {
+  margin-left: auto;
+  color: var(--accent-bright);
+  font-weight: 800;
+}
+
+.birth-strip-next {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--accent-bright);
+  text-decoration: none;
+}
+
+.birth-strip-next:hover {
+  text-decoration: underline;
+}
+
+/* The Formats page in rail and list dress (Dec 4, 2026, Bami's
+   walk: the page was still one long drop of full cards with no
+   way to narrow it). The biggest formats ride a sideways rail
+   of the same cards, a filter strip narrows by kind and stage,
+   and the full index reads as compact rows, one line each. */
+.format-rail {
+  display: flex;
+  gap: 14px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 16px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.format-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.format-rail-item {
+  flex: 0 0 84%;
+  max-width: 350px;
+  scroll-snap-align: start;
+  display: flex;
+}
+
+.format-rail-item .format-card {
+  flex: 1 1 auto;
+}
+
+.filter-rail {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 4px 2px 14px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.filter-rail::-webkit-scrollbar {
+  display: none;
+}
+
+.fchip {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fchip.on {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #04120b;
+}
+
+.fchip-sep {
+  flex: 0 0 auto;
+  width: 1px;
+  align-self: stretch;
+  background: var(--line);
+  margin: 4px 2px;
+}
+
+.format-list {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--panel);
+}
+
+.format-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  color: var(--text);
+  text-decoration: none;
+}
+
+.format-row + .format-row {
+  border-top: 1px solid var(--line);
+}
+
+.format-row-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.format-row-name {
+  font-weight: 700;
+  font-size: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.format-row-sub {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin-top: 2px;
+}
+
+.format-row .badge {
+  flex: 0 0 auto;
+}
+
+.stage-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: #0b1118;
+  margin: 4px 0 8px;
+}
+
+.stage-seg {
+  height: 100%;
+  transition: width 0.8s ease;
+}
+
+.stage-seg.spark {
+  background: var(--amber);
+}
+
+.stage-seg.climb {
+  background: #059669;
+}
+
+.stage-seg.spread {
+  background: var(--accent);
+}
+
+.stage-seg.wave {
+  background: var(--accent-bright);
+}
+
+.stage-seg.forming {
+  background: #3d5069;
+}
+
+.stage-legend {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.stage-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 5px;
+}
+
+.stage-dot.spark {
+  background: var(--amber);
+}
+
+.stage-dot.climb {
+  background: #059669;
+}
+
+.stage-dot.spread {
+  background: var(--accent);
+}
+
+.stage-dot.wave {
+  background: var(--accent-bright);
+}
+
+.stage-dot.forming {
+  background: #3d5069;
+}
+
+.member-previews {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.member-preview {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--text);
+  font-size: 14px;
+  padding: 6px 8px;
+  border-radius: 9px;
+}
+
+.member-preview:hover {
+  background: var(--bg-2);
+}
+
+.member-preview-name {
+  font-weight: 600;
+}
+
+.member-preview-stats {
+  color: var(--faint);
+  font-size: 12px;
+  margin-left: auto;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.member-avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 800;
+}
+
+.member-avatar-fallback.small {
+  width: 30px;
+  height: 30px;
+  font-size: 11px;
+}
+
+.member-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.member-row:last-child {
+  border-bottom: none;
+}
+
+.member-main {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.member-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.member-name a {
+  color: var(--text);
+}
+
+.member-name a:hover {
+  color: var(--accent-bright);
+}
+
+/* Whole card tap targets (Dec 5, 2026): a row whose name
+   carries a link or an arrow promises a tap, so the whole row
+   is the tap target. The name link (class card-link) stretches
+   an overlay across its row; the row's other working parts —
+   the star button, the video title links, the health how
+   link — are lifted above the overlay so they keep their own
+   taps. Member rows (format pages and Rising) and watchlist
+   rows share this one pattern. The board rows never needed
+   it: each board row already is one whole link. */
+.member-row,
+.wl-row {
+  position: relative;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.member-row a:not(.card-link),
+.member-row button,
+.wl-row a:not(.card-link),
+.wl-row button {
+  position: relative;
+  z-index: 2;
+}
+
+.member-top {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 3px;
+}
+
+.member-stats {
+  display: flex;
+  gap: 20px;
+  flex: none;
+}
+
+.member-stat {
+  text-align: right;
+}
+
+.member-stat b {
+  display: block;
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+.member-stat small {
+  color: var(--faint);
+  font-size: 11px;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.gain-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 0;
+}
+
+.gain-name {
+  flex: 0 1 220px;
+  min-width: 0;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.gain-bar {
+  flex: 1;
+  height: 8px;
+  border-radius: 999px;
+  background: #0b1118;
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+
+.gain-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669, var(--accent-bright));
+  box-shadow: 0 0 8px rgba(52, 211, 153, 0.5);
+  transition: width 0.8s ease;
+}
+
+.gain-value {
+  flex: none;
+  color: var(--accent-bright);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.terms-tick {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 13px;
+  font-size: 14px;
+  color: var(--muted);
+  cursor: pointer;
+  margin: 10px 0;
+}
+
+.terms-tick input {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.terms-tick.settled {
+  cursor: default;
+  color: var(--accent);
+}
+
+.terms-section {
+  max-width: 760px;
+  margin: 0 0 22px;
+}
+
+.terms-section h2 {
+  font-size: 17px;
+  font-weight: 800;
+  margin: 0 0 8px;
+}
+
+.terms-section p,
+.terms-section li {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.terms-section p {
+  margin: 0 0 10px;
+}
+
+.terms-section ul {
+  margin: 0 0 10px;
+  padding-left: 20px;
+}
+
+.terms-section li {
+  margin-bottom: 6px;
+}
+
+.terms-section b {
+  color: var(--text);
+}
+
+/* Depth and richness pass, inside the same tokens: layered panels
+   with a lit top edge and a real shadow, numbers at trading floor
+   size, cards that lift a touch on hover, the channel hero banner,
+   thumbnail strips, the avatar fallback tile, rings, the Predict
+   price flash and the page settle. */
+
+.card,
+.panel,
+.format-card,
+.sum-card {
+  box-shadow:
+    inset 0 1px 0 rgba(232, 238, 244, 0.05),
+    0 14px 34px rgba(0, 0, 0, 0.38);
+}
+
+.sum-value {
+  font-size: 34px;
+}
+
+.stat-box .v {
+  font-size: 24px;
+}
+
+.format-card,
+.sum-card {
+  transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+
+.format-card:hover,
+.sum-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.45);
+  box-shadow:
+    inset 0 1px 0 rgba(232, 238, 244, 0.06),
+    0 20px 40px rgba(0, 0, 0, 0.45);
+}
+
+.member-row {
+  transition: background 0.12s ease;
+  border-radius: 10px;
+  padding-left: 8px;
+  padding-right: 8px;
+}
+
+.member-row:hover {
+  background: var(--bg-2);
+}
+
+.avatar-fallback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.2));
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: var(--accent-bright);
+  font-weight: 800;
+  letter-spacing: 0.4px;
+}
+
+.hero-banner {
+  position: relative;
+  display: block;
+  margin-top: 18px;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.hero-banner img {
+  display: block;
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+}
+
+.hero-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 14px;
+  padding: 34px 18px 14px;
+  background: linear-gradient(180deg, transparent, rgba(7, 10, 14, 0.92));
+}
+
+.hero-cap-title {
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.hero-cap-views {
+  color: var(--accent-bright);
+  font-size: 14px;
+  font-weight: 700;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.format-card-thumb {
+  position: relative;
+  display: block;
+  margin: -18px -18px 2px;
+  border-radius: 14px 14px 0 0;
+  overflow: hidden;
+}
+
+.format-card-thumb img {
+  display: block;
+  width: 100%;
+  height: 118px;
+  object-fit: cover;
+}
+
+.format-card-thumb-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 20px 12px 8px;
+  background: linear-gradient(180deg, transparent, rgba(7, 10, 14, 0.9));
+  color: var(--text);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.thumb-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 16px 0 4px;
+}
+
+.thumb-strip-item {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  transition: transform 0.16s ease, border-color 0.16s ease;
+}
+
+.thumb-strip-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.45);
+}
+
+.thumb-strip-item img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.thumb-strip-cap {
+  display: block;
+  padding: 8px 10px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ring {
+  position: relative;
+  display: inline-block;
+  flex: none;
+}
+
+.ring-label {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  color: var(--accent-bright);
+  font-variant-numeric: tabular-nums;
+}
+
+.predict-price {
+  border-radius: 10px;
+  padding: 6px 8px;
+  margin: -6px -8px;
+}
+
+.predict-price.flash-up {
+  animation: flashUp 0.95s ease;
+}
+
+.predict-price.flash-down {
+  animation: flashDown 0.95s ease;
+}
+
+@keyframes flashUp {
+  0% {
+    background: rgba(16, 185, 129, 0.28);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+@keyframes flashDown {
+  0% {
+    background: rgba(248, 113, 113, 0.25);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.page-in {
+  animation: pageIn 0.22s ease;
+}
+
+@keyframes pageIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ichart {
+  animation: pageIn 0.3s ease;
+}
+
+.mover-card {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+}
+
+.spotlight {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+}
+
+@media (max-width: 900px) {
+  .thumb-strip {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .hero-banner img {
+    height: 170px;
+  }
+  .hero-cap {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+}
+
+/* Reduced motion: every effect in this sheet and in the components
+   stands down. Numbers and bars simply show their true end state. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (max-width: 900px) {
+  .member-row {
+    flex-wrap: wrap;
+  }
+  .member-stats {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    padding-left: 50px;
+  }
+  .member-stat {
+    text-align: left;
+  }
+  .member-top {
+    white-space: normal;
+  }
+  .gain-name {
+    flex-basis: 130px;
+  }
+}
+
+/* Intake: submit a channel and claim a coin */
+
+.amount.plain {
+  font-weight: 400;
+  font-size: 15px;
+}
+
+.intake-doors {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 14px;
+  margin: 24px 0 10px;
+}
+
+.intake-door {
+  display: block;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 18px;
+}
+
+.intake-door:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+  background: var(--panel-2);
+}
+
+.intake-door-title {
+  display: block;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.intake-door-sub {
+  display: block;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.intake-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.intake-row .amount {
+  flex: 1;
+}
+
+.intake-row .ghost {
+  flex: none;
+}
+
+.intake-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.intake-preview {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  margin-top: 14px;
+}
+
+.intake-preview-main {
+  min-width: 0;
+  flex: 1;
+}
+
+.intake-preview-name {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.intake-preview-sub {
+  color: var(--muted);
+  font-size: 13px;
+  word-break: break-all;
+}
+
+.intake-preview-warn {
+  color: var(--amber);
+  font-size: 13px;
+  margin-top: 4px;
+}
+
+.intake-manual {
+  margin-top: 12px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 6px;
+}
+
+.intake-results {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.intake-result {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+  width: 100%;
+}
+
+.intake-result:hover {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.intake-result-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.intake-result-name {
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.intake-result-sub {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.intake-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.intake-method {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--bg-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 13px 14px;
+  cursor: pointer;
+  font-size: 15px;
+}
+
+.intake-method.on {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+.intake-method input {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  flex: none;
+  accent-color: var(--accent);
+}
+
+.intake-method small {
+  display: block;
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 2px;
+}
+
+.intake-proof {
+  margin-top: 14px;
+  border-top: 1px solid var(--line-soft);
+  padding-top: 14px;
+}
+
+.intake-code {
+  display: inline-block;
+  background: var(--bg-2);
+  border: 1px dashed rgba(16, 185, 129, 0.55);
+  border-radius: 10px;
+  padding: 10px 16px;
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--accent-bright);
+  margin-bottom: 6px;
+  user-select: all;
+}
+
+.intake-done {
+  border-color: rgba(16, 185, 129, 0.55);
+}
+
+@media (max-width: 900px) {
+  .intake-doors,
+  .intake-grid {
+    grid-template-columns: 1fr;
+  }
+  .intake-row {
+    flex-wrap: wrap;
+  }
+}
+
+/* ============================================================
+   REDESIGN LAYER · the terminal face (December 2, 2026)
+   One strict grid discipline, one radius, one padding rhythm,
+   one type hierarchy: label small and bright enough to read,
+   number big and tabular, one supporting line. This layer sits
+   last in the cascade and reconciles every earlier block,
+   including the two conflicting mobile row blocks above.
+   ============================================================ */
+
+:root {
+  --muted-bright: #aab8c9;
+  --radius: 14px;
+}
+
+/* Contrast lift: the smallest text steps one tone brighter so a
+   stranger in sunlight can read labels without strain. */
+.band-k, .stat-box .k, .row-stat small, .member-stat small,
+.mkt-stat small, .tape-gain-k, .chart-head-k, .health-k,
+.sum-label, .chart-label, .bar-caption, .tape-sub,
+.mkt-counted, .coin-lead .s {
+  color: var(--muted-bright);
+}
+.fresh-line { color: var(--muted-bright); font-size: 13.5px; }
+
+/* Radius unity and depth from layered panels. */
+.card, .panel, .format-card, .mkt-card, .intake-door, .spotlight,
+.tape, .connect-panel { border-radius: var(--radius); }
+.stat-box, .mkt-stats { border-radius: 12px; }
+.stat-box .v, .band-v, .mkt-stat b, .member-stat b, .row-stat b,
+.tape-gain, .coins-row .num { font-variant-numeric: tabular-nums; }
+
+/* Header: sticky, blurred, one clean line at every width. The
+   nav is a single horizontally scrolling pill row; pills never
+   wrap mid phrase and the active pill never changes size. */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(7, 10, 14, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  margin: 0 -16px;
+  padding: 10px 16px 12px;
+}
+.nav {
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  max-width: 100%;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav a { white-space: nowrap; flex: 0 0 auto; }
+.tagline {
+  color: var(--muted);
+  font-size: 15px;
+  margin: 14px 0 4px;
+}
+
+/* The one wallet control, in the site's own design system. */
+.wallet-connect {
+  background: var(--accent);
+  color: #04120c;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 800;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.wallet-connect:hover { background: var(--accent-bright); }
+.wallet-connect:disabled { opacity: 0.6; cursor: wait; }
+.wallet-connect-idle { opacity: 0.55; display: inline-block; }
+.wallet-chip-wrap { position: relative; display: inline-block; }
+.wallet-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+/* Balance and wallet travel as one unit: on desktop two pills
+   with the header's own gap between them; on phones they join
+   into a single pill (see the phone block below). */
+.wallet-unit {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* The Predict purse beside the wallet pill: the same chip
+   shape as the wallet itself, read only, Predict pages only. */
+.predict-balance {
+  display: inline-flex;
+  align-items: center;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13.5px;
+  font-weight: 700;
+  padding: 7px 13px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+/* Your positions on /predict: one row per market the connected
+   wallet holds, names wrapping whole at phone width, never cut. */
+.pos-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.pos-row {
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+
+.pos-row:first-child {
+  border-top: none;
+  padding-top: 2px;
+}
+
+.pos-row:last-child {
+  padding-bottom: 2px;
+}
+
+.pos-main {
+  font-size: 15px;
+  margin: 0 0 4px;
+  overflow-wrap: break-word;
+}
+
+.pos-main + .pos-main {
+  margin-top: -2px;
+}
+
+.pos-meta {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 4px;
+  overflow-wrap: break-word;
+}
+
+.pos-meta:last-child {
+  margin-bottom: 0;
+}
+
+.pos-meta a {
+  color: var(--muted);
+}
+
+.pos-meta a.pos-claim,
+.pos-meta .pos-claim {
+  color: var(--accent-bright);
+  font-weight: 700;
+}
+
+/* The positions section's closed bar (Dec 5, 2026): the
+   section stands as one compact bar until tapped — its
+   name in the panel title's dress, the live counts beside
+   it, and the chevron that turns when the section opens.
+   The bar is a real button, so the tap, the keyboard and
+   the screen reader all get the same door. */
+.positions-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 2px 0;
+  margin: 0;
+  cursor: pointer;
+  font: inherit;
+  color: var(--text);
+  text-align: left;
+}
+
+.positions-toggle-title {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: var(--faint);
+  flex: 0 0 auto;
+}
+
+.positions-toggle-count {
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--muted-bright);
+  margin-left: auto;
+  text-align: right;
+}
+
+.positions-chevron {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.positions-chevron.open {
+  transform: rotate(180deg);
+}
+
+/* The opened section's body keeps a breath under its bar,
+   the same 12px the panel title used to leave under
+   itself. */
+.positions-panel .positions-toggle + .pos-list,
+.positions-panel .positions-toggle + .status {
+  margin-top: 12px;
+}
+
+/* A position row is itself the tap target to its market
+   (Dec 5, 2026): the row is one link, dressed exactly as
+   the row it replaces — no accent colour wash over the
+   holdings, no underline — with the open line brightening
+   under the pointer as the only hint that the whole row
+   travels. */
+.pos-row-link {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pos-row-link:hover .pos-open,
+.pos-row-link:focus-visible .pos-open {
+  color: var(--accent-bright);
+}
+
+.wallet-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 240px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+.wallet-menu-addr {
+  font-size: 11.5px;
+  color: var(--muted-bright);
+  word-break: break-all;
+  line-height: 1.5;
+}
+/* The remembered session's chip: same shape as the live chip,
+   but the dot is a hollow ring, never the filled live dot, so
+   a read only restore never dresses as a live wallet. */
+.saved-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  border: 2px solid var(--muted-bright);
+  background: transparent;
+  flex: none;
+}
+.wallet-chip-saved { color: var(--muted-bright); }
+.wallet-menu-note {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.5;
+}
+.wallet-menu-item-open { color: var(--accent-bright); }
+.wallet-menu-item {
+  background: transparent;
+  border: 1px solid var(--line);
+  color: var(--red);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 8px 10px;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* In place connect for trade slots: one clear action where the
+   trade buttons will sit, never a separate button elsewhere. */
+.connect-panel {
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--accent-dim);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 14px 0;
+}
+.connect-slot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 12px;
+}
+.action.connect-action {
+  background: var(--accent);
+  border: 1px solid transparent;
+  color: #04120c;
+  font-weight: 800;
+  width: 100%;
+}
+.action.connect-action:hover { background: var(--accent-bright); }
+.action:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Homepage stat band: four cells in one bordered band, no dead
+   space, label small, number big, one supporting line. */
+.stat-band {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+  margin: 30px 0 32px;
+}
+.band-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 16px 18px;
+  border-left: 1px solid var(--line-soft);
+  min-width: 0;
+}
+.band-cell:first-child { border-left: 0; }
+.band-k {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.band-v { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.band-v.green { color: var(--accent-bright); }
+.band-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 19px;
+  padding-top: 5px;
+}
+.band-s { font-size: 13px; color: var(--muted); }
+
+/* Market opening layout: movers left, the tape as a sticky
+   right rail on desktop; stacked, tape under movers, on phone. */
+.market-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 392px;
+  gap: 22px;
+  align-items: start;
+  margin-top: 6px;
+}
+.movers-block { min-width: 0; }
+.tape {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 16px 0 8px;
+  position: sticky;
+  top: 76px;
+}
+.tape-head { padding: 0 18px 10px; }
+.tape-title { font-size: 17px; margin: 0; }
+.tape-sub { font-size: 12.5px; display: block; margin-top: 2px; }
+.tape-rows { display: flex; flex-direction: column; }
+.tape-row {
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr) auto;
+  gap: 10px;
+  align-items: start;
+  padding: 11px 18px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text);
+}
+.tape-row:hover { background: var(--panel-2); }
+.tape-time { font-size: 11.5px; color: var(--muted-bright); padding-top: 3px; white-space: nowrap; }
+.tape-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.tape-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.tape-name { font-weight: 700; font-size: 13.5px; line-height: 1.3; overflow-wrap: break-word; }
+.tape-kind {
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--amber);
+  background: var(--amber-dim);
+  border-radius: 999px;
+  padding: 2px 8px;
+  flex: 0 0 auto;
+}
+.tape-video {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+.tape-video-t {
+  min-width: 0;
+}
+.tape-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
+.tape-gain { font-size: 17px; font-weight: 800; color: var(--accent-bright); line-height: 1.2; }
+.tape-gain-k { font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; }
+.tape-nocount { font-size: 12.5px; font-weight: 700; color: var(--muted-bright); white-space: nowrap; padding-top: 4px; }
+.tape-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
+.tape-state.is-market { color: var(--accent-bright); }
+.tape-state.is-basket { color: var(--muted-bright); }
+.tape-state.is-none { color: var(--muted); font-weight: 600; }
+.state-strip-line { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 0 6px; }
+.state-strip-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+.tape-more {
+  background: none;
+  border: 0;
+  border-top: 1px solid var(--line-soft);
+  color: var(--accent-bright);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+  width: 100%;
+  padding: 12px;
+  cursor: pointer;
+}
+.tape-empty, .empty-note {
+  border: 1px dashed var(--line);
+  border-radius: 12px;
+  padding: 16px 18px;
+  color: var(--muted-bright);
+  background: var(--panel);
+  font-size: 14px;
+}
+.tape-empty { border: 0; background: none; padding: 4px 18px 14px; }
+
+/* For creators strip. */
+.creators-strip {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  background: var(--accent-dim);
+  border-radius: var(--radius);
+  padding: 16px 20px;
+  margin: 32px 0 8px;
+}
+.creators-line { margin: 0; font-size: 15.5px; flex: 1 1 320px; }
+
+/* Breakout alerts strip and the soft signup form. One email
+   field, one button, one plain line; it never gates anything. */
+.alerts-strip {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 32px 0 8px;
+}
+.alerts-copy { flex: 1 1 300px; min-width: 0; }
+.alerts-title { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
+.alerts-line { margin: 0; color: var(--muted-bright); font-size: 14.5px; }
+.alerts-strip .signup-form { flex: 1 1 340px; }
+
+.signup-form { min-width: 0; }
+.signup-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.signup-input { flex: 1 1 180px; width: auto; font-size: 15px; }
+.signup-btn { font-family: inherit; white-space: nowrap; border: none; cursor: pointer; }
+.signup-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+.signup-tg { white-space: nowrap; align-self: center; }
+.signup-line {
+  margin: 9px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+}
+.signup-line.ok { color: var(--accent-bright); font-size: 14px; }
+.signup-line.err { color: var(--red); }
+.signup-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+/* The compact row wraps: set to nowrap it could not shrink
+   below the combined min-content of the input, the button and
+   the nowrap Telegram link (about 500px), and that overflow
+   widened the layout viewport on phone WebViews, shrinking
+   every page to about 70 percent width with a black band. */
+.signup-form.compact .signup-row { flex-wrap: wrap; }
+.signup-form.compact .signup-input { flex: 1 1 140px; font-size: 14px; padding: 9px 11px; }
+.signup-form.compact .signup-btn { padding: 9px 13px; font-size: 14px; }
+.signup-form.compact .signup-line { font-size: 12.5px; }
+
+/* The soft signup ask: a small card that slides into the bottom
+   corner once a visitor has opened a second page or tapped a
+   trade connect. It is never a wall and never a modal. Its layer
+   sits below the sticky header (z-index 50), so it can never
+   cover the wallet pill, and its corner is clear of every trade
+   control. On a phone it becomes a bottom sheet above the safe
+   area, clear of the header and the faucet, which live in the
+   page flow and at the top. One tap on its close control, or a
+   signup anywhere on the site, puts it away for good. */
+.alerts-prompt {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 40;
+  width: min(348px, calc(100vw - 24px));
+  background: var(--panel);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius);
+  padding: 16px 18px 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  animation: alertsPromptIn 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes alertsPromptIn {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.alerts-prompt-close {
+  position: absolute;
+  top: 6px;
+  right: 8px;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1;
+  padding: 6px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.alerts-prompt-close:hover { color: var(--text); }
+.alerts-prompt-title { margin: 0 22px 4px 0; font-size: 17px; font-weight: 800; }
+.alerts-prompt-line { margin: 0 0 12px; color: var(--muted-bright); font-size: 14px; }
+.alerts-prompt-row {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  flex-wrap: wrap;
+}
+.alerts-prompt-input { flex: 1 1 150px; }
+.alerts-prompt-thanks {
+  margin: 4px 22px 6px 0;
+  color: var(--accent-bright);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .alerts-prompt {
+    right: 12px;
+    left: 12px;
+    width: auto;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+}
+
+/* Phone slimming for the soft ask. On Bami's phone the first
+   build filled most of the viewport: the row wrapped, so the
+   field and the button stacked, and the card read as a
+   takeover instead of a polite ask. At phone widths the card
+   is now a compact strip: heading and close share one row,
+   the explanation sits tight under it, the email field and
+   the Alert me button share ONE row (field flexible, button
+   fixed, min-width 0 so nothing can force a wrap), and the
+   consent line rides underneath in smaller type. The consent
+   wording itself is untouched; only its size and spacing
+   shrink. Desktop keeps the corner card exactly as built. */
+@media (max-width: 480px) {
+  .alerts-prompt {
+    padding: 12px 14px 10px;
+  }
+  .alerts-prompt-close {
+    top: 4px;
+    right: 6px;
+    padding: 4px;
+  }
+  .alerts-prompt-title {
+    margin: 0 22px 2px 0;
+    font-size: 15.5px;
+  }
+  .alerts-prompt-line {
+    margin: 0 0 9px;
+    font-size: 13px;
+    line-height: 1.35;
+  }
+  .alerts-prompt-row {
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+  .alerts-prompt .alerts-prompt-input {
+    flex: 1 1 0;
+    min-width: 0;
+    width: auto;
+    padding: 9px 12px;
+    font-size: 15px;
+  }
+  .alerts-prompt-row .signup-btn {
+    flex: 0 0 auto;
+    padding: 9px 16px;
+  }
+  .alerts-prompt .signup-line {
+    margin-top: 7px;
+    font-size: 11.5px;
+    line-height: 1.4;
+  }
+}
+
+/* Index rows: one fixed grid, identical on every row. rank |
+   main | health | gain | stats (3) | trend. */
+.rows-head, .row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1.55fr) 104px 124px minmax(0, 1.5fr) 118px;
+  gap: 14px;
+  align-items: center;
+}
+.rows-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted-bright);
+  padding: 10px 14px 8px;
+}
+.rows-head .head-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.rows { border-top: 1px solid var(--line-soft); }
+.row {
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+}
+.row:hover { background: var(--panel); }
+.row-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.row-text { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+.row-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15.5px;
+}
+.row-pills { display: flex; gap: 6px; flex-wrap: wrap; overflow: visible; }
+.row-pills > * { flex: none; white-space: nowrap; }
+.health-cell { display: flex; flex-direction: column; gap: 3px; }
+.health-k { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.health-top { display: flex; align-items: center; gap: 8px; }
+.health-score { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
+/* In a card the health number leads: larger than the ring beside
+   it, read first, with the ring as its honest fill picture. */
+.health-top .health-score { font-size: 21px; }
+.gain-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.gain-none { font-size: 13px; color: var(--muted-bright); }
+.yt-link { font-size: 12.5px; color: var(--muted-bright); cursor: pointer; }
+.yt-link:hover { color: var(--accent-bright); }
+.row-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.name-text { min-width: 0; overflow-wrap: break-word; }
+.row-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+/* Higher specificity than the legacy mobile blocks above, so
+   the stat never renders as a squeezed side by side pair. */
+.row .row-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1px;
+  flex: none;
+  order: 0;
+}
+.row-stat b { font-size: 16.5px; font-weight: 800; white-space: nowrap; }
+.row-stat small { font-size: 11.5px; }
+.row-spark { display: flex; justify-content: flex-end; }
+
+/* Member rows: the same discipline on the format page. */
+.member-row {
+  display: grid;
+  grid-template-columns: 28px 40px minmax(0, 1fr) auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 4px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.member-row:last-child { border-bottom: 0; }
+.member-main { min-width: 0; }
+.member-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; }
+.member-top {
+  font-size: 13.5px;
+  color: var(--muted);
+  margin-top: 3px;
+}
+/* The format's own videos on a member row: the count line, then
+   one title per line, quiet under the channel name. Titles wrap
+   whole, never clipped mid word; the row grows honestly with
+   however many videos the channel has inside the format. */
+.member-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 5px;
+}
+.member-videos-label {
+  font-size: 11.5px;
+  color: var(--faint);
+  letter-spacing: 0.02em;
+}
+.member-video {
+  font-size: 13.5px;
+  color: var(--muted);
+  line-height: 1.35;
+}
+.member-video a { color: var(--muted); }
+.member-video a:hover { color: var(--accent-bright); }
+.member-stats { display: grid; grid-template-columns: repeat(4, minmax(92px, auto)); gap: 18px; }
+.member-stat { display: flex; flex-direction: column; gap: 1px; }
+.member-stat b { font-size: 16px; font-weight: 800; white-space: nowrap; }
+.member-stat small { font-size: 11.5px; }
+
+/* Format cover art and cards. The cover leads every card; it is
+   the format's own designed art, never a member's video. */
+.format-cover { position: relative; border-radius: 12px; overflow: hidden; background: var(--bg-2); }
+.format-cover svg { display: block; width: 100%; height: auto; }
+.format-cover-title {
+  position: absolute;
+  left: 16px;
+  bottom: 12px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  color: var(--text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+  max-width: 62%;
+  line-height: 1.2;
+}
+.format-card { display: flex; flex-direction: column; gap: 12px; }
+.format-card-cover { display: block; margin: -18px -18px 2px; }
+.format-card-cover .format-cover { border-radius: 13px 13px 0 0; }
+.format-card-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.format-stats.grid4 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 18px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  padding: 13px 15px;
+}
+.format-stats.grid4 span { display: flex; flex-direction: column; gap: 1px; font-size: 12px; color: var(--muted-bright); }
+.format-stats.grid4 b { font-size: 19px; color: var(--text); }
+.format-banner { border-radius: var(--radius); margin-top: 14px; }
+.format-head { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
+.format-head-main { min-width: 0; }
+.format-head-badges { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+
+/* Predict market cards: compressed, one read. */
+.mkt-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.mkt-card.predict-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mkt-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.mkt-tag { font-size: 12.5px; color: var(--muted-bright); }
+.mkt-ends { margin-left: auto; font-size: 12.5px; color: var(--muted-bright); white-space: nowrap; }
+.mkt-question { font-size: 18.5px; line-height: 1.35; margin: 0; font-weight: 700; }
+.mkt-crossnote { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.mkt-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  padding: 12px 14px;
+}
+.mkt-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.mkt-stat b { font-size: 19px; font-weight: 800; }
+.mkt-stat small { font-size: 11.5px; line-height: 1.35; }
+.mkt-progress { display: flex; align-items: center; gap: 12px; }
+.mkt-progress-track {
+  flex: 1;
+  height: 6px;
+  background: var(--line-soft);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.mkt-progress-fill {
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  border-radius: 999px;
+}
+.mkt-progress-label { font-size: 12.5px; white-space: nowrap; }
+.mkt-counted { margin: 0; font-size: 13.5px; font-weight: 600; }
+.mkt-settle { margin: 0; font-size: 14px; line-height: 1.55; }
+.mkt-details summary {
+  cursor: pointer;
+  color: var(--accent-bright);
+  font-size: 13.5px;
+  font-weight: 700;
+  list-style: none;
+}
+.mkt-details summary::-webkit-details-marker { display: none; }
+.mkt-details summary::before { content: "▸ "; }
+.mkt-details[open ] summary::before { content: "▾ "; }
+.mkt-details p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
+.mkt-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13.5px; }
+
+/* Coins surface. */
+.coin-lead-cover { border-radius: var(--radius); }
+.coin-lead-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin: 16px 0 4px;
+}
+.coin-lead-name { font-size: 24px; margin: 0; }
+.coin-lead-badges { display: inline-flex; gap: 8px; flex-wrap: wrap; }
+.coin-trade-panel { margin-top: 20px; }
+.coins-table { border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.coins-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 0.7fr 0.9fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 16px;
+  border-top: 1px solid var(--line-soft);
+  color: var(--text);
+  background: var(--panel);
+}
+.coins-row:first-child { border-top: 0; }
+a.coins-row:hover { background: var(--panel-2); }
+.coins-head {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted-bright);
+  background: var(--bg-2);
+}
+.coins-coin { font-weight: 800; }
+
+/* Channel page chart head. */
+.chart-head { display: flex; gap: 36px; flex-wrap: wrap; margin: 12px 0 4px; }
+.chart-head-cell { display: flex; flex-direction: column; gap: 2px; }
+.chart-head-k { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.chart-head-v { font-size: 24px; font-weight: 800; line-height: 1.2; }
+
+/* Footer: how it works, terms and Telegram live here now. */
+.site-foot {
+  margin-top: 56px;
+  border-top: 1px solid var(--line-soft);
+  padding: 22px 0 4px;
+}
+.foot-main {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+.foot-brand { display: inline-flex; align-items: center; gap: 9px; }
+.foot-wordmark { font-weight: 800; font-size: 16px; }
+.foot-wordmark em { font-style: normal; color: var(--accent-bright); }
+.foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.foot-links a { color: var(--muted-bright); font-size: 14px; font-weight: 600; }
+.foot-links a:hover { color: var(--accent-bright); }
+.foot-note { margin-left: auto; color: var(--muted); font-size: 13px; }
+
+@media (min-width: 901px) {
+  .row-stats { border-left: 1px solid var(--line-soft); padding-left: 18px; }
+}
+
+/* Phone discipline: the same grids, reflowed, nothing floating. */
+@media (max-width: 900px) {
+  /* Phone header: a strict, calm system on a solid ground, so
+     page content can never show through it. Row one is the
+     brand, the alerts bell and the wallet unit; row two is the
+     nav; the test mode pill never floats — it closes the
+     header as a slim full width strip. */
+  .site-head {
+    flex-wrap: wrap;
+    row-gap: 8px;
+    background: var(--bg-2);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .head-right { display: contents; }
+  .nav { order: 5; flex: 1 1 100%; padding-bottom: 2px; }
+  .live-badge {
+    order: 6;
+    flex: 1 1 100%;
+    justify-content: center;
+    margin-left: 0;
+    padding: 5px 10px;
+    font-size: 11px;
+    border-radius: 10px;
+  }
+  .alerts-bell {
+    margin-left: auto;
+    width: auto;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  .alerts-bell-label { display: inline; }
+  /* Balance and wallet as one pill: no gap, the balance loses
+     its right edge and the wallet chip's own left border
+     becomes the divider between the two figures. With no
+     balance beside it the wallet keeps its full pill shape. */
+  .wallet-unit { gap: 0; }
+  .wallet-unit .predict-balance {
+    border-top-right-radius: 0;
+    border-bottom-right-radius: 0;
+    border-right: 0;
+  }
+  .wallet-unit .predict-balance + .wallet-chip-wrap .wallet-chip,
+  .wallet-unit .predict-balance + .wallet-connect {
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+  }
+  .wordmark { font-size: 21px; }
+  .market-open { grid-template-columns: minmax(0, 1fr); }
+  .tape { position: static; }
+  .stat-band { grid-template-columns: 1fr 1fr; }
+  .band-cell { border-top: 1px solid var(--line-soft); }
+  .band-cell:nth-child(-n + 2) { border-top: 0; }
+  .band-cell:nth-child(odd) { border-left: 0; }
+  .band-v { font-size: 25px; }
+  .rows-head { display: none; }
+  .row {
+    grid-template-areas:
+      "rank main health"
+      "rank main gain"
+      "rank stats stats";
+    grid-template-columns: 26px minmax(0, 1fr) 130px;
+    gap: 8px 12px;
+    padding: 13px 12px;
+  }
+  .row .rank { grid-area: rank; }
+  /* (0,2,0) on purpose: the legacy mobile block above assigns
+     grid-area: name to this same element, and only an equal or
+     higher specificity later in the cascade takes the slot. */
+  .row .row-main { grid-area: main; flex: none; }
+  .row .health-cell { margin-left: 0; }
+  .health-cell { grid-area: health; align-items: flex-end; }
+  .health-top { flex-direction: row; }
+  .row-name .ticker-chip { display: none; }
+  .row-pills { flex-wrap: wrap; row-gap: 4px; overflow: visible; }
+  .gain-cell .move-chip { font-size: 12.5px; }
+  .gain-cell { grid-area: gain; align-items: flex-end; }
+  .row-stats { grid-area: stats; padding-top: 10px; border-top: 1px solid var(--line-soft); }
+  .row-spark { display: none; }
+  .member-row {
+    grid-template-areas:
+      "rank avatar main"
+      "rank stats stats";
+    grid-template-columns: 24px 40px minmax(0, 1fr);
+    gap: 8px 12px;
+  }
+  .member-row .rank { grid-area: rank; }
+  .member-row > :nth-child(2) { grid-area: avatar; }
+  .member-row .member-main { grid-area: main; }
+  .member-row .member-stats {
+    grid-area: stats;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 14px;
+    padding-top: 8px;
+  }
+  .member-stat b { font-size: 14.5px; white-space: normal; }
+  .member-top { white-space: normal; }
+  .coins-row { grid-template-columns: 1fr auto; }
+  .coins-head { display: none; }
+  .coins-row span:nth-child(2),
+  .coins-row span:nth-child(3),
+  .coins-row span:nth-child(4) { display: none; }
+  .coins-row .coins-coin { display: block; }
+  .coins-row span:nth-child(5) { display: block; }
+  .foot-note { margin-left: 0; flex: 1 1 100%; }
+  .chart-head { gap: 24px; }
+  .format-cover-title { font-size: 16.5px; }
+}
+
+/* Board rows at tight phone widths: a pill never truncates mid
+   word. Where the format pill cannot fit whole it drops out
+   entirely and the category pill stays. */
+@media (max-width: 560px) {
+  .row .fmt-chip { display: none; }
+}
+
+/* The nav at tight phone widths: all five items fully readable
+   at 360px. Spacing and type tighten first; a word is never
+   cut. The row keeps its sideways scroll as a safety net only. */
+@media (max-width: 640px) {
+  .nav { gap: 2px; }
+  .nav a { padding: 6px 7px; font-size: 13px; }
+}
+
+/* Watchlist: the star, and the watchlist page rows. The star is
+   a quiet ghost button everywhere a channel stands; filled
+   amber means the channel is on the visitor's list. The list
+   itself lives in the visitor's browser, so the star carries no
+   motion of its own: it changes only when the visitor taps it. */
+.star-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: var(--muted-bright);
+  cursor: pointer;
+  flex: none;
+  transition: color 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.star-btn.labeled {
+  width: auto;
+  height: 36px;
+  padding: 0 12px;
+  gap: 7px;
+  border-color: var(--line);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 700;
+}
+.star-btn:hover { color: var(--amber); background: var(--panel-2); }
+.star-btn.on { color: var(--amber); }
+.star-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.row-star { margin-left: auto; align-self: center; }
+
+.wl-rows { border-top: 1px solid var(--line-soft); }
+.wl-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.5fr) 104px 124px minmax(0, 1.3fr) 34px;
+  gap: 14px;
+  align-items: center;
+  padding: 13px 14px;
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+}
+.wl-row:hover { background: var(--panel); }
+.wl-main { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.wl-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.wl-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15.5px;
+}
+.wl-name a { color: var(--text); }
+.wl-top {
+  font-size: 13px;
+  color: var(--muted);
+}
+.wl-gain { display: flex; align-items: flex-start; }
+.wl-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
+.wl-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+.wl-stat b { font-size: 16.5px; font-weight: 800; white-space: nowrap; }
+.wl-stat small { font-size: 11.5px; }
+.wl-star { display: flex; justify-content: flex-end; }
+.wl-unmeasured {
+  grid-column: 2 / 5;
+  font-size: 13.5px;
+  color: var(--muted-bright);
+  line-height: 1.5;
+}
+.wl-empty {
+  border: 1px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 26px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.wl-empty-title { margin: 0; font-size: 18px; font-weight: 800; }
+.wl-empty-line { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.6; max-width: 520px; }
+
+@media (max-width: 900px) {
+  .wl-row {
+    grid-template-areas:
+      "main health star"
+      "main gain star"
+      "stats stats stats";
+    grid-template-columns: minmax(0, 1fr) 130px 34px;
+    gap: 8px 12px;
+    padding: 13px 12px;
+  }
+  .wl-main { grid-area: main; }
+  .wl-row .health-cell { grid-area: health; align-items: flex-end; }
+  .wl-gain { grid-area: gain; justify-content: flex-end; }
+  .wl-stats {
+    grid-area: stats;
+    padding-top: 10px;
+    border-top: 1px solid var(--line-soft);
+  }
+  .wl-star { grid-area: star; align-self: start; }
+  .wl-unmeasured { grid-column: 1 / -1; }
+}
+
+/* Board row star: on desktop the star ends the row in its own
+   grid slot. On a phone there is no width to spare, so the end
+   cell hides and a twin star rides at the end of the name line
+   instead; both read the same store, so they can never disagree.
+   These rules sit after the redesign blocks and take the slot
+   from them on purpose. */
+.rows-head, .row {
+  grid-template-columns: 32px minmax(0, 1.55fr) 104px 124px minmax(0, 1.5fr) 118px 34px;
+}
+.row-star-cell { display: flex; justify-content: flex-end; align-items: center; }
+.row-star-inline { display: none; }
+
+@media (max-width: 900px) {
+  /* Board rows on a phone: the name takes its own full line
+     across the row, so no channel name ever truncates against
+     the star, the health value and the ring. Health and the
+     24h gain share the line under the name, health on the left
+     with its HEALTH label fully visible, the gain on the
+     right, and the stats close the row. Vertical padding is
+     tighter than the stacked layout this replaces. Desktop
+     rows are untouched. */
+  .row {
+    grid-template-areas:
+      "rank main main"
+      "rank health gain"
+      "rank stats stats";
+    grid-template-columns: 26px minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 10px 12px;
+  }
+  .row .health-cell { align-items: flex-start; }
+  .row .health-top { flex-direction: row; }
+  .row .row-name { white-space: normal; overflow: visible; }
+  .row .name-text {
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+  }
+  .row .row-star-cell { display: none; }
+  .row-star-inline { display: inline-flex; flex: none; }
+  .row-star-inline .star-btn { width: 28px; height: 28px; }
+  /* The watchlist name keeps its full width on a phone: the
+     ticker chip drops out, as it does on the board rows. */
+  .wl-name .ticker-chip { display: none; }
+  .wl-row { grid-template-columns: minmax(0, 1fr) 118px 34px; }
+}
+
+/* Predict top panels: the judge demo walkthrough and the one
+   click tester money slot. Compact, one read, phone first. */
+.demo-panel { margin: 28px 0 24px; }
+.demo-steps {
+  margin: 0;
+  padding-left: 22px;
+  color: var(--text);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.demo-steps li { margin: 4px 0; }
+.demo-note {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 12px 0 0;
+}
+.demo-note a { color: var(--accent); font-weight: 700; }
+.tester-panel { margin: 0 0 28px; }
+
+/* Air between the stacked sections on Predict: each block stands
+   apart as its own piece, and the markets board carries its own
+   title, so guidance, money tools and goods stop reading as one
+   chunk. */
+.positions-panel { margin: 28px 0; }
+.markets-block { margin-top: 34px; }
+.markets-block .section-title { margin-top: 0; }
+.tester-copy {
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+  margin: 0 0 6px;
+}
+.tester-action { margin-top: 10px; }
+.tester-status { margin-top: 10px; overflow-wrap: anywhere; }
+
+/* The creators strip carries both doors side by side: Submit in
+   the quiet outline style, Claim as the filled call to action. */
+.creators-actions { display: inline-flex; gap: 10px; flex-wrap: wrap; }
+.cta-quiet {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid rgba(16, 185, 129, 0.55);
+}
+.cta-quiet:hover { background: rgba(16, 185, 129, 0.12); }
+
+/* ============================================================
+   PHASE B · ROOT DESIGN OVERHAUL FOUNDATION (Dec 3, 2026)
+   The design system made code: tokens, the type and spacing
+   scales as classes, one dressing per component kind, the
+   health display and the rebuilt header system. This layer
+   sits last in the cascade and reconciles every earlier block
+   with the system; later phases consume these classes and do
+   not invent new dressings. The model is a modern trading
+   product: cards, colour and space carry the meaning, few
+   words, numbers first. Never article dressing.
+   ============================================================ */
+
+:root {
+  /* Type scale (system-ui stack, unchanged) */
+  --fs-display: 30px;
+  --fs-title: 21px;
+  --fs-cardname: 17px;
+  --fs-numhero: 26px;
+  --fs-num: 16px;
+  --fs-body: 15px;
+  --fs-label: 12px;
+  --fs-micro: 12px;
+  /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-section: 32px;
+  --space-section-lg: 48px;
+  /* Radii: cards 16, trade surfaces 20, pills fully round */
+  --radius-card: 16px;
+  --radius-trade: 20px;
+}
+
+/* Type utilities: one step, one class. Numbers always tabular. */
+.t-display { font-size: var(--fs-display); font-weight: 800; letter-spacing: -0.5px; line-height: 1.15; }
+.t-title { font-size: var(--fs-title); font-weight: 750; letter-spacing: -0.3px; line-height: 1.25; }
+.t-cardname { font-size: var(--fs-cardname); font-weight: 700; line-height: 1.3; }
+.t-numhero { font-size: var(--fs-numhero); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+.t-num { font-size: var(--fs-num); font-weight: 700; font-variant-numeric: tabular-nums; }
+.t-body { font-size: var(--fs-body); font-weight: 400; line-height: 1.5; }
+.t-label {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+.t-micro { font-size: var(--fs-micro); font-weight: 400; color: var(--muted); }
+
+/* Section shell: a Label eyebrow or a Title, its content, then
+   air — 32px between sections, 48px before a new kind of
+   section. If two blocks touch, one of them is wrong. */
+.section { margin-top: var(--space-section); }
+.section-lg { margin-top: var(--space-section-lg); }
+.section:first-child { margin-top: 0; }
+.section-eyebrow {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 var(--space-2);
+}
+.section-head { margin: 0 0 var(--space-4); }
+
+/* No shadow anywhere on the site: depth comes from surface
+   colour steps only (--bg, --bg-2, --panel, --panel-2). */
+.card, .panel, .format-card, .sum-card, .mover-card, .spotlight,
+.hero-banner, .wallet-menu, .alerts-prompt {
+  box-shadow: none;
+}
+
+/* Guide block, refined: the one quiet style for every
+   instruction, walkthrough and explainer. Recessed --bg-2
+   ground, --line-soft border, 16px radius, Label heading, Body
+   text at --muted. Guidance never uses --panel, never carries
+   a price, a button row or a hero number. Raised card means
+   goods, recessed block means guidance. (The cancelled wave's
+   .guide/.guide-tag are adopted and corrected to this ground:
+   the wave dressed the guide on --panel, the goods surface.) */
+.guide {
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-card);
+  box-shadow: none;
+}
+.guide .panel-title {
+  font-size: var(--fs-label);
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+.guide-tag {
+  font-size: var(--fs-label);
+  letter-spacing: 1.2px;
+  color: var(--muted);
+  border-color: var(--line-soft);
+  background: var(--bg-2);
+}
+
+/* Market card: --panel shell, 16px radius. The question as
+   Card name, the live split as a two colour bar with the two
+   prices as Numbers at each end (the price IS the picture),
+   the counted line as a slim progress bar, a deadline chip.
+   No sentences on the card beyond the question. .mkt-card is
+   the same shell under its working name. */
+.market-card, .mkt-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+}
+.split-bar {
+  display: flex;
+  height: 10px;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--line-soft);
+  background: var(--bg-2);
+}
+.split-yes { background: var(--accent); height: 100%; transition: width 0.6s ease; }
+.split-no { background: var(--red); height: 100%; transition: width 0.6s ease; }
+.split-prices {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--space-3);
+  font-variant-numeric: tabular-nums;
+}
+.split-price { font-size: var(--fs-num); font-weight: 700; }
+.split-price.yes { color: var(--accent-bright); }
+.split-price.no { color: var(--red); }
+.line-progress {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg-2);
+  border: 1px solid var(--line-soft);
+  overflow: hidden;
+}
+.line-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  transition: width 0.6s ease;
+}
+
+/* Coin card: the market card's shell. Price as Number hero,
+   the 24h move as a coloured chip, sparkline right. The lead
+   coin is featured: --panel-2, 20px padding. */
+.coin-card {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.coin-card.featured {
+  background: var(--panel-2);
+  border-radius: var(--radius-trade);
+  padding: 20px;
+}
+.coin-price { font-size: var(--fs-numhero); font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.15; }
+
+/* Channel row: a list item, not a stacked card. Avatar, name
+   whole on its own line, one stat line, the move chip; rows
+   divide with --line-soft so a list reads as a scannable
+   table. (.rows/.row above already wear this on the board;
+   .channel-row is the shared name later phases place.) */
+.channel-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--line-soft);
+  color: var(--text);
+  min-width: 0;
+}
+.channel-row:last-child { border-bottom: none; }
+.channel-row:hover { background: var(--panel); }
+
+/* Family group container (Predict): a tinted wash with the
+   family accent band on the left edge, holding its member
+   market cards, headed by one Label line naming the family.
+   The grouping is the disclosure; no explanatory sentences. */
+.family-group {
+  border: 1px solid var(--line-soft);
+  border-left: 3px solid var(--line);
+  border-radius: var(--radius-card);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+.family-group.violet { background: var(--violet-dim); border-left-color: var(--violet); }
+.family-group.amber { background: var(--amber-dim); border-left-color: var(--amber); }
+.family-label {
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0;
+}
+.family-group.violet .family-label { color: var(--violet); }
+.family-group.amber .family-label { color: var(--amber); }
+.family-group .market-card, .family-group .mkt-card { background: var(--panel); }
+
+/* Pill and chip family: one chip shape — round, Label type,
+   a dim fill in the meaning's colour. No chip invents its own
+   colours or shape. .move-chip and .badge above are members
+   of this family and keep their working names. */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--fs-label);
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+  background: var(--panel-2);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.chip-up { color: var(--accent-bright); background: var(--accent-dim); border-color: rgba(16, 185, 129, 0.45); }
+.chip-down { color: var(--red); background: var(--red-dim); border-color: rgba(248, 113, 113, 0.4); }
+.deadline-chip { color: var(--muted); background: var(--panel-2); border-color: var(--line); }
+.deadline-chip.soon { color: var(--amber); background: var(--amber-dim); border-color: rgba(251, 191, 36, 0.4); }
+.badge-new { color: #052e1b; background: var(--accent-bright); border-color: var(--accent-bright); text-transform: uppercase; }
+.family-chip.violet { color: var(--violet); background: var(--violet-dim); border-color: rgba(167, 139, 250, 0.45); }
+.family-chip.amber { color: var(--amber); background: var(--amber-dim); border-color: rgba(251, 191, 36, 0.45); }
+.family-chip.teal { color: #2dd4bf; background: rgba(45, 212, 191, 0.12); border-color: rgba(45, 212, 191, 0.45); }
+
+/* Buttons: one primary action per surface. Primary is the
+   emerald fill with dark text, fully round; secondary is
+   --panel-2 with the strong border. (.action and .cta above
+   are the primary under their working names; .ghost remains
+   the quiet outline action.) */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #04150d;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  padding: 11px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-primary:hover:not(:disabled) { background: var(--accent-bright); border-color: var(--accent-bright); }
+.btn-primary:disabled { opacity: 0.45; cursor: not-allowed; }
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--panel-2);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  padding: 11px 20px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn-secondary:hover:not(:disabled) { border-color: var(--faint); }
+.btn-secondary:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* Back door: every detail page opens with it — an arrow and
+   the destination named in words, at the top of the page.
+   BackLink.js honours the arrival path (PathTracker) and
+   falls back to the page type's home. */
+.back-link, .back-door {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: var(--space-2) 0 var(--space-4);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.back-link:hover, .back-door:hover { color: var(--accent-bright); }
+
+/* Tape row dressing stands as fixed on Dec 3 (names whole,
+   relative times, no health pill, "Not counted yet"); the gain
+   at the right reads as the family's move figure. Nothing to
+   add here beyond the family alignment: */
+.tape-side .tape-gain { font-variant-numeric: tabular-nums; }
+
+/* Health display (see components/HealthMark.js): the ONE
+   health component, Wave 1 of the redesign. The number leads,
+   printed once, with one plain word beside it; under them the
+   banded gauge — four equal band segments, the channel's own
+   band lit, a needle at the score's true place on the banded
+   scale, and the join marks (0, 0.5, 1, 3, 10+) under the
+   track. Slate number below 1.0, emerald at and above it:
+   green is earned. There is no "out of 10" anywhere. The
+   hero variant is the same gauge at hero size, with the
+   band names printed and the score riding in a pill. */
+.healthmark { display: flex; flex-direction: column; gap: 5px; min-width: 0; width: 100%; }
+.healthmark-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.healthmark-num { font-size: var(--fs-num); font-weight: 700; font-variant-numeric: tabular-nums; }
+.healthmark.is-below .healthmark-num { color: #94a3b8; }
+.healthmark.is-above .healthmark-num { color: var(--accent-bright); }
+.healthmark-hero { flex: 1 1 300px; max-width: 560px; }
+.healthmark-hero-num { font-size: var(--fs-numhero); font-weight: 800; line-height: 1.1; }
+.healthmark-word {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--muted-bright);
+  white-space: nowrap;
+}
+/* The row gauge (Dec 4, 2026, evening): the hero's banded
+   track at row size — four equal band segments in the hero's
+   own segment colours, the channel's band lit, a needle
+   standing taller than the track at the score's true place
+   on the banded scale, and the join marks (0, 0.5, 1, 3,
+   10+) under the track. It replaces the row's old plain
+   linear fill, which saturated solid at every score of 10
+   and above and so drew the same full green line for a 10.00
+   and a 25.59 (Bami's board screenshot, 20:34 WAT). No
+   transform anywhere, for the Fix Wave 6b layer reason the
+   hero gauge's note records: the needle centres by its own
+   width in the left offset, and at the track's two ends it
+   sits flush inside instead of centring on the edge. */
+.healthrowgauge { position: relative; display: block; }
+.healthrowgauge-track { display: flex; gap: 3px; height: 8px; margin-top: 3px; }
+.healthrowgauge-needle {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 14px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.healthrowgauge-marks {
+  position: relative;
+  display: block;
+  height: 15px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--faint);
+}
+/* The gloss as its own line under the component (Fix Wave 6):
+   the whole short sentence, never a fragment clipped beside
+   the tick. It prints on a page's first appearance of the
+   component only; callers pass gloss={false} after that. */
+.healthmark-glossline {
+  display: block;
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: var(--faint);
+}
+/* The gloss standing alone at a section head (the /formats
+   member rows and the format page's members panel), where it
+   is said once for every row under it. */
+.health-gloss-note {
+  font-size: 12.5px;
+  color: var(--faint);
+  margin: 0 0 12px;
+}
+.healthmark-unknown { font-size: 14px; font-weight: 600; color: var(--muted); }
+/* The banded gauge (channel page hero, Dec 4, 2026): four
+   band segments of equal width in the house colours — slate
+   climbing to emerald — with the channel's own band lit and
+   the rest dimmed, the band names under the track and the
+   join marks (0, 0.5, 1, 3, 10+) under those. Nothing in the
+   gauge is transformed: a transformed element takes its own
+   composited layer, and a bar layer is what blinked over the
+   board's sticky head in Fix Wave 6b. The marker centres by
+   its own width in the left offset, the value pill anchors
+   to whichever side of the track has room, and the join
+   marks centre by the width trick the old scale used. */
+.healthgauge { position: relative; display: block; margin-top: 4px; }
+.healthgauge-track { display: flex; gap: 3px; margin-top: 27px; height: 10px; }
+.healthgauge-seg { flex: 1 1 0; border-radius: 3px; opacity: 0.35; }
+.healthgauge-seg-0 { background: linear-gradient(90deg, #2b3646, #3c4b61); }
+.healthgauge-seg-1 { background: linear-gradient(90deg, #475569, #64748b); }
+.healthgauge-seg-2 { background: linear-gradient(90deg, #065f46, #059669); }
+.healthgauge-seg-3 { background: linear-gradient(90deg, #059669, var(--accent-bright)); }
+.healthgauge-seg.on { opacity: 1; }
+.healthgauge-marker { position: absolute; top: 0; width: 2px; height: 41px; }
+.healthgauge-pill {
+  position: absolute;
+  top: 0;
+  left: -3px;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  color: #0b1118;
+  background: var(--text);
+  border-radius: 999px;
+  padding: 3px 7px;
+  white-space: nowrap;
+}
+.healthgauge-pill.flip { left: auto; right: -3px; }
+.healthgauge-caret {
+  position: absolute;
+  top: 19px;
+  left: -4px;
+  width: 0;
+  height: 0;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 6px solid var(--text);
+}
+.healthgauge-needle {
+  position: absolute;
+  top: 25px;
+  left: 0;
+  width: 2px;
+  height: 16px;
+  border-radius: 1px;
+  background: var(--text);
+}
+.healthgauge-names { display: flex; gap: 3px; margin-top: 7px; }
+.healthgauge-name {
+  flex: 1 1 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--faint);
+  white-space: nowrap;
+}
+.healthgauge-name.on { color: var(--text); }
+.healthgauge-marks {
+  position: relative;
+  display: block;
+  height: 15px;
+  margin-top: 2px;
+  font-size: 10.5px;
+  line-height: 1.35;
+  color: var(--faint);
+}
+.healthgauge-mark { position: absolute; top: 0; }
+.healthgauge-mark.m0 { left: 0; }
+.healthgauge-mark.m100 { right: 0; }
+.healthgauge-mark.m25 { left: calc(25% - 20px); width: 40px; text-align: center; }
+.healthgauge-mark.m50 { left: calc(50% - 20px); width: 40px; text-align: center; }
+.healthgauge-mark.m75 { left: calc(75% - 20px); width: 40px; text-align: center; }
+/* The hero's one human line and its quiet link to the
+   recipe's one home (Dec 4, 2026): the score in people
+   terms, and no formula on the channel page. */
+.healthmark-human {
+  display: block;
+  font-size: 14.5px;
+  line-height: 1.45;
+  color: var(--muted-bright);
+}
+.healthmark-howlink {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent-bright);
+  text-decoration: none;
+}
+/* The ring's centre is the number itself, sized to sit inside
+   the ring beside the hero figure. */
+.ring-label { font-variant-numeric: tabular-nums; }
+
+/* The watchlist star's word: where StarToggle renders with a
+   label (the channel page), the word Watchlist stands beside
+   the star in the labelled pill. */
+.star-label { font-size: 13.5px; font-weight: 700; line-height: 1; }
+
+/* ---- Header system (Phase B rebuild, slimmed in redesign
+   Wave 1) ----
+   Solid --bg at every width: never translucent, page content
+   never shows through, no blur. One slim bar: the head row
+   (brand, test mode chip, bell, wallet unit) and, on desktop,
+   the nav row under it. On phone the nav row is not rendered
+   in the bar at all — the bottom tab bar carries it. */
+.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: block;
+  background: var(--bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  margin: 0 -16px;
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--line-soft);
+}
+.head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+.site-head .head-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: nowrap;
+  min-width: 0;
+}
+.site-head .nav {
+  display: flex;
+  flex-wrap: nowrap;
+  overflow-x: visible;
+  gap: 4px;
+  margin-top: 10px;
+  max-width: none;
+}
+.site-head .nav a { white-space: nowrap; flex: 0 0 auto; }
+/* The test mode chip: the test mode statement folded into
+   the bar itself (redesign Wave 1). A small outline chip in
+   the head row, one line total, never a strip of its own. */
+.test-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-left: auto;
+  padding: 6px 11px;
+  /* Fix Wave 6f: the chip stands on solid ground, so no page
+     decoration can ever wash through its face (the Wave 6
+     freshness pill rule, extended to the chip). */
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  flex: none;
+}
+.test-chip .live-dot { width: 7px; height: 7px; flex: none; }
+/* The wallet unit is ONE pill at every width: the Predict
+   balance and the wallet chip join with no gap, and the
+   chip's own left border is the divider between them. With
+   no balance beside it, the wallet keeps its full pill. */
+.site-head .wallet-unit {
+  display: inline-flex;
+  align-items: stretch;
+  gap: 0;
+  flex: none;
+}
+.site-head .wallet-unit .predict-balance {
+  display: inline-flex;
+  align-items: center;
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  border-right: 0;
+}
+.site-head .wallet-unit .predict-balance + .wallet-chip-wrap { display: inline-flex; }
+.site-head .wallet-unit .predict-balance + .wallet-chip-wrap .wallet-chip,
+.site-head .wallet-unit .predict-balance + .wallet-connect {
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+/* The tagline: the homepage's alone (redesign Wave 1). One
+   quiet line under the homepage header; SiteHead renders it
+   only when the caller passes `home`, and no other page
+   carries it. */
+.tagline {
+  color: var(--muted);
+  font-size: 13.5px;
+  margin: var(--space-3) 0 0;
+}
+
+@media (max-width: 900px) {
+  /* Row one holds brand, bell (with its Alerts word) and the
+     wallet unit; nothing wraps to a third row and the
+     head-right cluster never dissolves into the header. */
+  .site-head .head-right { display: flex; }
+  .site-head .alerts-bell {
+    margin-left: 0;
+    width: auto;
+    padding: 0 12px;
+    gap: 7px;
+  }
+  .site-head .wordmark { font-size: 21px; }
+}
+
+@media (max-width: 640px) {
+  /* All five nav words whole at 360px: spacing and type
+     tighten, a word is never cut and the row never scrolls
+     a word off the edge. */
+  .site-head .nav { gap: 2px; }
+  .site-head .nav a { padding: 6px 7px; font-size: 13px; }
+  .site-head .wallet-chip, .site-head .predict-balance { padding: 7px 10px; font-size: 13px; }
+  .site-head .wallet-connect { padding: 8px 14px; font-size: 13.5px; }
+}
+
+/* ============================================================
+   PHASE C1 · HOMEPAGE (Dec 3, 2026)
+   Small additions only, consuming the Phase B classes above:
+   the board row carries the shared .channel-row name while
+   keeping its grid (the Phase B .channel-row flex is for
+   simple rows; the board's fixed grid is its dressing), the
+   hero line's own spacing, the proof band sitting flush in
+   its section shell, and the creator door arrow.
+   ============================================================ */
+.rows .row.channel-row { display: grid; }
+.hero-line .t-display { margin: 0 0 var(--space-2); max-width: 720px; }
+.hero-line .fresh-line { margin: 0; }
+.proof-band .stat-band { margin: 0; }
+.movers-block .movers { margin-bottom: 0; }
+.creators-doors .intake-doors { margin-top: 0; }
+.intake-door-arrow {
+  float: right;
+  color: var(--accent-bright);
+  font-weight: 800;
+}
+
+/* ============================================================
+   PHASE C2 · PREDICT (Dec 3, 2026)
+   Small additions only, consuming the Phase B classes above:
+   the filtered board's unit grid (a family group spans the
+   full row, its member cards grid inside it), the trade panel
+   as the page's one trade surface (--panel-2, 20px radius),
+   the split bar/prices stacking inside the price head, the
+   settlement toggle's guide-dressed content, and the position
+   row's inner wrap under the shared .channel-row name (the
+   Phase B .channel-row flex is for simple rows; the position
+   row keeps its stacked lines inside one flex child).
+   ============================================================ */
+.board-units {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 14px;
+  margin: 14px 0;
+}
+.board-units .family-group { grid-column: 1 / -1; }
+.family-group .format-grid { margin: 0; }
+.family-group { margin: 14px 0; }
+.board-units .family-group { margin: 0; }
+.predict-trade {
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-trade);
+  padding: 16px;
+}
+.predict-price .split-prices,
+.predict-price .split-bar { flex: 1 1 100%; }
+.mkt-settle-guide { padding: 12px 14px; margin-top: 8px; }
+.mkt-settle-guide p { margin: 0; }
+.pos-row.channel-row { align-items: flex-start; }
+.pos-main-wrap { flex: 1 1 auto; min-width: 0; }
+
+/* ============================================================
+   PHASE C4 · ALL REMAINING PAGES (Dec 3, 2026)
+   Small additions only, consuming the Phase B classes above:
+   the Measuring state as the amber chip, the stage strip's
+   spacing, trade surfaces on --panel-2 at the trade radius
+   (the format coin panel, the test buy/sell cards), the slim
+   guide strip (one line of guidance, recessed), tabular
+   numbers in the test ledger, the fee split as three number
+   cells, and the terms document on the guide ground with
+   generous line height and its headings as labels.
+   ============================================================ */
+.badge.measuring {
+  color: var(--amber);
+  background: var(--amber-dim);
+  border-color: rgba(251, 191, 36, 0.4);
+  align-self: flex-start;
+}
+.stage-strip { margin: 4px 0 20px; }
+.trade-panel {
+  background: var(--panel-2);
+  border-radius: var(--radius-trade);
+}
+.guide-strip {
+  padding: 12px 16px;
+  color: var(--muted);
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+.trades th, .trades td { font-variant-numeric: tabular-nums; }
+.fee-grid.three { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 640px) {
+  .fee-grid.three { grid-template-columns: 1fr; }
+}
+.terms-doc { padding: 24px; }
+/* Readability Wave B (Dec 4): a terms heading must stand
+   stronger than the text under it — the label size and the
+   muted colour left the headings smaller and fainter than
+   their own body — and the line height tightens from 1.8 so
+   a paragraph holds together instead of drifting apart. */
+.terms-doc .terms-section h2 {
+  font-size: 17px;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.terms-doc .terms-section p,
+.terms-doc .terms-section li { line-height: 1.65; }
+.terms-doc .note { margin-bottom: 4px; }
+
+/* ============================================================
+   Honesty fix wave (Dec 3, 2026, from the phone scan): the
+   alerts card made solid with a close a thumb can find, the
+   unknown stat words given room to wrap instead of printing
+   over their neighbours, the gain caption under the index and
+   watchlist chips, and a scroll offset so the sticky header
+   and test strip never slice a card or a tab an anchor jump
+   lands on. Appended last so it wins the cascade over the
+   layered blocks above.
+   ============================================================ */
+
+/* The alerts card: a solid ground at every moment of its
+   entrance (the old keyframes faded opacity in, so for a
+   third of a second the page showed through it), and a close
+   control dressed as a real button: a bordered circle, full
+   contrast, a 34px target. */
+.alerts-prompt {
+  background: #10161e;
+  animation: alertsPromptInSolid 0.32s cubic-bezier(0.16, 1, 0.3, 1);
+}
+@keyframes alertsPromptInSolid {
+  from {
+    transform: translateY(18px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.alerts-prompt-close {
+  top: 8px;
+  right: 8px;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--text);
+  font-size: 19px;
+}
+.alerts-prompt-title {
+  margin-right: 46px;
+}
+.alerts-prompt-thanks {
+  margin-right: 46px;
+}
+
+/* Unknown figures in the stat grids: the words wrap small
+   inside their own column instead of holding the number's
+   nowrap and printing across the next figure. */
+.row-stat b.stat-unknown,
+.wl-stat b.stat-unknown {
+  white-space: normal;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+/* The truthful caption under the 24h chip: the figure is the
+   top video's gain, and the words now stand where a phone
+   reader can see them, not only in a hover title. */
+.gain-k {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.wl-gain {
+  flex-direction: column;
+  gap: 3px;
+}
+@media (max-width: 900px) {
+  .wl-gain {
+    align-items: flex-end;
+  }
+}
+
+/* Scroll offset for the sticky frame: an anchor jump or a
+   deep link scroll lands its target below the slim bar, never
+   sliced under it. Rechecked in Fix Wave 6 against the bar's
+   real heights: the desktop bar (head row plus nav row) stands
+   about 105px, the phone bar (head row alone, the test mode
+   chip row no longer sticks) about 60px; each offset clears
+   its bar with a small buffer, on the phone via the override
+   in the Wave 6 block at the end of this file. */
+html {
+  scroll-padding-top: 118px;
+}
+.section,
+.section-lg,
+.panel,
+.mkt-card,
+.family-group,
+.tape {
+  scroll-margin-top: 118px;
+}
+
+/* ============================================================
+   REDESIGN WAVE 1 · CHROME AND THE HEALTH COMPONENT
+   (Dec 3, 2026; Redesign Plan v2, Movements 2 and 4)
+   Appended last so it wins the cascade over the layered
+   blocks above. Three things land here: the phone bottom
+   tab bar, the phone header it leaves behind, and the room
+   the one health component needs in the board and watchlist
+   grids. The component's own styles live with the health
+   block above; the header's chip lives with the header
+   block above.
+   ============================================================ */
+
+/* The tab bar exists only on phone widths. Desktop never
+   renders it: the slim bar's nav row carries navigation
+   there, so no width ever shows two navigations. */
+.tab-bar { display: none; }
+
+@media (max-width: 640px) {
+  /* The header on phone is the head row alone: brand, chip,
+     bell, wallet. The nav row leaves the bar entirely — the
+     tab bar below carries the five destinations — so no
+     navigation scrolls sideways anywhere. */
+  .site-head .nav { display: none; }
+  /* The test mode chip takes its own slim line inside the
+     bar on phone: the head row has no room to spare at
+     360px, and the chip is one line total, never a strip
+     over content. */
+  .head-row { flex-wrap: wrap; row-gap: 8px; }
+  .test-chip { order: 3; flex: 1 1 100%; justify-content: center; margin-left: 0; }
+  .site-head .head-right { order: 2; }
+
+  /* The bottom tab bar: fixed, 56px plus the safe area, the
+     page ground with a hairline top border, five whole words
+     with icons. The active destination wears an emerald pill
+     behind its icon and the emerald on its word, so the bar
+     is unmistakably the site's and never the browser's. */
+  .tab-bar {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 60;
+    height: calc(56px + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg-2);
+    border-top: 1px solid var(--line-soft);
+  }
+  .tab-item {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.2px;
+  }
+  .tab-ic {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 3px 14px;
+    border-radius: 999px;
+  }
+  .tab-ic svg { width: 21px; height: 21px; display: block; }
+  .tab-item.active { color: var(--accent-bright); }
+  .tab-item.active .tab-ic { background: var(--accent-dim); }
+  /* Readability Wave B (Dec 4): the longest label, Test
+     trading, wrapped to two lines while its neighbours stood
+     on one. The label keeps its nowrap and takes a touch
+     less size and spacing, so the whole word fits the
+     narrowest tab whole. */
+  .tab-label { white-space: nowrap; font-size: 10.5px; letter-spacing: 0.1px; }
+
+  /* Page content clears the fixed bar: the wrap's bottom
+     padding grows by the bar's full height, so the footer
+     and every page end sit above it, never behind it. */
+  .wrap { padding-bottom: calc(72px + 56px + env(safe-area-inset-bottom)); }
+
+  /* The alerts card, when it shows on a phone, rests above
+     the tab bar instead of covering it. */
+  .alerts-prompt { bottom: calc(56px + env(safe-area-inset-bottom) + 12px); }
+}
+
+/* The health component's room on desktop: the board and
+   watchlist health columns widen from 104px to 190px so the
+   full width bar, its printed scale and its gloss fit the
+   column without squeezing the name or the stats — the two
+   flexible columns give up the width between them. Phone
+   grids are untouched: there the health cell already spans
+   the row's flexible column. */
+@media (min-width: 901px) {
+  .rows-head, .row {
+    grid-template-columns: 32px minmax(0, 1.55fr) 190px 124px minmax(0, 1.5fr) 118px 34px;
+  }
+  .wl-row {
+    grid-template-columns: minmax(0, 1.5fr) 190px 124px minmax(0, 1.3fr) 34px;
+  }
+}
+
+/* ============================================================
+   REDESIGN WAVE 2 · THE HOMEPAGE BOARD AND BEATS
+   (Dec 3, 2026; Redesign Plan v2, Movement 4, R5, R6, R11,
+   R12) Appended last so it wins the cascade. Three things
+   land here: beat 1's action stack, the board's sticky head
+   and compact rows, and beat 5's proof band in its new
+   three number form. The hero market card and the movers
+   rail live in leap-home.css with the homepage's other
+   dress; the one health component's styles are untouched —
+   the rows carry the component exactly as Wave 1 built it.
+   ============================================================ */
+
+/* Beat 1: one primary action, then two quiet doors. The
+   action is full width on phone, natural width on desktop;
+   Connect never appears here (it lives in the header pill
+   and on the trade surfaces). */
+.beat-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+}
+.beat-cta {
+  font-size: 16px;
+  font-weight: 800;
+  padding: 13px 24px;
+}
+.beat-doors {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14.5px;
+  font-weight: 600;
+}
+.beat-doors a { color: var(--muted); }
+.beat-doors a:hover { color: var(--text); }
+.beat-doors-dot { color: var(--faint); }
+@media (max-width: 640px) {
+  .beat-actions { align-items: stretch; }
+  .beat-cta { display: flex; justify-content: center; width: 100%; }
+  .beat-doors { align-self: center; }
+}
+
+/* The board's head: tabs, search and sort, in ordinary
+   flow at the board's top. It scrolls away with the page
+   and nothing about it ever changes on scroll.
+   Fix Wave 6c (Dec 3, 2026, night): this head was sticky,
+   blurred (backdrop-filter over a translucent ground) and
+   collapsed/expanded by a scroll handler toggling
+   max-height on every direction change. Wave 6 made the
+   collapse collapse the box (killing the blank void);
+   Wave 6b made it instant and stripped the health bar's
+   transforms — and the blink STILL survived, on Bami's own
+   scroll, worse if anything. The remaining mechanism was
+   the toggling itself: a blurred sticky surface changing
+   height while rows repaint beneath it, with a React
+   re-render of the whole board on every direction flip,
+   is layout and compositing thrash for the phone's whole
+   scroll. So the head is not sticky at all now, carries no
+   blur and no translucency, and no code anywhere on the
+   page listens to scroll. The slim site header is the only
+   sticky bar, as the verification scan requires. The bleed
+   and padding stay so the controls keep their exact place
+   and spacing; the ground is the page's own, solid. */
+.board-head {
+  margin: 0 -16px;
+  padding: 0 16px;
+  background: var(--bg);
+}
+.board-head .controls { margin: 0; padding: 12px 0; }
+
+/* The compact rows (R5): one ground, hairline dividers, no
+   bordered boxes. One row, one link, one tap target —
+   avatar, name with subscribers and the average views as
+   its quiet second line, the one health component, and
+   the 24h move as the row's hero number. Nothing else is
+   in the row. */
+.brows {
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--panel);
+}
+.brow {
+  display: grid;
+  grid-template-columns: 40px minmax(0, 1.25fr) minmax(180px, 230px) minmax(104px, auto);
+  gap: 14px;
+  align-items: center;
+  padding: 12px 16px;
+  color: var(--text);
+  border-top: 1px solid var(--line-soft);
+  transition: background 0.12s ease;
+}
+.brow:first-child { border-top: none; }
+.brow:hover { background: var(--panel-2); }
+.brow-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.brow-name {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.25;
+  min-width: 0;
+}
+.brow-sub { font-size: 13px; color: var(--muted); }
+.brow-health { min-width: 0; }
+.brow-move {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 1px;
+  text-align: right;
+}
+.brow-move-v {
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--accent-bright);
+  white-space: nowrap;
+}
+.brow-move-k { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+/* Missing data is quiet (R6): small, muted, never the type
+   size of a real figure. */
+.brow-move-none { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+
+/* Phone grammar: the row never wraps into a stacked block.
+   Avatar and name hold the first line with the move at its
+   right; the health component takes the second line's full
+   width under them, the same component at the same size it
+   wears everywhere. */
+@media (max-width: 720px) {
+  .brow {
+    grid-template-columns: 40px minmax(0, 1fr) auto;
+    grid-template-areas:
+      "avatar main move"
+      "avatar health health";
+    column-gap: 12px;
+    row-gap: 8px;
+    align-items: start;
+    padding: 12px 14px;
+  }
+  .brow > :first-child { grid-area: avatar; }
+  .brow-main { grid-area: main; }
+  .brow-health { grid-area: health; }
+  .brow-move { grid-area: move; }
+}
+
+/* Beat 5's proof band: three numbers now (the test mode
+   cell left with Wave 1 — the statement lives in the
+   header chip), each defined inside its own label or its
+   one supporting line (R12). The supporting line wraps:
+   a definition clipped to an ellipsis is not a definition. */
+.proof-band .stat-band { grid-template-columns: repeat(3, 1fr); }
+.proof-band .band-s {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.4;
+}
+@media (max-width: 640px) {
+  .proof-band .stat-band { grid-template-columns: 1fr; }
+  .proof-band .band-cell { border-left: 0; border-top: 1px solid var(--line-soft); }
+  .proof-band .band-cell:first-child { border-top: 0; }
+}
+
+/* ===== Redesign Wave 4: channel page, /coins, /test ===== */
+
+/* The channel identity card's quiet line: subscribers and
+   rank as one muted line under the name, never as stacked
+   pills. */
+.chan-quiet-line {
+  margin-top: 5px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+
+/* Missing data is quiet on the channel page too (R6): inside
+   a stat box, an uncounted figure renders at the board rows'
+   unknown size, small and muted, never at the figure's own
+   type size. */
+.stat-box .v .stat-unknown {
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--faint);
+}
+
+/* The /coins feature facts: room above the basket stats, and
+   the graduation fact carries its own slim bar. */
+.coin-facts { margin-top: 18px; }
+.coin-fact-bar { margin-top: 10px; }
+
+/* Dec 5 layout repair (Bami's ruling on the coin page): the
+   facts read as two even boxes over one full width band. The
+   price and coins sold boxes share the first row at matched
+   heights, and the growing up fact stands beneath them as a
+   band of its own, its value on one line, its explainer and
+   its progress bar at full width, so no card stretches tall
+   against an empty half row. */
+.coin-facts {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+}
+.coin-facts > .stat-box:last-child {
+  grid-column: 1 / -1;
+}
+
+/* At phone width the even half boxes are narrower than the
+   desktop pair, so the fact values step down a size and the
+   longest figure the coin can show still fits its box. */
+@media (max-width: 900px) {
+  .coin-facts .stat-box .v {
+    font-size: 18px;
+  }
+}
+
+/* The test coin's drawn face never shrinks in its row. */
+.coin-visual { flex: none; display: block; }
+
+/* ===== Redesign Wave 5: /formats, /claim, /submit, /watchlist ===== */
+
+/* The stage ladder as ONE segmented track: five equal segments
+   in ladder order, the count inside each, a zero segment dimmed
+   but present, and each stage's one line plain meaning under its
+   own segment — the track never appears without its meanings. */
+.stage-track {
+  display: flex;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--bg-2);
+  overflow: hidden;
+  margin-bottom: 22px;
+}
+.stage-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 10px 11px;
+  border-left: 1px solid var(--line-soft);
+}
+.stage-seg:first-child { border-left: 0; }
+.stage-seg.is-zero { opacity: 0.45; }
+.stage-seg-name {
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.stage-seg-count { font-size: 21px; font-weight: 800; line-height: 1.1; }
+.stage-seg-line { font-size: 11.5px; line-height: 1.35; color: var(--faint); }
+
+/* The data drawn cover (Ruling 6): the format's real combined
+   views drawn at the cover's top left, and the top members' real
+   avatars along its bottom right, with a drawn disc counting the
+   members beyond the faces shown. */
+.format-cover-figure {
+  position: absolute;
+  top: 12px;
+  left: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  color: var(--text);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+}
+.format-cover-figure b { font-size: 21px; font-weight: 800; line-height: 1.1; }
+.format-cover-figure small {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+.format-cover-members {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+}
+.format-cover-members > * { margin-left: -8px; }
+.format-cover-members > *:first-child { margin-left: 0; }
+.format-cover-members img,
+.format-cover-members .avatar-fallback {
+  border: 2px solid #10161e;
+  box-sizing: content-box;
+}
+.format-cover-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: var(--panel-2, #131c26);
+  border: 2px solid #10161e;
+  box-sizing: content-box;
+  color: var(--text);
+  font-size: 11.5px;
+  font-weight: 800;
+}
+
+/* The rail card face, decluttered (Dec 4, Bami's phone walk: the
+   avatar stack sat on the cover art across the format's name and
+   cut it mid word). The cover now carries only the combined
+   views figure and the stepped back motif. The name stands on
+   its own full line in the card body, whole words, never under
+   anything, and the member faces ride their own smaller row
+   beneath it, four faces and the count chip. */
+.format-card-name {
+  margin: 0;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  line-height: 1.25;
+  color: var(--text);
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.format-card-faces {
+  display: flex;
+  align-items: center;
+  margin-top: -4px;
+}
+
+.format-card-faces > * { margin-left: -6px; }
+.format-card-faces > *:first-child { margin-left: 0; }
+.format-card-faces img,
+.format-card-faces .avatar-fallback {
+  border: 2px solid var(--panel);
+  box-sizing: content-box;
+}
+
+.format-card-more {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--panel-2, #131c26);
+  border: 2px solid var(--panel);
+  box-sizing: content-box;
+  color: var(--text);
+  font-size: 10.5px;
+  font-weight: 800;
+}
+
+/* The format card's ONE stat line, and its quiet measuring
+   state: small and muted, never at a figure's size (R6). */
+.format-statline {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.format-statline b { color: var(--text); font-size: 14.5px; }
+.measuring-quiet { color: var(--faint); font-size: 12.5px; font-weight: 600; }
+
+/* The basket index line on the format card face: the label in
+   the stat line's quiet dress, the number at the stat figure's
+   weight, the day move in the price change colours. */
+.format-index-line {
+  margin: 8px 0 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.format-index-line b { color: var(--text); font-size: 15.5px; }
+.format-index-k {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
+/* Member rows on /formats: the health component sits in the
+   row's main column under the top video line, and the preview
+   rows on the index cards wrap so the component takes its own
+   full line under the name. The stat grid is three stats now —
+   health no longer stands in it as a bare figure. */
+.member-health { margin-top: 8px; max-width: 300px; }
+.member-stats { grid-template-columns: repeat(3, minmax(92px, auto)); }
+.member-preview { flex-wrap: wrap; }
+.member-preview-health { flex: 1 1 100%; margin-top: 4px; }
+
+/* A format's name on its cover wraps whole over two lines; it
+   is never cut mid word. */
+.format-cover-title { overflow-wrap: normal; word-break: normal; }
+
+/* /claim: the four plain ticks that replaced the squeezed
+   desktop table, and the one plain line on what claiming does
+   not give. */
+.claim-ticks-head {
+  margin: 16px 0 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.claim-ticks {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.claim-ticks li {
+  position: relative;
+  padding-left: 27px;
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--text);
+}
+.claim-ticks li::before {
+  content: "✓";
+  position: absolute;
+  left: 1px;
+  top: 0;
+  color: var(--accent-bright);
+  font-weight: 800;
+}
+.claim-not-line {
+  margin: 14px 0 0;
+  font-size: 15px;
+  line-height: 1.5;
+  font-weight: 600;
+  color: var(--text);
+}
+
+/* At and under 900px the member stat grid keeps its established
+   two column wrap (the Wave 5 three column rule above is the
+   desktop grid only). */
+@media (max-width: 900px) {
+  .member-stats { grid-template-columns: 1fr 1fr; }
+  .member-health { max-width: none; }
+  .stage-seg { padding: 10px 7px 9px; }
+  .stage-seg-count { font-size: 18px; }
+  .stage-seg-name { font-size: 10.5px; letter-spacing: 0.3px; }
+}
+
+/* ============================================================
+   FIX WAVE 6 · VERIFICATION SCAN REPAIRS (Dec 3, 2026)
+   Appended last so it wins the cascade. The sticky frame, the
+   name wrapping law, the watchlist freshness ground, and the
+   quiet action under the hero market.
+   ============================================================ */
+
+/* Only the slim bar sticks (scan item 8): on phone the test
+   mode chip leaves the bar and stands in its own row under
+   it, which scrolls away with the page. The chip row is
+   rendered by SiteHead after the header and shown only on
+   phone widths; the in-bar chip is hidden there. */
+.chip-row { display: none; }
+@media (max-width: 640px) {
+  .head-row .test-chip { display: none; }
+  .chip-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .chip-row .test-chip {
+    flex: none;
+    order: initial;
+    margin-left: 0;
+  }
+  /* The phone bar is the head row alone (about 60px): anchor
+     jumps and deep links clear it with a small buffer. */
+  html { scroll-padding-top: 76px; }
+  .section,
+  .section-lg,
+  .panel,
+  .mkt-card,
+  .family-group,
+  .tape {
+    scroll-margin-top: 76px;
+  }
+}
+
+/* Names never break mid word and never truncate where there
+   is room (scan item 6): on the board the name wraps whole
+   words over two lines and the ticker pill wraps under it,
+   instead of the name being cut to "Derang…" beside empty
+   space. The format cards' member previews follow the same
+   law. */
+.brow-name { flex-wrap: wrap; }
+.brow .name-text {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+}
+.member-preview-name {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+}
+
+/* The channel page head: the name wraps whole words and
+   sizes down on phone, and the watchlist star drops its word
+   there so the name gets the width (scan item 6). */
+.chan-name {
+  margin: 0;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+@media (max-width: 640px) {
+  .chan-name {
+    font-size: clamp(19px, 5.4vw, 26px);
+    letter-spacing: -0.3px;
+  }
+  .chan-star .star-label { display: none; }
+}
+
+/* The watchlist freshness line sits on the plain ground
+   (scan item 4): its wrapper paints the page's own solid
+   ground over the body's emerald glow, so the line never
+   prints washed out on the green wedge. */
+.wl-fresh {
+  background: var(--bg);
+  border-radius: 6px;
+}
+
+/* Market at a glance: the strongest health cell carries the
+   channel's name as its value now (the number left with Fix
+   Wave 6 — it duplicated the board's top row figure). */
+.proof-band .band-v-name {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 800;
+}
+
+/* Beat 1's action, quiet under the hero market card (scan
+   item 1): a text action and the two doors on one wrapping
+   row, never a full width shout above the contest. */
+.beat-actions-under {
+  flex-direction: row;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin-top: 16px;
+}
+.beat-quiet-action {
+  font-size: 15.5px;
+  font-weight: 700;
+  color: var(--accent-bright);
+}
+.beat-quiet-action:hover { color: var(--text); }
+
+/* ============================================================
+   FIX WAVE 6F · THE COIN FACTS LOADING FACE (Dec 4, 2026)
+   While the one coin's facts are genuinely reading, the
+   value stands as a quiet pulsing block at a number's size —
+   never an ellipsis character standing where a figure
+   should be (the post Wave 7 scan named the "…" first
+   impression on /coins as well as on Predict).
+   ============================================================ */
+.fact-pulse {
+  display: inline-block;
+  width: 96px;
+  max-width: 60%;
+  height: 0.82em;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.14);
+  vertical-align: baseline;
+  animation: factPulse 1.6s ease-in-out infinite;
+}
+@keyframes factPulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fact-pulse {
+    animation: none;
+    opacity: 0.6;
+  }
+}
+/* The /coins facts while the chain read is open (Readability
+   Wave A, Dec 4): the figure slot carries the standing reading
+   words at a size the slot can hold, never a silent blank bar
+   as the resting state. */
+.fact-reading {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--muted);
+}
+
+/* ============================================================
+   CHANNEL PAGE · THE FRAME OWNS THE PICTURE (Dec 4, 2026)
+   The channel page's two video pictures travelled the loose
+   chain Fix Wave 6f convicted on the hero and Predict cards.
+   The top video's banner was a raw img in normal flow at a
+   fixed 230px height, fed by the letterboxed hqdefault file
+   (480x360, its top and bottom rows pure black): the crop
+   never ate all of the file's own black bars, so the picture
+   stood less than full inside its frame. The new upload
+   thumb was sized by the .mover-thumb chain (width 100%,
+   height auto, an aspect-ratio on the img itself) inside a
+   frame that owned no height, off the same letterboxed file.
+   The cure is 6f's, unchanged: the FRAME owns the 16/9
+   ratio and the img is absolutely filled into it (inset 0,
+   width and height 100%), so its box IS the frame's box on
+   every engine, and both pictures now render through
+   HeroThumb — the hq720 line, falling back to MoverThumb
+   (hqdefault, then the initials art) only if hq720 is ever
+   missing. These selectors serve the channel page alone:
+   .hero-banner and .new-upload-thumb render nowhere else.
+   ============================================================ */
+.hero-banner.chan-top-frame {
+  aspect-ratio: 16 / 9;
+}
+.hero-banner.chan-top-frame .mover-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.new-upload-thumb {
+  position: relative;
+  aspect-ratio: 16 / 9;
+}
+.new-upload-thumb .mover-thumb {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The Phantom connect return notice (lib/phantomLink): a
+   refused or unfinished connection speaks instead of failing
+   silently. Fixed to the foot of the screen in whichever tab
+   the return landed, above the page, under nothing else. */
+.phantom-link-notice {
+  position: fixed;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--panel-2);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  padding: 11px 14px;
+  border-radius: 14px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+.phantom-link-notice button {
+  flex: none;
+  background: none;
+  border: none;
+  color: var(--muted-bright);
+  font: inherit;
+  font-size: 18px;
+  line-height: 1;
+  padding: 4px 6px;
+  cursor: pointer;
+}
+
+/* ============================================================
+   READABILITY WAVE B · THE SMALL SET (Dec 4, 2026)
+   Appended last so it wins the cascade. The wording half of
+   this wave lives in the pages; what stands here is its
+   presentation half: the stage track, the format head, the
+   stat labels and the submit send button.
+   ============================================================ */
+
+/* The submit send button at rest (SubmitFlow): disabled, the
+   shared .action fade (opacity 0.45) blended its emerald
+   ground into the dark page and left its near black words
+   reading dark green on dark green. The disabled send keeps
+   a solid quiet ground and words that read clearly on it;
+   the enabled state is the shared .action, untouched. */
+.action.submit-send:disabled {
+  opacity: 1;
+  background: rgba(16, 185, 129, 0.16);
+  color: var(--accent-bright);
+}
+
+@media (max-width: 640px) {
+  /* The formats stage track: five segments squeezed across
+     a phone width left every stage's meaning line wrapping
+     over three and four lines in tiny type. On phone the
+     track stacks: one stage per row, its name, count and
+     meaning at full width and a readable size. */
+  .stage-track { flex-direction: column; }
+  .stage-seg {
+    border-left: 0;
+    border-top: 1px solid var(--line-soft);
+    padding: 10px 12px;
+  }
+  .stage-seg:first-child { border-top: 0; }
+  .stage-seg-line { font-size: 12.5px; line-height: 1.45; }
+
+  /* The format page head: icon, title and pills shared one
+     row, so the pills were squeezed into the narrow column
+     beside the icon and wrapped raggedly, one pill alone on
+     a line. On phone the head stacks and the pills take the
+     full width under the title, together on their own row. */
+  .format-head {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* Stat labels gain room: the tight tracking on the small
+     capitals is what pushed a label like the format page's
+     channel count onto a third line. A touch less spacing
+     and the labels stand on at most two lines. */
+  .stat-box .k { letter-spacing: 0.6px; }
+}
+
+/* The surface coach (Dec 4 completeness wave): the Predict
+   coach's sibling card for Coins, Test Trading, Claim and
+   Formats (components/SurfaceCoach), wearing the same tokens
+   as the Predict bubble in leap-predict.css, carried here
+   because those surfaces do not load that sheet. */
+.vm-coach {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  z-index: 90;
+  width: min(430px, calc(100vw - 28px));
+  background: #0d1520;
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  border-radius: 18px;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
+  padding: 18px 20px 16px;
+}
+.vm-coach-x {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 30px;
+  height: 30px;
+  border: none;
+  background: transparent;
+  color: rgba(232, 240, 235, 0.6);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+.vm-coach-kicker {
+  margin: 0;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #34d399;
+}
+.vm-coach-title {
+  margin: 6px 0 0;
+  font-size: 19px;
+  font-weight: 800;
+  color: #f2f6f3;
+}
+.vm-coach-body {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.55;
+  color: rgba(232, 240, 235, 0.78);
+}
+.vm-coach-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+.vm-coach-dots {
+  display: flex;
+  gap: 6px;
+  margin-right: auto;
+}
+.vm-coach-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+}
+.vm-coach-dot.on {
+  background: #34d399;
+}
+.vm-coach-next {
+  padding: 10px 20px;
+  border-radius: 10px;
+  border: none;
+  background: #2ee06f;
+  color: #04120b;
+  font-size: 14.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.vm-coach-skip {
+  padding: 10px 6px;
+  border: none;
+  background: transparent;
+  color: rgba(232, 240, 235, 0.6);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Rooms announcement bar and the Rooms page (Dec 4, 2026). The
+   bar is one slim line across the very top of every page, above
+   the sticky header, in the accent's dim ground so it reads as a
+   notice from the house rather than a piece of any one page. It
+   scrolls away with the page; the header below it keeps its own
+   sticky road. The Rooms page pieces borrow the panel language
+   and add only the holds list and the room cards. */
+.rooms-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--accent-dim);
+  border-bottom: 1px solid var(--line-soft);
+  padding: 8px 14px;
+}
+.rooms-bar-link {
+  flex: 1;
+  color: var(--text);
+  font-size: 13.5px;
+  line-height: 1.45;
+  text-align: center;
+}
+.rooms-bar-link:hover {
+  color: var(--accent-bright);
+}
+.rooms-bar-close {
+  flex: none;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 18px;
+  line-height: 1;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.rooms-bar-close:hover {
+  color: var(--text);
+}
+.rooms-holds {
+  margin: 6px 0 2px;
+  padding-left: 20px;
+}
+.rooms-holds li {
+  margin: 5px 0;
+}
+.rooms-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (min-width: 640px) {
+  .rooms-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.room-card {
+  display: block;
+  background: var(--panel-2);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius, 14px);
+  padding: 16px;
+  color: var(--text);
+}
+.room-card:hover {
+  border-color: var(--accent);
+}
+.room-card-name {
+  display: block;
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+.room-card-figures {
+  display: block;
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.room-card-open {
+  display: block;
+  margin-top: 10px;
+  color: var(--accent-bright);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ============================================================
+   MEMBER ROW TIGHTENING (Dec 5, 2026, the founder's Formats
+   screenshot: "why repeating, and the layout is home see space
+   as e long"). Appended last so it wins the cascade. The
+   repetition itself is cured in MemberRows.js (a video prints
+   once per row); this block only takes the dead air out of the
+   row: smaller vertical padding, tighter grid and stat gaps,
+   and the video list and health block sitting closer to the
+   name they belong to. No fact moves and no figure changes;
+   the health gauge itself is untouched — only the margin
+   above it inside a member row shrinks. Rising rows share the
+   member row shell and take the same tightening. */
+.member-videos {
+  gap: 1px;
+  margin-top: 3px;
+}
+.member-video {
+  line-height: 1.3;
+}
+.member-top {
+  margin-top: 2px;
+}
+.member-health {
+  margin-top: 5px;
+}
+.member-health .healthmark {
+  gap: 4px;
+}
+.member-health .healthrowgauge-track {
+  margin-top: 2px;
+}
+
+@media (max-width: 900px) {
+  .member-row {
+    gap: 6px 10px;
+    padding: 10px 4px;
+  }
+  .member-row .member-stats {
+    gap: 8px 12px;
+    padding-top: 6px;
+  }
+}

@@ -1,0 +1,428 @@
+{
+ "rule": "Locked 2026-12-05: ticker from the channel's most distinctive word, filler never sources, capitals, letters only, 3 to 8 letters, unique forever, locked here at assignment and never regenerated.",
+ "tickers": {
+  "UCj3dz5z4zca7sTiYa7ZixwQ": {
+   "ticker": "COLD",
+   "name": "Cold Trace - True Crime Stories",
+   "source": "rule"
+  },
+  "UCzhYQIZPJhiiBWQHMSX5MDQ": {
+   "ticker": "LOUNGE",
+   "name": "JustThoughtLounge",
+   "source": "hand",
+   "note": "ladder gave JUST; the most distinctive word in JustThoughtLounge is LOUNGE"
+  },
+  "UCjRdMPERN1T0LwAtnshS9UQ": {
+   "ticker": "MYST",
+   "name": "Mysterious 7",
+   "source": "hand",
+   "note": "ladder gave MYS; the extension rung walked one letter further down the same name gives MYST"
+  },
+  "UCTGrgT-Ld4kH3CxHnCMGn8w": {
+   "ticker": "BIG",
+   "name": "Big Car",
+   "source": "rule"
+  },
+  "UCrD9iL5Lkzio-llw6dXDw_w": {
+   "ticker": "UNREAL",
+   "name": "Unreal True Crime",
+   "source": "rule"
+  },
+  "UC7R28A21ABhLnvY9bRed8MQ": {
+   "ticker": "NATURE",
+   "name": "Nature's Moments",
+   "source": "rule"
+  },
+  "UCJjUlbs-ZEo4draiZzz66sQ": {
+   "ticker": "WILD",
+   "name": "WILD NATURE - Nature animal documentary",
+   "source": "rule"
+  },
+  "UCS-syryA4XxV1d-7eUk6HDQ": {
+   "ticker": "CRIME",
+   "name": "Crime Zone",
+   "source": "rule"
+  },
+  "UCW9QJjdFT9IdCjGpf1U74GQ": {
+   "ticker": "BEYOND",
+   "name": "Beyond Creepy",
+   "source": "rule"
+  },
+  "UCYA3DesO9xrrXQOEXR1IYgA": {
+   "ticker": "TRUE",
+   "name": "True Crime Documentary",
+   "source": "rule"
+  },
+  "UCfi5WDLF5paBigZnKSsPiEw": {
+   "ticker": "VICE",
+   "name": "VICE Vault",
+   "source": "rule"
+  },
+  "UCNrPx4xwHL1MstsB_Ma7jlw": {
+   "ticker": "ELLI",
+   "name": "Elli Mac",
+   "source": "rule"
+  },
+  "UC3KX9qPhy89UdoXvE_EV87A": {
+   "ticker": "JACK",
+   "name": "True Crime - Jack!",
+   "source": "rule"
+  },
+  "UCXyJmt3PKv0fbsU9DtcreEw": {
+   "ticker": "CALM",
+   "name": "Calm Space",
+   "source": "rule"
+  },
+  "UCoy6cTJ7Tg0dqS-DI-_REsA": {
+   "ticker": "CHASE",
+   "name": "Chase AI",
+   "source": "rule"
+  },
+  "UCfQNB91qRP_5ILeu_S_bSkg": {
+   "ticker": "ALEX",
+   "name": "Alex Finn",
+   "source": "rule"
+  },
+  "UC_x36zCEGilGpB1m-V4gmjg": {
+   "ticker": "INDY",
+   "name": "IndyDevDan",
+   "source": "rule"
+  },
+  "UCMwVTLZIRRUyyVrkjDpn4pA": {
+   "ticker": "COLE",
+   "name": "Cole Medin",
+   "source": "rule"
+  },
+  "UCqcbQf6yw5KzRoDDcZ_wBSw": {
+   "ticker": "WES",
+   "name": "Wes Roth",
+   "source": "rule"
+  },
+  "UCbY9xX3_jW5c2fjlZVBI4cg": {
+   "ticker": "AIGRID",
+   "name": "TheAIGRID",
+   "source": "rule"
+  },
+  "UC1fKT0wuhchtclPqpdWEnHw": {
+   "ticker": "NEVER",
+   "name": "NeverKnowsBest",
+   "source": "rule"
+  },
+  "UCNJ1Ymd5yFuUPtn21xtRbbw": {
+   "ticker": "AIEX",
+   "name": "AI Explained",
+   "source": "hand",
+   "note": "ladder gave AEI; the lead acronym AI kept whole and extended from Explained gives AIEX"
+  },
+  "UCPjNBjflYl0-HQtUvOx0Ibw": {
+   "ticker": "GREG",
+   "name": "Greg Isenberg",
+   "source": "rule"
+  },
+  "UCwX8RD5ivBjTm1QHIv7fm_Q": {
+   "ticker": "NOOKRIUM",
+   "name": "Nookrium",
+   "source": "rule"
+  },
+  "UCDBWYQIxRp1cWyFHO8RE07g": {
+   "ticker": "NOMAD",
+   "name": "NoMad",
+   "source": "rule"
+  },
+  "UCFmKR2RZxmWM8lb-Rb1o1pQ": {
+   "ticker": "BORED",
+   "name": "Definitely Bored Oranges",
+   "source": "rule"
+  },
+  "UCsjIKLZHDQDUerra3naTHQA": {
+   "ticker": "YOUNG",
+   "name": "Ho Young Won",
+   "source": "rule"
+  },
+  "UCTNEyXNnGpMqpR3eb9w1hyw": {
+   "ticker": "ROB",
+   "name": "Rob's Media",
+   "source": "rule"
+  },
+  "UCg3tygBbdzyLEZ4lPMpCAFw": {
+   "ticker": "BYTE",
+   "name": "Byte Review",
+   "source": "rule"
+  },
+  "UCysrLtMd8M_FvgnZjQ875qw": {
+   "ticker": "TECH",
+   "name": "Tech It Before You Wreck It",
+   "source": "rule"
+  },
+  "UCjnOClGh5RS3IB_hWCzvcPQ": {
+   "ticker": "GOING",
+   "name": "Going Indie",
+   "source": "rule"
+  },
+  "UCUOKq4-XMOzHIAGdunZROqQ": {
+   "ticker": "DERANGED",
+   "name": "DerangedDoomer",
+   "source": "rule"
+  },
+  "UCbfZu3aEzvSVjOnZnQr6r2Q": {
+   "ticker": "EXP",
+   "name": "Explorist",
+   "source": "rule"
+  },
+  "UCRG_N2uO405WO4P3Ruef9NA": {
+   "ticker": "FRIDAY",
+   "name": "The Friday Checkout",
+   "source": "rule"
+  },
+  "UCyZVCV9xhrCyz4hPehvb4Wg": {
+   "ticker": "INTERNET",
+   "name": "Internet Today",
+   "source": "rule"
+  },
+  "UCpoDubCFwGJo-opOhpDjuiw": {
+   "ticker": "RING",
+   "name": "The Ring Historian",
+   "source": "rule"
+  },
+  "UCUVAAuBjnDPd1xhJtUhNpaQ": {
+   "ticker": "HAGERTY",
+   "name": "Hagerty Drivers Foundation",
+   "source": "rule"
+  },
+  "UCyX6ev3e3JFuZg1NEad8iPg": {
+   "ticker": "STERLING",
+   "name": "The Sterling Archive",
+   "source": "rule"
+  },
+  "UCOGlIoVTya6oBHdcYyOXJJA": {
+   "ticker": "GEORGE",
+   "name": "George Clicks",
+   "source": "rule"
+  },
+  "UCTK2986C8O0q-payPUtNFSQ": {
+   "ticker": "DYNASTY",
+   "name": "Dynasty Documentaries",
+   "source": "rule"
+  },
+  "UCr_dwWiMTa95J0eJhY2qRFA": {
+   "ticker": "STORIES",
+   "name": "Fireplace Stories",
+   "source": "rule"
+  },
+  "UCAQT5PJUvzCz-OXSiRcF1iQ": {
+   "ticker": "MORE",
+   "name": "More Than Athletes",
+   "source": "rule"
+  },
+  "UChTBjLpnzZWyVk63xdnM2Fg": {
+   "ticker": "SPORT",
+   "name": "Sport X",
+   "source": "rule"
+  },
+  "UCEENWVBdvDy-QWfuQoXC9HQ": {
+   "ticker": "SPECIES",
+   "name": "Species | Documenting AGI",
+   "source": "rule"
+  },
+  "UCUiD1Ph7YbaQfBEn_Lr0DPw": {
+   "ticker": "SELWEN",
+   "name": "Selwen",
+   "source": "rule"
+  },
+  "UCIXccIKvDXeCiotkUV_vKZw": {
+   "ticker": "UNSOLVED",
+   "name": "NEW Unsolved Mysteries",
+   "source": "hand",
+   "note": "ladder gave NEW; the most distinctive word in NEW Unsolved Mysteries is UNSOLVED"
+  },
+  "UCaiRK8HOPpj3v-WuUsAFUZg": {
+   "ticker": "WORLD",
+   "name": "World Tour",
+   "source": "rule"
+  },
+  "UCe1Mh6sCPbsIgsgso3QPOow": {
+   "ticker": "ACTUAL",
+   "name": "Actual Space",
+   "source": "rule"
+  },
+  "UCmEBjcZ7Yw6ayn1AOhgAlVg": {
+   "ticker": "RED",
+   "name": "Red Trailz",
+   "source": "rule"
+  },
+  "UC6WOxrSKLW8VagrNkfvi6EQ": {
+   "ticker": "SQUIDD",
+   "name": "THE SQUIDD",
+   "source": "rule"
+  },
+  "UC9fHMOaJXWjqFx597YH99sw": {
+   "ticker": "FIGHT",
+   "name": "Fight Story",
+   "source": "rule"
+  },
+  "UCHuT42wxxfhgtGY9y3DRuaw": {
+   "ticker": "DEEPLY",
+   "name": "Deeply Criminal",
+   "source": "rule"
+  },
+  "UCTPaH5uxhK1dq5fFaG5ob7Q": {
+   "ticker": "SLEEPY",
+   "name": "Sleepy Mystery Channel",
+   "source": "rule"
+  },
+  "UC5Ih2oPBZpOQTCu0CcT3U8A": {
+   "ticker": "CRIMES",
+   "name": "Crimes Of Reddit",
+   "source": "rule"
+  },
+  "UCUsvfMZkqh-n214NYSgAfJQ": {
+   "ticker": "BABY",
+   "name": "babyjamie1",
+   "source": "hand",
+   "note": "ladder gave BAB; the extension rung walked one letter further down the same name gives BABY"
+  },
+  "UCp0N3JPuZodsORz_WAK2RgA": {
+   "ticker": "AIM",
+   "name": "AM I?",
+   "source": "rule"
+  },
+  "UCM1og9pwIfAlg2jEtWh-Z7A": {
+   "ticker": "SAKHARU",
+   "name": "Sakharu Baguette",
+   "source": "rule"
+  },
+  "UCNpjH9MosivtBOa45Hbu39g": {
+   "ticker": "FILE",
+   "name": "Red File",
+   "source": "rule"
+  },
+  "UCVdDUN69YsAXPxh2y71sMtQ": {
+   "ticker": "FINISHED",
+   "name": "I Finished A Video Game",
+   "source": "rule"
+  },
+  "UCZVhyqi9QA74rDYhheS9U-A": {
+   "ticker": "DARK",
+   "name": "DarkSideSports",
+   "source": "rule"
+  },
+  "UC6sSJ_Mm8F6jT53MckuOkOQ": {
+   "ticker": "PRIME",
+   "name": "Primetime Crime",
+   "source": "hand",
+   "note": "ladder gave PCR (PRIMETIME too long, CRIME taken); the first word's own stem down the extension ladder is PRIME"
+  },
+  "UC9PIn6-XuRKZ5HmYeu46AIw": {
+   "ticker": "BARELY",
+   "name": "Barely Sociable",
+   "source": "rule"
+  },
+  "UC981y22NmOqtqHlp_F9Cg-g": {
+   "ticker": "CRACKLE",
+   "name": "Crackle Celebrity Insider",
+   "source": "rule"
+  },
+  "UCSIZ7Juq1t1six5rd31D9SA": {
+   "ticker": "HER",
+   "name": "Her Crime Stories & Mysteries",
+   "source": "rule"
+  },
+  "UCNMYqL3oYecTEet-GAIDS6A": {
+   "ticker": "AUTO",
+   "name": "automobilistic",
+   "source": "hand",
+   "note": "ladder gave AUT; the extension rung walked one letter further down the same name gives AUTO"
+  },
+  "UCoV5rqQ-ZwLahX1Q0aEsneA": {
+   "ticker": "STAY",
+   "name": "STAYAWAKE - Crime & Psychology",
+   "source": "hand",
+   "note": "ladder gave SCP (STAYAWAKE too long, CRIME taken); the first word's own stem down the extension ladder is STAY"
+  },
+  "UCjnYCUIym8wNRjLtZCc6gNg": {
+   "ticker": "INSANITY",
+   "name": "Dr Insanity",
+   "source": "rule"
+  },
+  "UCnbvPS_rXp4PC21PG2k1UVg": {
+   "ticker": "GAMING",
+   "name": "Gaming Historian",
+   "source": "rule"
+  },
+  "UC6i4-GuVpkcR_1UbgfldM_g": {
+   "ticker": "COMPANY",
+   "name": "Big Company",
+   "source": "rule"
+  },
+  "UCQTy7TKZTsi_vmKXGBaGJBw": {
+   "ticker": "PIOTREKZ",
+   "name": "Piotrekz Productions",
+   "source": "rule"
+  },
+  "UCwJAND_QSGSofNub2sC3Yeg": {
+   "ticker": "CAUGHT",
+   "name": "Caught on Record",
+   "source": "rule"
+  },
+  "UCuK9EsD9_g-pc0phqs_jG7Q": {
+   "ticker": "SCHULZE",
+   "name": "Schulze Sports Stories",
+   "source": "rule"
+  },
+  "UCstDUVOrb-5fbrgGsyhH4lw": {
+   "ticker": "STO",
+   "name": "Stopapupa",
+   "source": "rule"
+  },
+  "UCxHLw2kabqW3lJUEl8v1qkg": {
+   "ticker": "MENTION",
+   "name": "Honorable Mention",
+   "source": "rule"
+  },
+  "UCFJhbxFG4moVwrimaGYTcrA": {
+   "ticker": "FILES",
+   "name": "CrimeFiles C4",
+   "source": "rule"
+  },
+  "UCoytcz-q2FUpXSi-qjX8WHg": {
+   "ticker": "MAG",
+   "name": "Magicimals",
+   "source": "rule"
+  },
+  "UCBV6H_ZzQHW8O1h7NoiaW_w": {
+   "ticker": "BORN",
+   "name": "Born in Lore",
+   "source": "rule"
+  },
+  "UCgFBk95Tg_ElJ9yXOv8BADQ": {
+   "ticker": "HIDDEN",
+   "name": "Hidden Warworks",
+   "source": "rule"
+  },
+  "UC51z1Rn0zevAK9xWpfMg_ZA": {
+   "ticker": "IRON",
+   "name": "Iron Behemoth",
+   "source": "rule"
+  },
+  "UCdB_qOVeY6nl-8-DHpADV-g": {
+   "ticker": "SCALE",
+   "name": "The Scale Room",
+   "source": "rule"
+  },
+  "UCZkXbMH4DMKbpzh846FOqPQ": {
+   "ticker": "VIKINGS",
+   "name": "Vikings Life",
+   "source": "rule"
+  },
+  "UCkZcy-i6QMmlF4xAk2SaU2g": {
+   "ticker": "CHESSEXE",
+   "name": "ChessEXE",
+   "source": "rule"
+  },
+  "UCKqEnBgqyHACPgp_7XA3eIA": {
+   "ticker": "WHAT",
+   "name": "WhatWouldYouDo",
+   "source": "rule"
+  }
+ }
+}

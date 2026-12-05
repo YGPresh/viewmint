@@ -1,0 +1,286 @@
+{
+ "generated_at": "2026-12-05T06:45:51.837859+00:00",
+ "indexes": {
+  "basket:documentary-story": {
+   "kind": "basket",
+   "name": "Documentary Story",
+   "value": 1454.7,
+   "change_points": -71.1,
+   "change_pct": -4.7,
+   "base_date": "2026-12-04",
+   "daily_views": 145471,
+   "graduated": true,
+   "series": [
+    {
+     "date": "2026-12-04",
+     "value": 1525.8,
+     "daily_views": 152577
+    },
+    {
+     "date": "2026-12-05",
+     "value": 1454.7,
+     "daily_views": 145471
+    }
+   ]
+  },
+  "basket:the-story-of": {
+   "kind": "basket",
+   "name": "The Story Of",
+   "value": 57.0,
+   "change_points": -38.4,
+   "change_pct": -40.3,
+   "base_date": "2026-12-04",
+   "daily_views": 5697,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-04",
+     "value": 95.4,
+     "daily_views": 9539
+    },
+    {
+     "date": "2026-12-05",
+     "value": 57.0,
+     "daily_views": 5697
+    }
+   ]
+  },
+  "group:pattern:documentary labelled format": {
+   "kind": "group",
+   "name": "documentary labelled format",
+   "value": 1454.7,
+   "change_points": -71.1,
+   "change_pct": -4.7,
+   "base_date": "2026-12-04",
+   "daily_views": 145471,
+   "graduated": true,
+   "series": [
+    {
+     "date": "2026-12-04",
+     "value": 1525.8,
+     "daily_views": 152577
+    },
+    {
+     "date": "2026-12-05",
+     "value": 1454.7,
+     "daily_views": 145471
+    }
+   ]
+  },
+  "group:pattern:how question format": {
+   "kind": "group",
+   "name": "how question format",
+   "value": 2525.7,
+   "change_points": null,
+   "change_pct": null,
+   "base_date": "2026-12-05",
+   "daily_views": 252574,
+   "graduated": true,
+   "series": [
+    {
+     "date": "2026-12-05",
+     "value": 2525.7,
+     "daily_views": 252574
+    }
+   ]
+  },
+  "group:pattern:versus format": {
+   "kind": "group",
+   "name": "versus format",
+   "value": 2126.9,
+   "change_points": null,
+   "change_pct": null,
+   "base_date": "2026-12-05",
+   "daily_views": 212694,
+   "graduated": true,
+   "series": [
+    {
+     "date": "2026-12-05",
+     "value": 2126.9,
+     "daily_views": 212694
+    }
+   ]
+  },
+  "group:pattern:full story / complete timeline format": {
+   "kind": "group",
+   "name": "full story / complete timeline format",
+   "value": 6.8,
+   "change_points": null,
+   "change_pct": null,
+   "base_date": "2026-12-04",
+   "daily_views": 678,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-04",
+     "value": 6.8,
+     "daily_views": 678
+    }
+   ]
+  },
+  "group:style:reddit stories format": {
+   "kind": "group",
+   "name": "reddit stories format",
+   "value": 550.7,
+   "change_points": null,
+   "change_pct": null,
+   "base_date": "2026-12-05",
+   "daily_views": 55072,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-05",
+     "value": 550.7,
+     "daily_views": 55072
+    }
+   ]
+  },
+  "group:pattern:why question format": {
+   "kind": "group",
+   "name": "why question format",
+   "value": 31.9,
+   "change_points": -15.1,
+   "change_pct": -32.1,
+   "base_date": "2026-12-02",
+   "daily_views": 3187,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-02",
+     "value": 42.3,
+     "daily_views": 4233
+    },
+    {
+     "date": "2026-12-03",
+     "value": 47.0,
+     "daily_views": 4700
+    },
+    {
+     "date": "2026-12-04",
+     "value": 31.9,
+     "daily_views": 3187
+    }
+   ]
+  },
+  "group:pattern:the story of / life of format": {
+   "kind": "group",
+   "name": "the story of / life of format",
+   "value": 57.0,
+   "change_points": -38.4,
+   "change_pct": -40.3,
+   "base_date": "2026-12-04",
+   "daily_views": 5697,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-04",
+     "value": 95.4,
+     "daily_views": 9539
+    },
+    {
+     "date": "2026-12-05",
+     "value": 57.0,
+     "daily_views": 5697
+    }
+   ]
+  },
+  "group:pattern:from X to Y transformation format": {
+   "kind": "group",
+   "name": "from X to Y transformation format",
+   "value": 19.0,
+   "change_points": 12.2,
+   "change_pct": 179.4,
+   "base_date": "2026-12-02",
+   "daily_views": 1899,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-02",
+     "value": 11.7,
+     "daily_views": 1173
+    },
+    {
+     "date": "2026-12-03",
+     "value": 20.0,
+     "daily_views": 2000
+    },
+    {
+     "date": "2026-12-04",
+     "value": 6.8,
+     "daily_views": 678
+    },
+    {
+     "date": "2026-12-05",
+     "value": 19.0,
+     "daily_views": 1899
+    }
+   ]
+  },
+  "group:skeleton:the x x x": {
+   "kind": "group",
+   "name": "the x x x",
+   "value": 0.0,
+   "change_points": null,
+   "change_pct": null,
+   "base_date": "2026-12-05",
+   "daily_views": 0,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-05",
+     "value": 0.0,
+     "daily_views": 0
+    }
+   ]
+  },
+  "group:pattern:I tried / first person experiment format": {
+   "kind": "group",
+   "name": "I tried / first person experiment format",
+   "value": 246.9,
+   "change_points": 63.8,
+   "change_pct": 34.8,
+   "base_date": "2026-12-02",
+   "daily_views": 24688,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-02",
+     "value": 199.4,
+     "daily_views": 19941
+    },
+    {
+     "date": "2026-12-03",
+     "value": 200.0,
+     "daily_views": 19999
+    },
+    {
+     "date": "2026-12-04",
+     "value": 183.1,
+     "daily_views": 18307
+    },
+    {
+     "date": "2026-12-05",
+     "value": 246.9,
+     "daily_views": 24688
+    }
+   ]
+  },
+  "group:pattern:dark side format": {
+   "kind": "group",
+   "name": "dark side format",
+   "value": 151.9,
+   "change_points": null,
+   "change_pct": null,
+   "base_date": "2026-12-05",
+   "daily_views": 15192,
+   "graduated": false,
+   "series": [
+    {
+     "date": "2026-12-05",
+     "value": 151.9,
+     "daily_views": 15192
+    }
+   ]
+  }
+ }
+}

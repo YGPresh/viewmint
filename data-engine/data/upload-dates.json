@@ -1,0 +1,358 @@
+{
+ "generated_at": "2026-12-02T05:27:23.265001+00:00",
+ "source_snapshot": "snapshot-2026-12-01.json",
+ "route": "full (non flat) watch page pull per video, one retry, same yt-dlp and flags as stages.fetch_engagement",
+ "videos": {
+  "LqmJ7wihoCQ": {
+   "upload_date": "20261115",
+   "upload_date_iso": "2026-11-15",
+   "timestamp": 1794769204,
+   "channel_id": "UCj3dz5z4zca7sTiYa7ZixwQ",
+   "channel": "Cold Trace - True Crime Stories",
+   "title": "A Betrayal So Cold-Blooded It\u2019s Chilling\u2026 The Murder of Diana Garbutt",
+   "views_at_snapshot": 521000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "YpUd-REL6w0": {
+   "upload_date": "20261010",
+   "upload_date_iso": "2026-10-10",
+   "timestamp": 1791637205,
+   "channel_id": "UCzhYQIZPJhiiBWQHMSX5MDQ",
+   "channel": "JustThoughtLounge",
+   "title": "The Secret Life of Caleb Flynn and the murder of Ashley Flynn | True Crime Documentary",
+   "views_at_snapshot": 850000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "lHIZBMQyCbw": {
+   "upload_date": "20261115",
+   "upload_date_iso": "2026-11-15",
+   "timestamp": 1794762034,
+   "channel_id": "UCjRdMPERN1T0LwAtnshS9UQ",
+   "channel": "Mysterious 7",
+   "title": "Woman Kills Roommate, Keeps His Head In A Soup Pot For 6 Years",
+   "views_at_snapshot": 1500000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Oap5DzBasHg": {
+   "upload_date": "20261002",
+   "upload_date_iso": "2026-10-02",
+   "timestamp": 1790956836,
+   "channel_id": "UCTGrgT-Ld4kH3CxHnCMGn8w",
+   "channel": "Big Car",
+   "title": "Hero\u2026 to Zero. The Ford Zodiac Story",
+   "views_at_snapshot": 417000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "ZJB07xx94lU": {
+   "upload_date": "20261005",
+   "upload_date_iso": "2026-10-05",
+   "timestamp": 1791230437,
+   "channel_id": "UCrD9iL5Lkzio-llw6dXDw_w",
+   "channel": "Unreal True Crime",
+   "title": "A Secret He Thought No One Would Ever Discover | True Crime Documentary",
+   "views_at_snapshot": 204000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "vIzi8NFfM3A": {
+   "upload_date": "20261124",
+   "upload_date_iso": "2026-11-24",
+   "timestamp": 1795514418,
+   "channel_id": "UC7R28A21ABhLnvY9bRed8MQ",
+   "channel": "Nature's Moments",
+   "title": "The Most Dangerous Predators of Kruger | FULL EPISODE | Wildlife Documentary",
+   "views_at_snapshot": 220000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Az2o_ABZZNY": {
+   "upload_date": "20261116",
+   "upload_date_iso": "2026-11-16",
+   "timestamp": 1794819608,
+   "channel_id": "UCJjUlbs-ZEo4draiZzz66sQ",
+   "channel": "WILD NATURE - Nature animal documentary",
+   "title": "The Most Intense Fights in the Animal Kingdom | FULL EPISODE | Wildlife Documentary",
+   "views_at_snapshot": 255000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "gPQamtkft9k": {
+   "upload_date": "20261127",
+   "upload_date_iso": "2026-11-27",
+   "timestamp": 1795818659,
+   "channel_id": "UCS-syryA4XxV1d-7eUk6HDQ",
+   "channel": "Crime Zone",
+   "title": "She Solved A Murder While Sitting In Traffic",
+   "views_at_snapshot": 474000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "JuzoDyFQcjU": {
+   "upload_date": "20260920",
+   "upload_date_iso": "2026-09-20",
+   "timestamp": 1789947620,
+   "channel_id": "UCW9QJjdFT9IdCjGpf1U74GQ",
+   "channel": "Beyond Creepy",
+   "title": "\u201cI Have Never Been That Frightened in My Life\u201d: The Dushore Encounter | Paranormal Stories",
+   "views_at_snapshot": 170000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "po1FrW1z68Q": {
+   "upload_date": "20261112",
+   "upload_date_iso": "2026-11-12",
+   "timestamp": 1794515418,
+   "channel_id": "UCYA3DesO9xrrXQOEXR1IYgA",
+   "channel": "True Crime Documentary",
+   "title": "8 Days With His Girlfriend\u2019s Body in the Trunk! One of America\u2019s Most Horrifying Crimes!",
+   "views_at_snapshot": 104000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "c5MPc_hprzc": {
+   "upload_date": "20261114",
+   "upload_date_iso": "2026-11-14",
+   "timestamp": 1794673817,
+   "channel_id": "UCfi5WDLF5paBigZnKSsPiEw",
+   "channel": "VICE Vault",
+   "title": "Jimmy Snuka & The Death of Nancy Argentino | Dark Side of the Ring",
+   "views_at_snapshot": 298000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "bWAorGoMRPI": {
+   "upload_date": "20261029",
+   "upload_date_iso": "2026-10-29",
+   "timestamp": 1793301236,
+   "channel_id": "UCNrPx4xwHL1MstsB_Ma7jlw",
+   "channel": "Elli Mac",
+   "title": "A Halloween Murder: Rebekah Gay | True Crime Documentary",
+   "views_at_snapshot": 203000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "NKooZX6GPns": {
+   "upload_date": "20261111",
+   "upload_date_iso": "2026-11-11",
+   "timestamp": 1794429029,
+   "channel_id": "UC3KX9qPhy89UdoXvE_EV87A",
+   "channel": "True Crime - Jack!",
+   "title": "Wife Uncovered Her Husband\u2019s Dirty Secret \u2014 Hours Later, She Was Found Dead in a Lake...",
+   "views_at_snapshot": 125000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Km4sL_e_lcQ": {
+   "upload_date": "20261124",
+   "upload_date_iso": "2026-11-24",
+   "timestamp": 1795482024,
+   "channel_id": "UCXyJmt3PKv0fbsU9DtcreEw",
+   "channel": "Calm Space",
+   "title": "The Final Place Voyager 1 Will Ever Reach",
+   "views_at_snapshot": 21000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "ynEEbqKQSaY": {
+   "upload_date": "20261114",
+   "upload_date_iso": "2026-11-14",
+   "timestamp": 1794694830,
+   "channel_id": "UCoy6cTJ7Tg0dqS-DI-_REsA",
+   "channel": "Chase AI",
+   "title": "n8n Just Released a FREE + Open Source Version of Claude Duet, Grokbot, Dots, & Muse",
+   "views_at_snapshot": 330000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "f_NfbjaSJ-k": {
+   "upload_date": "20261111",
+   "upload_date_iso": "2026-11-11",
+   "timestamp": 1794436126,
+   "channel_id": "UCfQNB91qRP_5ILeu_S_bSkg",
+   "channel": "Alex Finn",
+   "title": "The Hermes Mobile App is AWESOME",
+   "views_at_snapshot": 98000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "_U-O5lYhJ7Q": {
+   "upload_date": "20260928",
+   "upload_date_iso": "2026-09-28",
+   "timestamp": 1790600427,
+   "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+   "channel": "IndyDevDan",
+   "title": "10 Levels of Jev For Agentic Engineers",
+   "views_at_snapshot": 214000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "YHKuUjicB3M": {
+   "upload_date": "20261102",
+   "upload_date_iso": "2026-11-02",
+   "timestamp": 1793653577,
+   "channel_id": "UCMwVTLZIRRUyyVrkjDpn4pA",
+   "channel": "Cole Medin",
+   "title": "My AI Software Factory Ships Hundreds of PRs a Week (Here's How I Manage It)",
+   "views_at_snapshot": 29000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "hW-DwhEY8FA": {
+   "upload_date": "20261130",
+   "upload_date_iso": "2026-11-30",
+   "timestamp": null,
+   "channel_id": "UCqcbQf6yw5KzRoDDcZ_wBSw",
+   "channel": "Wes Roth",
+   "title": "Anthropic just triggered an EMERGENCY panel...",
+   "views_at_snapshot": 279000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "buOTDWCIoQg": {
+   "upload_date": "20261129",
+   "upload_date_iso": "2026-11-29",
+   "timestamp": 1795982412,
+   "channel_id": "UCbY9xX3_jW5c2fjlZVBI4cg",
+   "channel": "TheAIGRID",
+   "title": "What AI Insiders Actually Expect In 2027",
+   "views_at_snapshot": 339000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "EhQamvbfDxc": {
+   "upload_date": "20241103",
+   "upload_date_iso": "2024-11-03",
+   "timestamp": 1730647278,
+   "channel_id": "UC1fKT0wuhchtclPqpdWEnHw",
+   "channel": "NeverKnowsBest",
+   "title": "The Entire History of Japanese RPGs",
+   "views_at_snapshot": 1400000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Spuza-KwTJ4": {
+   "upload_date": "20260904",
+   "upload_date_iso": "2026-09-04",
+   "timestamp": null,
+   "channel_id": "UCNJ1Ymd5yFuUPtn21xtRbbw",
+   "channel": "AI Explained",
+   "title": "GPT 6 Astra, so good even OpenAI are worried",
+   "views_at_snapshot": 859000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "67BmkptgTms": {
+   "upload_date": "20261102",
+   "upload_date_iso": "2026-11-02",
+   "timestamp": 1793646908,
+   "channel_id": "UCPjNBjflYl0-HQtUvOx0Ibw",
+   "channel": "Greg Isenberg",
+   "title": "The $1M+ Solo Grok Bot Business (Full Course)",
+   "views_at_snapshot": 244000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "7YvVFRe4hwI": {
+   "upload_date": "20261126",
+   "upload_date_iso": "2026-11-26",
+   "timestamp": null,
+   "channel_id": "UCwX8RD5ivBjTm1QHIv7fm_Q",
+   "channel": "Nookrium",
+   "title": "Starsector in 2026 - Survival Mode Update & Space Fleet RPG",
+   "views_at_snapshot": 46000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "SgdZj1Dt2oo": {
+   "upload_date": "20260715",
+   "upload_date_iso": "2026-07-15",
+   "timestamp": 1784138703,
+   "channel_id": "UCDBWYQIxRp1cWyFHO8RE07g",
+   "channel": "NoMad",
+   "title": "The Worst Cartoon Pilot Ever",
+   "views_at_snapshot": 637000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "yG8zZ63evgw": {
+   "upload_date": "20260512",
+   "upload_date_iso": "2026-05-12",
+   "timestamp": null,
+   "channel_id": "UCFmKR2RZxmWM8lb-Rb1o1pQ",
+   "channel": "Definitely Bored Oranges",
+   "title": "Why Everyone Hates Poppy Playtime Now",
+   "views_at_snapshot": 2000000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "GgKA9Qp-QYs": {
+   "upload_date": "20261021",
+   "upload_date_iso": "2026-10-21",
+   "timestamp": null,
+   "channel_id": "UCsjIKLZHDQDUerra3naTHQA",
+   "channel": "Ho Young Won",
+   "title": "I Switched to the Fold 8 and Now I Can't Go Back",
+   "views_at_snapshot": 1000000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Z8OsJ_jyhj0": {
+   "upload_date": "20261001",
+   "upload_date_iso": "2026-10-01",
+   "timestamp": 1790813189,
+   "channel_id": "UCTNEyXNnGpMqpR3eb9w1hyw",
+   "channel": "Rob's Media",
+   "title": "Idiot Influencers - TommyInnit",
+   "views_at_snapshot": 409000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "TC1_1-_P2xY": {
+   "upload_date": "20260919",
+   "upload_date_iso": "2026-09-19",
+   "timestamp": 1789822516,
+   "channel_id": "UCg3tygBbdzyLEZ4lPMpCAFw",
+   "channel": "Byte Review",
+   "title": "I tried the iPhone Duo. I get it now",
+   "views_at_snapshot": 1600000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Db2zWXuj8l8": {
+   "upload_date": "20261124",
+   "upload_date_iso": "2026-11-24",
+   "timestamp": null,
+   "channel_id": "UCysrLtMd8M_FvgnZjQ875qw",
+   "channel": "Tech It Before You Wreck It",
+   "title": "I bought the VIRAL $25 RETRO Game System (and couldn't believe...)",
+   "views_at_snapshot": 374000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "HqsoBistLpI": {
+   "upload_date": "20260131",
+   "upload_date_iso": "2026-01-31",
+   "timestamp": 1769878826,
+   "channel_id": "UCjnOClGh5RS3IB_hWCzvcPQ",
+   "channel": "Going Indie",
+   "title": "Heroes of The Storm Shouldn't Be Dead",
+   "views_at_snapshot": 331000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "n-eAM9jkiEI": {
+   "upload_date": "20261025",
+   "upload_date_iso": "2026-10-25",
+   "timestamp": null,
+   "channel_id": "UCUOKq4-XMOzHIAGdunZROqQ",
+   "channel": "DerangedDoomer",
+   "title": "I Watched The Worst New Indie Animation So You Don't Have To",
+   "views_at_snapshot": 787000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "r8O7HQB0ICs": {
+   "upload_date": "20250312",
+   "upload_date_iso": "2025-03-12",
+   "timestamp": 1741788007,
+   "channel_id": "UCbfZu3aEzvSVjOnZnQr6r2Q",
+   "channel": "Explorist",
+   "title": "The Controversial Rise of Rockstar Games",
+   "views_at_snapshot": 3500000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "Sx624xrJPKQ": {
+   "upload_date": "20261002",
+   "upload_date_iso": "2026-10-02",
+   "timestamp": 1790952775,
+   "channel_id": "UCRG_N2uO405WO4P3Ruef9NA",
+   "channel": "The Friday Checkout",
+   "title": "The EU won. Replaceable batteries are here!",
+   "views_at_snapshot": 378000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  },
+  "69BerU3I4Jg": {
+   "upload_date": "20261120",
+   "upload_date_iso": "2026-11-20",
+   "timestamp": null,
+   "channel_id": "UCyZVCV9xhrCyz4hPehvb4Wg",
+   "channel": "Internet Today",
+   "title": "Incel Losers Hate GTA 6 for the Most Hilarious Reasons - News Dump",
+   "views_at_snapshot": 321000,
+   "extracted_at": "2026-12-02T05:27:23.265001+00:00"
+  }
+ },
+ "missing": []
+}

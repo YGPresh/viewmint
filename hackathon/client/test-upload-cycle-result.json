@@ -1,0 +1,39 @@
+{
+  "name": "VM TESTU Crime Zone next episode oracle proof",
+  "steps": {
+    "create": {
+      "marketId": "97334437729781",
+      "marketPda": "6vJzhXPfWLC9ze8M4mwvWpCJkHpr77JkesgtUE8uwGMp",
+      "signature": "9RD4JstoALNgBoTF5t2StxhbTzwU8nYQzsyFqzB7iVGRd3Hzz6CZgFToZdmYBCrGXj8Y8kaJm3uee8P5j1r2HA9"
+    },
+    "swapYes": "4LbcQJ3ujykx6wuuZe34piGdPgZygaVkVnkRgBemvynz4YWbnxfpr2PNoJxWonw56j1vUUSWfVbwxmfa8FhSkxEJ",
+    "swapNo": "v8dkq3oQR3Ed9s2fpaHnhyLyGFu1xaTMV1Waw1n96YqhVsu9LxxYxje4EBWcYvd1HQSJAjt5y82ctVbGU3SWU8J",
+    "resolve": "46hT7TtuMgw9v5cfpmivAvGQMX5TJ8NaNyX8xESpbLdxc6wNsxfdF8FWhSnPK3jh6bfzJ9yqwXr7BjCzo5QFz2k5",
+    "claim": "2UNHFQ4hgVP5B1bR28syM3txctxFqdNHLwXUsDKE19EREpaJgCGiTzh9Eib7X4fbfDeoKDprPKEu4TRwJGVr1MV9"
+  },
+  "oracleOutcome": {
+    "side": "yes",
+    "line": "SETTLED YES · counted 4 new titled uploads against a requirement of 1 (gRHfoCG8DqQ \"Crimes Of The Week: Nov 23, 2026 | Ben Franklin Impersonator Arrest & MORE Crime News\" published ts 1796164323; hksmLnflBLQ \"Crimes Of The Week Int’l: Nov 20, 2026 | Influencer’s Family Kills Stalker & MORE World Crime News\" published ts 1795991639; PnXF9osIO80 \"Crimes Of The Week EXTENDED: Nov 23, 2026\" published ts 1796146287; MdzC64PbcAY \"Crimes Of The Week Int’l EXTENDED: Nov 20, 2026\" published ts 1795954825); deciding facts from the YouTube Data API at settlement time unless marked as history fallback"
+  },
+  "authorityMusdcBefore": 1003.619,
+  "traderMusdcBefore": 707.313902,
+  "marketId": "97334437729781",
+  "priceAtCreate": 0.5000000010004272,
+  "endTs": 1796469704,
+  "swapYesQuoted": 9511789,
+  "swapNoQuoted": 10086998,
+  "traderYes": 9.511675,
+  "traderNo": 10.086862,
+  "priceAfterSwaps": 0.4981240376568327,
+  "resolvedSide": "yes",
+  "claim": {
+    "musdcBefore": 697.313902,
+    "musdcAfter": 706.825577,
+    "paid": 9.511674999999968
+  },
+  "finalMarketState": {
+    "resolved": true,
+    "winningSide": 1,
+    "endTs": 1796469704
+  }
+}

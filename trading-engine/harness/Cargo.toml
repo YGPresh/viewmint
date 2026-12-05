@@ -1,0 +1,10 @@
+[package]
+name = "viewmint-harness"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+solana-program-test = "1.18"
+solana-sdk = "1.18"
+viewmint-engine = { path = "../program" }
+tokio = { version = "1", features = ["full"] }

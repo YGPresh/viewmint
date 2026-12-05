@@ -1,0 +1,104 @@
+{
+ "generated_at": "2026-12-05T06:53:39.789579+00:00",
+ "channels": [
+  {
+   "channel_id": "UC6Bv_ao56LZSaNFvERZE9Ig",
+   "name": "Hushfall True Crime",
+   "url": "https://www.youtube.com/channel/UC6Bv_ao56LZSaNFvERZE9Ig",
+   "avatar_url": "https://yt3.googleusercontent.com/HZkoduEPIK2KWhCuixe0g9aUzO2XUsfOKF7xQDSsbraZmWx-gC52c7sX9cZ5zdOmFk_R_AWs=s176-c-k-c0x00ffffff-no-rj",
+   "category": "True Crime & Mystery",
+   "subscribers": 3120,
+   "video_count": 22,
+   "young": false,
+   "small": true,
+   "first_seen": 1796421215,
+   "found_via": [
+    "true crime documentary"
+   ],
+   "found_by": "birthwatch-light",
+   "spark_videos": [
+    {
+     "video_id": "LpH6UOz-ce0",
+     "title": "Hard to Believe Monsters Like This Live Among Us\u2026 What He Did Was Pure Evil | True Crime Documentary",
+     "views": 16000,
+     "ratio_subs": 5.128,
+     "ratio_avg": 1.067,
+     "speed": null,
+     "speed_rising": null,
+     "stage": "spark",
+     "stage_reason": "young or small channel, ratio 5.128 at or above the spark bar 1.46",
+     "outlier": false,
+     "first_seen": 1796421215
+    },
+    {
+     "video_id": "3XKrhN0raTM",
+     "title": "A Sinister Marriage That Ended in a Cold-Blooded Murder | True Crime Documentary",
+     "views": 15000,
+     "ratio_subs": 4.808,
+     "ratio_avg": 1.0,
+     "speed": null,
+     "speed_rising": null,
+     "stage": "spark",
+     "stage_reason": "young or small channel, ratio 4.808 at or above the spark bar 1.46",
+     "outlier": false,
+     "first_seen": 1796194416
+    },
+    {
+     "video_id": "J7PrGN0z2hc",
+     "title": "Bride Hid Her Dirty Double Life\u2026 Her Lover's Text Led to Brutal Murder | True Crime Documentary",
+     "views": 18000,
+     "ratio_subs": 5.769,
+     "ratio_avg": 1.2,
+     "speed": null,
+     "speed_rising": null,
+     "stage": "spark",
+     "stage_reason": "young or small channel, ratio 5.769 at or above the spark bar 1.46",
+     "outlier": false,
+     "first_seen": 1796194416
+    },
+    {
+     "video_id": "Sszx7rC0tA8",
+     "title": "She Was Executed in Her Bed\u2026 3 Days Later, Police Uncovered a Deadly Secret | True Crime Documentary",
+     "views": 5600,
+     "ratio_subs": 1.795,
+     "ratio_avg": 0.373,
+     "speed": null,
+     "speed_rising": null,
+     "stage": "spark",
+     "stage_reason": "young or small channel, ratio 1.795 at or above the spark bar 1.46",
+     "outlier": false,
+     "first_seen": 1796194416
+    },
+    {
+     "video_id": "nNh_cMCQ0dg",
+     "title": "Dream Honeymoon in Italy Turned Into Horrifying Murder | True Crime Documentary",
+     "views": 21000,
+     "ratio_subs": 6.731,
+     "ratio_avg": 1.4,
+     "speed": null,
+     "speed_rising": null,
+     "stage": "spark",
+     "stage_reason": "young or small channel, ratio 6.731 at or above the spark bar 1.46",
+     "outlier": false,
+     "first_seen": 1796194416
+    }
+   ],
+   "top_video": {
+    "video_id": "nNh_cMCQ0dg",
+    "title": "Dream Honeymoon in Italy Turned Into Horrifying Murder | True Crime Documentary",
+    "views": 21000,
+    "ratio_subs": 6.731
+   },
+   "top_video_by_views": {
+    "video_id": "oaeVWNG1-g0",
+    "title": "Doctor Secretly Enjoyed Her for Years\u2026 \"I'm Pregnant\" Led to Brutal Murder | True Crime Documentary",
+    "views": 29000
+   },
+   "total_video_count": 22,
+   "earliest_upload_date": "2026-10-22",
+   "baby_arm": "recent_start",
+   "spark_skeleton": "dream x in x x into x murder true crime documentary",
+   "topic_shape": "True Crime & Mystery: dream in into murder true crime documentary"
+  }
+ ]
+}

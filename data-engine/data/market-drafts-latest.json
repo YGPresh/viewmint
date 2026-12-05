@@ -1,0 +1,3827 @@
+{
+ "generated_at": "2026-12-05T07:11:11.817364+00:00",
+ "method": {
+  "definition": "markets drafted by the engine from winning formats and outliers, audited against the four standing rules, waiting for Bami's ruling; nothing on chain, nothing published",
+  "sources": {
+   "stages-latest.json": "2026-12-05T07:03:29.415680+00:00",
+   "formats-latest.json": "2026-12-05T07:03:29.415680+00:00",
+   "niches-latest.json": "2026-12-05T07:11:11.575840+00:00",
+   "velocity_generated_at": 1796451951,
+   "history_store": "data/video-history.jsonl",
+   "live_markets_file": "../hackathon/markets.json"
+  },
+  "line_method": "current count plus the reference pace over the window (the longest honest recent window, 24h first), rounded to a clean figure (5,000 steps under a million, 25,000 above); every pace is the median of the per interval rates in its window, so one snapshot spacing jump cannot set a line",
+  "audit_rules": {
+   "recency": "the video sits in its channel's latest uploads window; where it was already large at its first recorded point the draft states its true age cannot be established",
+   "live_speed": "at least 3 recorded points spanning at least 12h, latest point inside 30h, positive measured pace, headline cross checked against the series",
+   "reachable_line": "required pace inside 0.35x the slowest to 1.8x the fastest measured pace",
+   "doubt": "required pace inside 0.4x the slowest to 1.6x the fastest measured pace"
+  }
+ },
+ "counts": {
+  "drafts_total": 21,
+  "passed": 16,
+  "rejected": 5,
+  "by_shape": {
+   "next_upload": {
+    "draft": 8,
+    "rejected": 2
+   },
+   "breakout_video": {
+    "draft": 3,
+    "rejected": 3
+   },
+   "format_basket": {
+    "draft": 2,
+    "rejected": 0
+   },
+   "head_to_head": {
+    "draft": 3,
+    "rejected": 0
+   }
+  },
+  "rejections_by_rule": {
+   "live_speed": 5,
+   "reachable_line": 3,
+   "doubt": 3
+  },
+  "skipped": 337
+ },
+ "skipped": [
+  {
+   "shape": "next_upload",
+   "video_id": "gvj-aQo0uRk",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "O641ZFRbakE",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "gRHfoCG8DqQ",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "w275hUGHvbg",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "NmxlACrMhgw",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "q88hCr0gIAI",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "Qu05AkwauLo",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "JxjTNU_nNI8",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "UVVnhrg3ErM",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "0BQ-omXuvhY",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "XSSqFNJqSpE",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "-g_mz75HR7o",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "KNaiEGPfzhc",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "lR41BPcjxj8",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "JNP8VNmZaEE",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "BAQDFm_UPm0",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "RPMwb59DOWQ",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "fEq_UxAnMVg",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "Dgp0SqCNW2I",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "rS8NQr95Ddo",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "R-OpnRvZowY",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "OtcBaPBcCJA",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "jhTZDcKoDac",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "_431AilHgjk",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "L73FTXZWHps",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "o7D6nMeE3ZY",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "h9X3E-GMFZw",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "H5YzNSF2j0U",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "qxXKQhnBJyk",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "DFuSv4XFKsk",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "GwEVsaNLV78",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "E0Dd0q2gvCE",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "JyM5PgNwF2o",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "next_upload",
+   "video_id": "Ms8HIdvpEGY",
+   "reason": "the channel is not in Climb and carries no fresh outlier"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "vuaAcganU3Q",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "KQzc5d02AZg",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "bWAorGoMRPI",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "YIx3TLSAW-g",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "Qe-kSUifjRs",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "lyJAt7VkQrg",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "GgKA9Qp-QYs",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "Z_WTmKN1w1E",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "ihxdLYhYmG8",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "FLcrvMfHUJM",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "V1Hy8coo5EM",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "4Ae4EqdZnF8",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "Az2o_ABZZNY",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "7odTB3nlN6U",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "sMCLhadk7pg",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "lHIZBMQyCbw",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "CA16DwKYRtk",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "PbFGToNKypE",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "_U-O5lYhJ7Q",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "tKCBVUBH9KY",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "KQD8N_gkQwA",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "RlqruunWVgs",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "cdA5n6aqpyA",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "gPQamtkft9k",
+   "reason": "already carries a live market"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "TC1_1-_P2xY",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "yyjM2oZ6nEE",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "do8oJDfA5Zk",
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "JuzoDyFQcjU",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "qbgX6T8BszE",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "OBKblA3HpBU",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "wyRcxdw3gYY",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "69djsgM9-uc",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "blvyV5-n-tc",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": "uJnrAWOYvNI",
+   "reason": "run cap of 6 breakout attempts reached"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "already drafted in another shape"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  },
+  {
+   "shape": "breakout_video",
+   "video_id": null,
+   "reason": "source pool is radar, not tracked and not a basket channel"
+  }
+ ],
+ "drafts": [
+  {
+   "id": "D1",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the Beyond Creepy video \"\u201cCome Here, I Found Something\u201d \u2013 The Voice in the Forest and More | Paranormal Stories\" reach 65,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCW9QJjdFT9IdCjGpf1U74GQ",
+    "channel": "Beyond Creepy",
+    "baskets": [],
+    "format_groups": [],
+    "niches": []
+   },
+   "video": {
+    "video_id": "6kh6T4zFwec",
+    "title": "\u201cCome Here, I Found Something\u201d \u2013 The Voice in the Forest and More | Paranormal Stories",
+    "position_in_latest_window": 1,
+    "first_seen": 1796193904
+   },
+   "current": {
+    "views": 26935,
+    "as_of": "December 4, 2026",
+    "points": 47,
+    "span_hours": 47.9
+   },
+   "line": 65000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 26935,
+    "line": 65000,
+    "views_needed": 38065,
+    "days_left": 7.66,
+    "required_per_day": 4970.0,
+    "pace_min_per_day": 3862.4,
+    "pace_median_per_day": 4519.3,
+    "pace_max_per_day": 9141.7,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 4946.7,
+     "basis": "median of 23 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 3862.4,
+      "basis": "median of 5 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 4091.8,
+      "basis": "median of 12 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 4946.7,
+      "basis": "median of 23 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 9141.7,
+      "basis": "median of 46 interval rates over the whole recorded life, 47.9h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 2, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "47 recorded points over 47.9h, latest 26,935 views, measured paces from 3,862 to 9,142 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 38,065 more views in 7.7 days, 4,970 a day, inside the measured band of 3,862 to 9,142 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 4,970 a day sits inside the measured band; windows clearing it: pace_span; windows missing it: pace_6h, pace_12h, pace_24h"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and the channel carries a fresh outlier."
+   ]
+  },
+  {
+   "id": "D2",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the NoMad video \"The Chinese Exile of Bart Baker\" reach 355,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCDBWYQIxRp1cWyFHO8RE07g",
+    "channel": "NoMad",
+    "baskets": [],
+    "format_groups": [],
+    "niches": []
+   },
+   "video": {
+    "video_id": "q7RS9WQiKQo",
+    "title": "The Chinese Exile of Bart Baker",
+    "position_in_latest_window": 1,
+    "first_seen": 1796280407
+   },
+   "current": {
+    "views": 104429,
+    "as_of": "December 4, 2026",
+    "points": 44,
+    "span_hours": 46.8
+   },
+   "line": 355000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 104429,
+    "line": 355000,
+    "views_needed": 250571,
+    "days_left": 7.66,
+    "required_per_day": 32716.4,
+    "pace_min_per_day": 24486.8,
+    "pace_median_per_day": 28958.2,
+    "pace_max_per_day": 44668.6,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 32918.0,
+     "basis": "median of 22 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 24486.8,
+      "basis": "median of 8 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 24998.4,
+      "basis": "median of 12 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 32918.0,
+      "basis": "median of 22 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 44668.6,
+      "basis": "median of 43 interval rates over the whole recorded life, 46.8h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 2, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "44 recorded points over 46.8h, latest 104,429 views, measured paces from 24,487 to 44,669 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 250,571 more views in 7.7 days, 32,716 a day, inside the measured band of 24,487 to 44,669 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 32,716 a day sits inside the measured band; windows clearing it: pace_24h, pace_span; windows missing it: pace_6h, pace_12h"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D3",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the DerangedDoomer video \"FNAF Was Never That Good (And Neither Were the Fans)\" reach 375,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCUOKq4-XMOzHIAGdunZROqQ",
+    "channel": "DerangedDoomer",
+    "baskets": [],
+    "format_groups": [
+     "how question format",
+     "youtube x x x x"
+    ],
+    "niches": [
+     "Gaming & Culture \u00d7 how question format"
+    ]
+   },
+   "video": {
+    "video_id": "Fj8cWfTq3lg",
+    "title": "FNAF Was Never That Good (And Neither Were the Fans)",
+    "position_in_latest_window": 1,
+    "first_seen": 1796366793
+   },
+   "current": {
+    "views": 94440,
+    "as_of": "December 5, 2026",
+    "points": 30,
+    "span_hours": 35.9
+   },
+   "line": 375000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 94440,
+    "line": 375000,
+    "views_needed": 280560,
+    "days_left": 7.66,
+    "required_per_day": 36631.9,
+    "pace_min_per_day": 23785.7,
+    "pace_median_per_day": 30597.5,
+    "pace_max_per_day": 40387.2,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 36747.6,
+     "basis": "median of 17 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 23785.7,
+      "basis": "median of 5 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 24447.4,
+      "basis": "median of 9 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 36747.6,
+      "basis": "median of 17 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 40387.2,
+      "basis": "median of 29 interval rates over the whole recorded life, 35.9h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 3, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "30 recorded points over 35.9h, latest 94,440 views, measured paces from 23,786 to 40,387 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 280,560 more views in 7.7 days, 36,632 a day, inside the measured band of 23,786 to 40,387 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 36,632 a day sits inside the measured band; windows clearing it: pace_24h, pace_span; windows missing it: pace_6h, pace_12h"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D4",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the WILD NATURE - Nature animal documentary video \"When Lion Attacks | Only the Strongest will Survive | FULL EPISODE | Wildlife Documentary\" reach 115,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCJjUlbs-ZEo4draiZzz66sQ",
+    "channel": "WILD NATURE - Nature animal documentary",
+    "baskets": [
+     "Documentary Story"
+    ],
+    "format_groups": [
+     "documentary labelled format",
+     "versus format"
+    ],
+    "niches": [
+     "Nature & Auto \u00d7 documentary labelled format",
+     "Nature & Auto \u00d7 versus format"
+    ]
+   },
+   "video": {
+    "video_id": "R54Eg2hlH9s",
+    "title": "When Lion Attacks | Only the Strongest will Survive | FULL EPISODE | Wildlife Documentary",
+    "position_in_latest_window": 1,
+    "first_seen": 1796403480
+   },
+   "current": {
+    "views": 12894,
+    "as_of": "December 5, 2026",
+    "points": 16,
+    "span_hours": 19.0
+   },
+   "line": 115000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 12894,
+    "line": 115000,
+    "views_needed": 102106,
+    "days_left": 7.66,
+    "required_per_day": 13331.7,
+    "pace_min_per_day": 11835.8,
+    "pace_median_per_day": 13024.8,
+    "pace_max_per_day": 13024.8,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 13024.8,
+     "basis": "median of 15 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 11835.8,
+      "basis": "median of 4 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 13024.8,
+      "basis": "median of 7 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 13024.8,
+      "basis": "median of 15 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 13024.8,
+      "basis": "median of 15 interval rates over the whole recorded life, 19.0h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 4, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "16 recorded points over 19.0h, latest 12,894 views, measured paces from 11,836 to 13,025 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 102,106 more views in 7.7 days, 13,332 a day, inside the measured band of 11,836 to 13,025 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 13,332 a day sits inside the measured band; windows clearing it: none; windows missing it: pace_6h, pace_12h, pace_24h, pace_span"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and the channel carries a fresh outlier."
+   ]
+  },
+  {
+   "id": "D5",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the The Sterling Archive video \"The Luftwaffe Rise and Fall of Hitler's Air Force - Full Documentary\" reach 25,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCyX6ev3e3JFuZg1NEad8iPg",
+    "channel": "The Sterling Archive",
+    "baskets": [
+     "Documentary Story"
+    ],
+    "format_groups": [
+     "documentary labelled format",
+     "full story / complete timeline format",
+     "rise and fall format"
+    ],
+    "niches": [
+     "History \u00d7 documentary labelled format",
+     "History \u00d7 full story / complete timeline format",
+     "History \u00d7 rise and fall format"
+    ]
+   },
+   "video": {
+    "video_id": "NlwWyO4Ei0A",
+    "title": "The Luftwaffe Rise and Fall of Hitler's Air Force - Full Documentary",
+    "position_in_latest_window": 1,
+    "first_seen": 1796403480
+   },
+   "current": {
+    "views": 5860,
+    "as_of": "December 5, 2026",
+    "points": 15,
+    "span_hours": 13.5
+   },
+   "line": 25000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 5860,
+    "line": 25000,
+    "views_needed": 19140,
+    "days_left": 7.66,
+    "required_per_day": 2499.1,
+    "pace_min_per_day": 2755.4,
+    "pace_median_per_day": 2771.3,
+    "pace_max_per_day": 2890.5,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 2771.3,
+     "basis": "median of 14 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 2890.5,
+      "basis": "median of 5 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 2755.4,
+      "basis": "median of 11 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 2771.3,
+      "basis": "median of 14 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 2771.3,
+      "basis": "median of 14 interval rates over the whole recorded life, 13.5h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 4, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "15 recorded points over 13.5h, latest 5,860 views, measured paces from 2,755 to 2,890 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 19,140 more views in 7.7 days, 2,499 a day, inside the measured band of 2,755 to 2,890 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 2,499 a day sits inside the measured band; windows clearing it: pace_6h, pace_12h, pace_24h, pace_span; windows missing it: none"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D6",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the NEW Unsolved Mysteries video \"A Missing Autistic Man. Where is Jonathan Hoang?\" reach 265,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCIXccIKvDXeCiotkUV_vKZw",
+    "channel": "NEW Unsolved Mysteries",
+    "baskets": [],
+    "format_groups": [
+     "question title",
+     "what happened to format"
+    ],
+    "niches": [
+     "True Crime & Mystery \u00d7 question title",
+     "True Crime & Mystery \u00d7 what happened to format"
+    ]
+   },
+   "video": {
+    "video_id": "10qBKSuuufA",
+    "title": "A Missing Autistic Man. Where is Jonathan Hoang?",
+    "position_in_latest_window": 1,
+    "first_seen": 1796366793
+   },
+   "current": {
+    "views": 71309,
+    "as_of": "December 5, 2026",
+    "points": 17,
+    "span_hours": 13.5
+   },
+   "line": 265000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 71309,
+    "line": 265000,
+    "views_needed": 193691,
+    "days_left": 7.66,
+    "required_per_day": 25289.7,
+    "pace_min_per_day": 21264.6,
+    "pace_median_per_day": 24954.1,
+    "pace_max_per_day": 25521.2,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 25521.2,
+     "basis": "median of 16 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 21264.6,
+      "basis": "median of 6 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 24387.1,
+      "basis": "median of 12 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 25521.2,
+      "basis": "median of 16 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 25521.2,
+      "basis": "median of 16 interval rates over the whole recorded life, 13.5h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 4, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "17 recorded points over 13.5h, latest 71,309 views, measured paces from 21,265 to 25,521 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 193,691 more views in 7.7 days, 25,290 a day, inside the measured band of 21,265 to 25,521 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 25,290 a day sits inside the measured band; windows clearing it: pace_24h, pace_span; windows missing it: pace_6h, pace_12h"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D7",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the Red File video \"\u201cFriendly\u201d Beauty Queen Turns Out To Be an Apocalyptic Serial Killer\" reach 290,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCNpjH9MosivtBOa45Hbu39g",
+    "channel": "Red File",
+    "baskets": [],
+    "format_groups": [
+     "the last / the only format"
+    ],
+    "niches": []
+   },
+   "video": {
+    "video_id": "tW_5t8NMJmA",
+    "title": "\u201cFriendly\u201d Beauty Queen Turns Out To Be an Apocalyptic Serial Killer",
+    "position_in_latest_window": 1,
+    "first_seen": 1796403480
+   },
+   "current": {
+    "views": 61812,
+    "as_of": "December 5, 2026",
+    "points": 11,
+    "span_hours": 12.5
+   },
+   "line": 290000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 61812,
+    "line": 290000,
+    "views_needed": 228188,
+    "days_left": 7.66,
+    "required_per_day": 29793.9,
+    "pace_min_per_day": 22353.2,
+    "pace_median_per_day": 29279.8,
+    "pace_max_per_day": 30029.9,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 30029.9,
+     "basis": "median of 10 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 22353.2,
+      "basis": "median of 4 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 28529.7,
+      "basis": "median of 8 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 30029.9,
+      "basis": "median of 10 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 30029.9,
+      "basis": "median of 10 interval rates over the whole recorded life, 12.5h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 4, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "11 recorded points over 12.5h, latest 61,812 views, measured paces from 22,353 to 30,030 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 228,188 more views in 7.7 days, 29,794 a day, inside the measured band of 22,353 to 30,030 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 29,794 a day sits inside the measured band; windows clearing it: pace_24h, pace_span; windows missing it: pace_6h, pace_12h"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D8",
+   "shape": "next_upload",
+   "status": "DRAFT",
+   "question": "Will the More Than Athletes video \"From The Hood To $83M NFL Star\" reach 4,450,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCAQT5PJUvzCz-OXSiRcF1iQ",
+    "channel": "More Than Athletes",
+    "baskets": [],
+    "format_groups": [
+     "from X to Y transformation format",
+     "the last / the only format"
+    ],
+    "niches": []
+   },
+   "video": {
+    "video_id": "QI7GykmXdcQ",
+    "title": "From The Hood To $83M NFL Star",
+    "position_in_latest_window": 1,
+    "first_seen": 1796454209
+   },
+   "current": {
+    "views": 301729,
+    "as_of": "December 5, 2026",
+    "points": 10,
+    "span_hours": 13.1
+   },
+   "line": 4450000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 301729,
+    "line": 4450000,
+    "views_needed": 4148271,
+    "days_left": 7.66,
+    "required_per_day": 541628.3,
+    "pace_min_per_day": 543068.6,
+    "pace_median_per_day": 563406.4,
+    "pace_max_per_day": 697345.2,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 543068.6,
+     "basis": "median of 9 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 697345.2,
+      "basis": "median of 4 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 583744.2,
+      "basis": "median of 7 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 543068.6,
+      "basis": "median of 9 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 543068.6,
+      "basis": "median of 9 interval rates over the whole recorded life, 13.1h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 4, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "10 recorded points over 13.1h, latest 301,729 views, measured paces from 543,069 to 697,345 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 4,148,271 more views in 7.7 days, 541,628 a day, inside the measured band of 543,069 to 697,345 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 541,628 a day sits inside the measured band; windows clearing it: pace_6h, pace_12h, pace_24h, pace_span; windows missing it: none"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D9",
+   "shape": "next_upload",
+   "status": "REJECTED",
+   "question": "Will the Crime Zone video \"Her Late-Night \u201cTrip\u201d Ended In Horror\" reach 1,100,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCS-syryA4XxV1d-7eUk6HDQ",
+    "channel": "Crime Zone",
+    "baskets": [],
+    "format_groups": [],
+    "niches": []
+   },
+   "video": {
+    "video_id": "leV3UR0GCUs",
+    "title": "Her Late-Night \u201cTrip\u201d Ended In Horror",
+    "position_in_latest_window": 1,
+    "first_seen": 1796454209
+   },
+   "current": {
+    "views": 42867,
+    "as_of": "December 5, 2026",
+    "points": 5,
+    "span_hours": 6.9
+   },
+   "line": 1100000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 42867,
+    "line": 1100000,
+    "views_needed": 1057133,
+    "days_left": 7.66,
+    "required_per_day": 138026.9,
+    "pace_min_per_day": 136916.3,
+    "pace_median_per_day": 136916.3,
+    "pace_max_per_day": 136916.3,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 136916.3,
+     "basis": "median of 4 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 136916.3,
+      "basis": "median of 4 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 136916.3,
+      "basis": "median of 4 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 136916.3,
+      "basis": "median of 4 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 136916.3,
+      "basis": "median of 4 interval rates over the whole recorded life, 6.9h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 5, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "fail",
+     "detail": "recorded span is 6.9h, under the 12h bar"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 1,057,133 more views in 7.7 days, 138,027 a day, inside the measured band of 136,916 to 136,916 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 138,027 a day sits inside the measured band; windows clearing it: none; windows missing it: pace_6h, pace_12h, pace_24h, pace_span"
+    }
+   },
+   "failing_rules": [
+    "live_speed"
+   ],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and the channel carries a fresh outlier."
+   ]
+  },
+  {
+   "id": "D10",
+   "shape": "next_upload",
+   "status": "REJECTED",
+   "question": "Will the World Tour video \"CHINA\u2019S NATURAL WONDERS: Places You Won't Believe Exist\" reach 75,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCaiRK8HOPpj3v-WuUsAFUZg",
+    "channel": "World Tour",
+    "baskets": [
+     "Documentary Story"
+    ],
+    "format_groups": [
+     "documentary labelled format",
+     "question title"
+    ],
+    "niches": [
+     "History \u00d7 documentary labelled format",
+     "History \u00d7 question title"
+    ]
+   },
+   "video": {
+    "video_id": "xHic2boj3DE",
+    "title": "CHINA\u2019S NATURAL WONDERS: Places You Won't Believe Exist",
+    "position_in_latest_window": 1,
+    "first_seen": 1796454209
+   },
+   "current": {
+    "views": 2178,
+    "as_of": "December 5, 2026",
+    "points": 4,
+    "span_hours": 4.9
+   },
+   "line": 75000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 2178,
+    "line": 75000,
+    "views_needed": 72822,
+    "days_left": 7.66,
+    "required_per_day": 9508.2,
+    "pace_min_per_day": 9711.5,
+    "pace_median_per_day": 9711.5,
+    "pace_max_per_day": 9711.5,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 9711.5,
+     "basis": "median of 3 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 9711.5,
+      "basis": "median of 3 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 9711.5,
+      "basis": "median of 3 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 9711.5,
+      "basis": "median of 3 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 9711.5,
+      "basis": "median of 3 interval rates over the whole recorded life, 4.9h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window. A genuine new upload in our records, first seen December 5, 2026 at the start of its recorded life"
+    },
+    "live_speed": {
+     "verdict": "fail",
+     "detail": "recorded span is 4.9h, under the 12h bar"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 72,822 more views in 7.7 days, 9,508 a day, inside the measured band of 9,712 to 9,712 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 9,508 a day sits inside the measured band; windows clearing it: pace_6h, pace_12h, pace_24h, pace_span; windows missing it: none"
+    }
+   },
+   "failing_rules": [
+    "live_speed"
+   ],
+   "notes": [
+    "Drafted because the hourly watch caught this upload inside its first two days and channel stage is Climb."
+   ]
+  },
+  {
+   "id": "D11",
+   "shape": "breakout_video",
+   "status": "REJECTED",
+   "question": "Will the VICE Forever video \"Are the Ultra-Rich Really Building Doomsday Bunkers? | VICE Marathon\" reach 1,925,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCG2bhoFKZJqFNTKpt_qzHuA",
+    "channel": "VICE Forever",
+    "baskets": [],
+    "format_groups": [
+     "how question format",
+     "from X to Y transformation format"
+    ],
+    "niches": [
+     "Business \u00d7 how question format",
+     "Business \u00d7 from X to Y transformation format"
+    ]
+   },
+   "video": {
+    "video_id": "72lXXdAw5ws",
+    "title": "Are the Ultra-Rich Really Building Doomsday Bunkers? | VICE Marathon",
+    "position_in_latest_window": 9,
+    "first_seen": 1796184928
+   },
+   "current": {
+    "views": 1900000,
+    "as_of": "December 5, 2026",
+    "points": 6,
+    "span_hours": 83.4
+   },
+   "line": 1925000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": null,
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 9 in the channel's latest uploads window. The video was already at 1,900,000 views at its first recorded point on December 1, 2026, so its true upload age cannot be established from our data; its place in the recent window is what the records prove"
+    },
+    "live_speed": {
+     "verdict": "fail",
+     "detail": "the measured pace is zero or negative across every window"
+    },
+    "reachable_line": {
+     "verdict": "fail",
+     "detail": "no positive measured pace exists in any window, so no line can stand"
+    },
+    "doubt": {
+     "verdict": "fail",
+     "detail": "no positive measured pace exists in any window, so no line can stand"
+    }
+   },
+   "failing_rules": [
+    "live_speed",
+    "reachable_line",
+    "doubt"
+   ],
+   "notes": [
+    "Drafted from the stages outlier feed: 13.588x over its channel average of 139,832 views, pool cohort."
+   ]
+  },
+  {
+   "id": "D12",
+   "shape": "breakout_video",
+   "status": "DRAFT",
+   "question": "Will the Primetime Crime video \"25 Parents Who Took Justice Into Their Own Hands\" reach 940,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UC6sSJ_Mm8F6jT53MckuOkOQ",
+    "channel": "Primetime Crime",
+    "baskets": [
+     "Documentary Story"
+    ],
+    "format_groups": [
+     "documentary labelled format"
+    ],
+    "niches": [
+     "True Crime & Mystery \u00d7 documentary labelled format"
+    ]
+   },
+   "video": {
+    "video_id": "MHsAY8XdHpo",
+    "title": "25 Parents Who Took Justice Into Their Own Hands",
+    "position_in_latest_window": 9,
+    "first_seen": 1796403480
+   },
+   "current": {
+    "views": 914845,
+    "as_of": "December 5, 2026",
+    "points": 21,
+    "span_hours": 13.4
+   },
+   "line": 940000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 914845,
+    "line": 940000,
+    "views_needed": 25155,
+    "days_left": 7.66,
+    "required_per_day": 3284.4,
+    "pace_min_per_day": 2960.7,
+    "pace_median_per_day": 3004.8,
+    "pace_max_per_day": 3048.8,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 3004.8,
+     "basis": "median of 20 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 2960.7,
+      "basis": "median of 9 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 3048.8,
+      "basis": "median of 15 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 3004.8,
+      "basis": "median of 20 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 3004.8,
+      "basis": "median of 20 interval rates over the whole recorded life, 13.4h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 9 in the channel's latest uploads window. The video was already at 913,161 views at its first recorded point on December 4, 2026, so its true upload age cannot be established from our data; its place in the recent window is what the records prove"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "21 recorded points over 13.4h, latest 914,845 views, measured paces from 2,961 to 3,049 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 25,155 more views in 7.7 days, 3,284 a day, inside the measured band of 2,961 to 3,049 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 3,284 a day sits inside the measured band; windows clearing it: none; windows missing it: pace_6h, pace_12h, pace_24h, pace_span"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted from the stages outlier feed: 10.868x over its channel average of 84,100 views, pool board."
+   ]
+  },
+  {
+   "id": "D13",
+   "shape": "breakout_video",
+   "status": "REJECTED",
+   "question": "Will the Her Crime Stories & Mysteries video \"He Fled the UK After His Family Was MURDERED: The Tshuma Family Murders | True Crime Documentary\" reach 110,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCSIZ7Juq1t1six5rd31D9SA",
+    "channel": "Her Crime Stories & Mysteries",
+    "baskets": [
+     "Documentary Story"
+    ],
+    "format_groups": [
+     "documentary labelled format"
+    ],
+    "niches": [
+     "True Crime & Mystery \u00d7 documentary labelled format"
+    ]
+   },
+   "video": {
+    "video_id": "_lbz_RRSvfI",
+    "title": "He Fled the UK After His Family Was MURDERED: The Tshuma Family Murders | True Crime Documentary",
+    "position_in_latest_window": 9,
+    "first_seen": 1796184928
+   },
+   "current": {
+    "views": 109227,
+    "as_of": "December 5, 2026",
+    "points": 21,
+    "span_hours": 84.3
+   },
+   "line": 110000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": null,
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 9 in the channel's latest uploads window. The video was already at 109,000 views at its first recorded point on December 1, 2026, so its true upload age cannot be established from our data; its place in the recent window is what the records prove"
+    },
+    "live_speed": {
+     "verdict": "fail",
+     "detail": "the measured pace is zero or negative across every window"
+    },
+    "reachable_line": {
+     "verdict": "fail",
+     "detail": "no positive measured pace exists in any window, so no line can stand"
+    },
+    "doubt": {
+     "verdict": "fail",
+     "detail": "no positive measured pace exists in any window, so no line can stand"
+    }
+   },
+   "failing_rules": [
+    "live_speed",
+    "reachable_line",
+    "doubt"
+   ],
+   "notes": [
+    "Drafted from the stages outlier feed: 9.166x over its channel average of 11,892 views, pool board."
+   ]
+  },
+  {
+   "id": "D14",
+   "shape": "breakout_video",
+   "status": "DRAFT",
+   "question": "Will the Big Company video \"How A Poor Boy Created Mercedes-Benz\" reach 4,650,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UC6i4-GuVpkcR_1UbgfldM_g",
+    "channel": "Big Company",
+    "baskets": [
+     "The Story Of"
+    ],
+    "format_groups": [
+     "how question format",
+     "the story of / life of format"
+    ],
+    "niches": [
+     "History \u00d7 how question format",
+     "History \u00d7 the story of / life of format"
+    ]
+   },
+   "video": {
+    "video_id": "JFIEds4Rcao",
+    "title": "How A Poor Boy Created Mercedes-Benz",
+    "position_in_latest_window": 9,
+    "first_seen": 1796403480
+   },
+   "current": {
+    "views": 4649388,
+    "as_of": "December 5, 2026",
+    "points": 14,
+    "span_hours": 13.4
+   },
+   "line": 4650000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 4649388,
+    "line": 4650000,
+    "views_needed": 612,
+    "days_left": 7.66,
+    "required_per_day": 79.9,
+    "pace_min_per_day": 96.9,
+    "pace_median_per_day": 120.8,
+    "pace_max_per_day": 145.2,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 96.9,
+     "basis": "median of 13 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 144.7,
+      "basis": "median of 6 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 145.2,
+      "basis": "median of 10 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 96.9,
+      "basis": "median of 13 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 96.9,
+      "basis": "median of 13 interval rates over the whole recorded life, 13.4h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 9 in the channel's latest uploads window. The video was already at 4,649,150 views at its first recorded point on December 4, 2026, so its true upload age cannot be established from our data; its place in the recent window is what the records prove"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "14 recorded points over 13.4h, latest 4,649,388 views, measured paces from 97 to 145 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 612 more views in 7.7 days, 80 a day, inside the measured band of 97 to 145 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 80 a day sits inside the measured band; windows clearing it: pace_6h, pace_12h, pace_24h, pace_span; windows missing it: none"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted from the stages outlier feed: 9.026x over its channel average of 509,625 views, pool board."
+   ]
+  },
+  {
+   "id": "D15",
+   "shape": "breakout_video",
+   "status": "REJECTED",
+   "question": "Will the BingeWorthy Documentaries video \"He Filmed His Own Disappearance: The Abandoned Kayak Mystery | Full Documentary\" reach a line by December 12, 2026? (no line could be set)",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCi6XF582sSwBjjB9M4qNDVw",
+    "channel": "BingeWorthy Documentaries",
+    "baskets": [
+     "Documentary Story"
+    ],
+    "format_groups": [
+     "documentary labelled format"
+    ],
+    "niches": [
+     "True Crime & Mystery \u00d7 documentary labelled format"
+    ]
+   },
+   "video": {
+    "video_id": null,
+    "title": "He Filmed His Own Disappearance: The Abandoned Kayak Mystery | Full Documentary",
+    "position_in_latest_window": 1,
+    "first_seen": null
+   },
+   "current": {
+    "views": null,
+    "points": 0
+   },
+   "line": null,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": null,
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 1 in the channel's latest uploads window"
+    },
+    "live_speed": {
+     "verdict": "fail",
+     "detail": "no recorded points in the history store"
+    },
+    "reachable_line": {
+     "verdict": "fail",
+     "detail": "no measured pace exists, so no line could be set"
+    },
+    "doubt": {
+     "verdict": "fail",
+     "detail": "no measured pace exists, so doubt cannot be judged"
+    }
+   },
+   "failing_rules": [
+    "live_speed",
+    "reachable_line",
+    "doubt"
+   ],
+   "notes": [
+    "Drafted from the stages outlier feed: 7.68x over its channel average of 114,457 views, pool radar."
+   ]
+  },
+  {
+   "id": "D16",
+   "shape": "breakout_video",
+   "status": "DRAFT",
+   "question": "Will the Gaming Historian video \"The Story of Super Mario World\" reach 8,750,000 views by December 12, 2026?",
+   "subject": {
+    "type": "channel",
+    "channel_id": "UCnbvPS_rXp4PC21PG2k1UVg",
+    "channel": "Gaming Historian",
+    "baskets": [
+     "The Story Of"
+    ],
+    "format_groups": [
+     "the story of / life of format",
+     "the x x x"
+    ],
+    "niches": [
+     "Gaming & Culture \u00d7 the story of / life of format"
+    ]
+   },
+   "video": {
+    "video_id": "s2bTQK6vbKI",
+    "title": "The Story of Super Mario World",
+    "position_in_latest_window": 10,
+    "first_seen": 1796403480
+   },
+   "current": {
+    "views": 8724076,
+    "as_of": "December 5, 2026",
+    "points": 13,
+    "span_hours": 13.4
+   },
+   "line": 8750000,
+   "deadline": {
+    "date": "December 12, 2026",
+    "ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "current_views": 8724076,
+    "line": 8750000,
+    "views_needed": 25924,
+    "days_left": 7.66,
+    "required_per_day": 3384.8,
+    "pace_min_per_day": 2161.4,
+    "pace_median_per_day": 2199.8,
+    "pace_max_per_day": 2664.7,
+    "reference_pace": {
+     "window": "pace_24h",
+     "per_day": 2161.4,
+     "basis": "median of 12 interval rates in the trailing 24h"
+    },
+    "paces": {
+     "pace_6h": {
+      "per_day": 2664.7,
+      "basis": "median of 6 interval rates in the trailing 6h"
+     },
+     "pace_12h": {
+      "per_day": 2238.1,
+      "basis": "median of 10 interval rates in the trailing 12h"
+     },
+     "pace_24h": {
+      "per_day": 2161.4,
+      "basis": "median of 12 interval rates in the trailing 24h"
+     },
+     "pace_span": {
+      "per_day": 2161.4,
+      "basis": "median of 12 interval rates over the whole recorded life, 13.4h"
+     }
+    }
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "position 10 in the channel's latest uploads window. The video was already at 8,722,676 views at its first recorded point on December 4, 2026, so its true upload age cannot be established from our data; its place in the recent window is what the records prove"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "13 recorded points over 13.4h, latest 8,724,076 views, measured paces from 2,161 to 2,665 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 25,924 more views in 7.7 days, 3,385 a day, inside the measured band of 2,161 to 2,665 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 3,385 a day sits inside the measured band; windows clearing it: none; windows missing it: pace_6h, pace_12h, pace_24h, pace_span"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "Drafted from the stages outlier feed: 6.916x over its channel average of 1,257,875 views, pool board."
+   ]
+  },
+  {
+   "id": "D17",
+   "shape": "format_basket",
+   "status": "DRAFT",
+   "question": "Will the 28 hourly watched videos of the Documentary Story format basket hold 26,050,000 combined views by December 26, 2026?",
+   "subject": {
+    "type": "format_basket",
+    "basket_id": "documentary-story",
+    "basket": "Documentary Story",
+    "stage": "wave",
+    "channel_count": 113
+   },
+   "videos": [
+    {
+     "video_id": "vIzi8NFfM3A",
+     "channel_id": "UC7R28A21ABhLnvY9bRed8MQ",
+     "channel": "Nature's Moments",
+     "views": 227833,
+     "pace_per_day": 1824.0,
+     "pace_basis": "median of 38 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "bWAorGoMRPI",
+     "channel_id": "UCNrPx4xwHL1MstsB_Ma7jlw",
+     "channel": "Elli Mac",
+     "views": 207475,
+     "pace_per_day": 623.7,
+     "pace_basis": "median of 35 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "r8O7HQB0ICs",
+     "channel_id": "UCbfZu3aEzvSVjOnZnQr6r2Q",
+     "channel": "Explorist",
+     "views": 3597921,
+     "pace_per_day": 5148.6,
+     "pace_basis": "median of 37 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "Az2o_ABZZNY",
+     "channel_id": "UCJjUlbs-ZEo4draiZzz66sQ",
+     "channel": "WILD NATURE - Nature animal documentary",
+     "views": 301491,
+     "pace_per_day": 9393.8,
+     "pace_basis": "median of 36 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "ZJB07xx94lU",
+     "channel_id": "UCrD9iL5Lkzio-llw6dXDw_w",
+     "channel": "Unreal True Crime",
+     "views": 207302,
+     "pace_per_day": 96.0,
+     "pace_basis": "median of 39 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "YpUd-REL6w0",
+     "channel_id": "UCzhYQIZPJhiiBWQHMSX5MDQ",
+     "channel": "JustThoughtLounge",
+     "views": 856192,
+     "pace_per_day": 1257.4,
+     "pace_basis": "median of 38 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "NmxlACrMhgw",
+     "channel_id": "UCNrPx4xwHL1MstsB_Ma7jlw",
+     "channel": "Elli Mac",
+     "views": 24369,
+     "pace_per_day": 1425.1,
+     "pace_basis": "median of 14 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "gvj-aQo0uRk",
+     "channel_id": "UC7R28A21ABhLnvY9bRed8MQ",
+     "channel": "Nature's Moments",
+     "views": 77970,
+     "pace_per_day": 3059.5,
+     "pace_basis": "median of 12 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "0BQ-omXuvhY",
+     "channel_id": "UCJjUlbs-ZEo4draiZzz66sQ",
+     "channel": "WILD NATURE - Nature animal documentary",
+     "views": 20958,
+     "pace_per_day": 497.0,
+     "pace_basis": "median of 16 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "lN-nSFNyY0w",
+     "channel_id": "UCwJAND_QSGSofNub2sC3Yeg",
+     "channel": "Caught on Record",
+     "views": 10237,
+     "pace_per_day": 235.1,
+     "pace_basis": "median of 19 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "BAQDFm_UPm0",
+     "channel_id": "UC7R28A21ABhLnvY9bRed8MQ",
+     "channel": "Nature's Moments",
+     "views": 49852,
+     "pace_per_day": 9642.3,
+     "pace_basis": "median of 18 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "17PXpV3zFs8",
+     "channel_id": "UCM1og9pwIfAlg2jEtWh-Z7A",
+     "channel": "Sakharu Baguette",
+     "views": 316070,
+     "pace_per_day": 0.0,
+     "pace_basis": "median of 25 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "cdA5n6aqpyA",
+     "channel_id": "UCTPaH5uxhK1dq5fFaG5ob7Q",
+     "channel": "Sleepy Mystery Channel",
+     "views": 427340,
+     "pace_per_day": 4794.7,
+     "pace_basis": "median of 24 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "yyjM2oZ6nEE",
+     "channel_id": "UChTBjLpnzZWyVk63xdnM2Fg",
+     "channel": "Sport X",
+     "views": 1085078,
+     "pace_per_day": 241.8,
+     "pace_basis": "median of 23 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "ABnPPtlv6cE",
+     "channel_id": "UCaiRK8HOPpj3v-WuUsAFUZg",
+     "channel": "World Tour",
+     "views": 3859139,
+     "pace_per_day": 25493.5,
+     "pace_basis": "median of 23 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "qdhS7WNxCks",
+     "channel_id": "UCpoDubCFwGJo-opOhpDjuiw",
+     "channel": "The Ring Historian",
+     "views": 556352,
+     "pace_per_day": 1471.6,
+     "pace_basis": "median of 19 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "7odTB3nlN6U",
+     "channel_id": "UCe1Mh6sCPbsIgsgso3QPOow",
+     "channel": "Actual Space",
+     "views": 1341514,
+     "pace_per_day": 8395.0,
+     "pace_basis": "median of 19 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "Jd0io1zktqI",
+     "channel_id": "UCUVAAuBjnDPd1xhJtUhNpaQ",
+     "channel": "Hagerty Drivers Foundation",
+     "views": 7439513,
+     "pace_per_day": 158.2,
+     "pace_basis": "median of 22 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "69djsgM9-uc",
+     "channel_id": "UCwJAND_QSGSofNub2sC3Yeg",
+     "channel": "Caught on Record",
+     "views": 33525,
+     "pace_per_day": 107.9,
+     "pace_basis": "median of 22 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "xQ0Rt414694",
+     "channel_id": "UCyX6ev3e3JFuZg1NEad8iPg",
+     "channel": "The Sterling Archive",
+     "views": 99289,
+     "pace_per_day": 13555.3,
+     "pace_basis": "median of 22 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "uJnrAWOYvNI",
+     "channel_id": "UCr_dwWiMTa95J0eJhY2qRFA",
+     "channel": "Fireplace Stories",
+     "views": 244006,
+     "pace_per_day": 3780.3,
+     "pace_basis": "median of 21 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "_lbz_RRSvfI",
+     "channel_id": "UCSIZ7Juq1t1six5rd31D9SA",
+     "channel": "Her Crime Stories & Mysteries",
+     "views": 109227,
+     "pace_per_day": 0.0,
+     "pace_basis": "median of 17 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "MHsAY8XdHpo",
+     "channel_id": "UC6sSJ_Mm8F6jT53MckuOkOQ",
+     "channel": "Primetime Crime",
+     "views": 914845,
+     "pace_per_day": 3004.8,
+     "pace_basis": "median of 20 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "4Ae4EqdZnF8",
+     "channel_id": "UC981y22NmOqtqHlp_F9Cg-g",
+     "channel": "Crackle Celebrity Insider",
+     "views": 440513,
+     "pace_per_day": 0.0,
+     "pace_basis": "median of 16 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "WFq7wYLb0zk",
+     "channel_id": "UCQTy7TKZTsi_vmKXGBaGJBw",
+     "channel": "Piotrekz Productions",
+     "views": 619146,
+     "pace_per_day": 1768.7,
+     "pace_basis": "median of 16 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "blvyV5-n-tc",
+     "channel_id": "UCNMYqL3oYecTEet-GAIDS6A",
+     "channel": "automobilistic",
+     "views": 530287,
+     "pace_per_day": 72.1,
+     "pace_basis": "median of 13 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "R54Eg2hlH9s",
+     "channel_id": "UCJjUlbs-ZEo4draiZzz66sQ",
+     "channel": "WILD NATURE - Nature animal documentary",
+     "views": 12894,
+     "pace_per_day": 13024.8,
+     "pace_basis": "median of 15 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "NlwWyO4Ei0A",
+     "channel_id": "UCyX6ev3e3JFuZg1NEad8iPg",
+     "channel": "The Sterling Archive",
+     "views": 5860,
+     "pace_per_day": 2771.3,
+     "pace_basis": "median of 14 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    }
+   ],
+   "current": {
+    "combined_views": 23616198,
+    "measured_videos": 28
+   },
+   "line": 26050000,
+   "deadline": {
+    "date": "December 26, 2026",
+    "ts": 1798325999,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "combined_views_now": 23616198,
+    "measured_videos": 28,
+    "line": 26050000,
+    "views_needed": 2433802,
+    "days_left": 21.66,
+    "required_per_day": 112369.7,
+    "combined_pace_min_per_day": 101180.7,
+    "combined_pace_reference_per_day": 111842.5,
+    "combined_pace_max_per_day": 156401.4
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "the basket stands at stage wave; 27 of 28 measured member videos sit in their channels' latest uploads windows"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "28 member videos carry real hourly series; combined reference pace 111,842 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 2,433,802 more views in 21.7 days, 112,370 a day, inside the combined measured band of 101,181 to 156,401 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 112,370 a day sits inside the combined measured band; the basket clears it if its current push holds and misses if the push fades"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "This draft prices the basket's hourly watched videos only, named in the draft, not the basket's full catalogue sum, because a market may only settle on data the engine actually collects.",
+    "a live market already covers this basket to December 19, 2026, so this draft targets the following window."
+   ]
+  },
+  {
+   "id": "D18",
+   "shape": "format_basket",
+   "status": "DRAFT",
+   "question": "Will the 8 hourly watched videos of the The Story Of basket hold 24,550,000 combined views by December 15, 2026?",
+   "subject": {
+    "type": "format_basket",
+    "basket_id": "the-story-of",
+    "basket": "The Story Of",
+    "stage": "spread",
+    "channel_count": 18
+   },
+   "videos": [
+    {
+     "video_id": "YpUd-REL6w0",
+     "channel_id": "UCzhYQIZPJhiiBWQHMSX5MDQ",
+     "channel": "JustThoughtLounge",
+     "views": 856192,
+     "pace_per_day": 1257.4,
+     "pace_basis": "median of 38 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "rErWl1KsWXU",
+     "channel_id": "UCZVhyqi9QA74rDYhheS9U-A",
+     "channel": "DarkSideSports",
+     "views": 1683833,
+     "pace_per_day": 0.0,
+     "pace_basis": "median of 26 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "YIx3TLSAW-g",
+     "channel_id": "UCHuT42wxxfhgtGY9y3DRuaw",
+     "channel": "Deeply Criminal",
+     "views": 109414,
+     "pace_per_day": 8197.3,
+     "pace_basis": "median of 25 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "17PXpV3zFs8",
+     "channel_id": "UCM1og9pwIfAlg2jEtWh-Z7A",
+     "channel": "Sakharu Baguette",
+     "views": 316070,
+     "pace_per_day": 0.0,
+     "pace_basis": "median of 25 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "Jd0io1zktqI",
+     "channel_id": "UCUVAAuBjnDPd1xhJtUhNpaQ",
+     "channel": "Hagerty Drivers Foundation",
+     "views": 7439513,
+     "pace_per_day": 158.2,
+     "pace_basis": "median of 22 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "WFq7wYLb0zk",
+     "channel_id": "UCQTy7TKZTsi_vmKXGBaGJBw",
+     "channel": "Piotrekz Productions",
+     "views": 619146,
+     "pace_per_day": 1768.7,
+     "pace_basis": "median of 16 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "JFIEds4Rcao",
+     "channel_id": "UC6i4-GuVpkcR_1UbgfldM_g",
+     "channel": "Big Company",
+     "views": 4649388,
+     "pace_per_day": 96.9,
+     "pace_basis": "median of 13 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    },
+    {
+     "video_id": "s2bTQK6vbKI",
+     "channel_id": "UCnbvPS_rXp4PC21PG2k1UVg",
+     "channel": "Gaming Historian",
+     "views": 8724076,
+     "pace_per_day": 2161.4,
+     "pace_basis": "median of 12 interval rates in the trailing 24h",
+     "pace_window": "pace_24h"
+    }
+   ],
+   "current": {
+    "combined_views": 24397632,
+    "measured_videos": 8
+   },
+   "line": 24550000,
+   "deadline": {
+    "date": "December 15, 2026",
+    "ts": 1797375599,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "combined_views_now": 24397632,
+    "measured_videos": 8,
+    "line": 24550000,
+    "views_needed": 152368,
+    "days_left": 10.66,
+    "required_per_day": 14294.9,
+    "combined_pace_min_per_day": 11304.2,
+    "combined_pace_reference_per_day": 13639.9,
+    "combined_pace_max_per_day": 14463.9
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "the basket stands at stage spread; 8 of 8 measured member videos sit in their channels' latest uploads windows"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "8 member videos carry real hourly series; combined reference pace 13,640 views a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the line needs 152,368 more views in 10.7 days, 14,295 a day, inside the combined measured band of 11,304 to 14,464 a day"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "the required pace of 14,295 a day sits inside the combined measured band; the basket clears it if its current push holds and misses if the push fades"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "This draft prices the basket's hourly watched videos only, named in the draft, not the basket's full catalogue sum, because a market may only settle on data the engine actually collects.",
+    "no live market covers this basket yet."
+   ]
+  },
+  {
+   "id": "D19",
+   "shape": "head_to_head",
+   "status": "DRAFT",
+   "question": "Will the The Sterling Archive video \"The ENTIRE History of the CIA - Full Documentary (Real Archive Film)\" gain more views than the Nature's Moments video \"DEADLY RIVALS: When Predators Attack (MEGA EPISODE) | Wildlife Documentary\" between December 6 and December 12, 2026?",
+   "subject": {
+    "type": "format_group",
+    "format": "documentary labelled format",
+    "format_key": "pattern:documentary labelled format",
+    "format_stage": "wave"
+   },
+   "videos": [
+    {
+     "channel_id": "UCyX6ev3e3JFuZg1NEad8iPg",
+     "channel": "The Sterling Archive",
+     "video_id": "xQ0Rt414694",
+     "title": "The ENTIRE History of the CIA - Full Documentary (Real Archive Film)",
+     "views": 99289,
+     "points": 23,
+     "pace_6h": 14826.3,
+     "pace_per_day": 13555.3,
+     "pace_window": "pace_24h",
+     "pace_min_per_day": 13555.3,
+     "pace_max_per_day": 14826.3,
+     "position_in_latest_window": 5
+    },
+    {
+     "channel_id": "UC7R28A21ABhLnvY9bRed8MQ",
+     "channel": "Nature's Moments",
+     "video_id": "BAQDFm_UPm0",
+     "title": "DEADLY RIVALS: When Predators Attack (MEGA EPISODE) | Wildlife Documentary",
+     "views": 49852,
+     "points": 35,
+     "pace_6h": 3404.2,
+     "pace_per_day": 9642.3,
+     "pace_window": "pace_24h",
+     "pace_min_per_day": 3404.2,
+     "pace_max_per_day": 21132.6,
+     "position_in_latest_window": 1
+    }
+   ],
+   "line": null,
+   "window": {
+    "start": "2026-12-06",
+    "end": "December 12, 2026",
+    "end_ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "window_days": 7,
+    "faster": {
+     "channel": "The Sterling Archive",
+     "pace_per_day": 13555.3,
+     "projected_gain": 94887
+    },
+    "slower": {
+     "channel": "Nature's Moments",
+     "pace_per_day": 9642.3,
+     "projected_gain": 67496
+    },
+    "pace_ratio": 1.41
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "both videos sit in their channels' latest uploads windows"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "both videos carry live hourly series: The Sterling Archive at 13,555 views a day, Nature's Moments at 9,642 a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the contest itself is the line: the faster video's reference pace is 1.41x the slower one's, inside the 2.85x bar where a week is still a contest"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "over a 7 day window either shape can win: the surge holds, or it fades and the steady video takes it"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "YES when the first named video's gain across the window is strictly greater, NO otherwise, the W2 settlement shape."
+   ]
+  },
+  {
+   "id": "D20",
+   "shape": "head_to_head",
+   "status": "DRAFT",
+   "question": "Will the Species | Documenting AGI video \"MIT Explains the 12 Possible Endings for AI\" gain more views than the Chase AI video \"The Secret Workflow That Makes Claude a 3D Genius\" between December 6 and December 12, 2026?",
+   "subject": {
+    "type": "format_group",
+    "format": "how question format",
+    "format_key": "pattern:how question format",
+    "format_stage": "wave"
+   },
+   "videos": [
+    {
+     "channel_id": "UCEENWVBdvDy-QWfuQoXC9HQ",
+     "channel": "Species | Documenting AGI",
+     "video_id": "FLcrvMfHUJM",
+     "title": "MIT Explains the 12 Possible Endings for AI",
+     "views": 17647262,
+     "points": 29,
+     "pace_6h": 68796.2,
+     "pace_per_day": 78711.5,
+     "pace_window": "pace_24h",
+     "pace_min_per_day": 68796.2,
+     "pace_max_per_day": 82549.1,
+     "position_in_latest_window": 8
+    },
+    {
+     "channel_id": "UCoy6cTJ7Tg0dqS-DI-_REsA",
+     "channel": "Chase AI",
+     "video_id": "H5YzNSF2j0U",
+     "title": "The Secret Workflow That Makes Claude a 3D Genius",
+     "views": 25635,
+     "points": 8,
+     "pace_6h": 56174.4,
+     "pace_per_day": 53677.0,
+     "pace_window": "pace_24h",
+     "pace_min_per_day": 53677.0,
+     "pace_max_per_day": 56174.4,
+     "position_in_latest_window": 1
+    }
+   ],
+   "line": null,
+   "window": {
+    "start": "2026-12-06",
+    "end": "December 12, 2026",
+    "end_ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "window_days": 7,
+    "faster": {
+     "channel": "Species | Documenting AGI",
+     "pace_per_day": 78711.5,
+     "projected_gain": 550980
+    },
+    "slower": {
+     "channel": "Chase AI",
+     "pace_per_day": 53677.0,
+     "projected_gain": 375739
+    },
+    "pace_ratio": 1.47
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "both videos sit in their channels' latest uploads windows"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "both videos carry live hourly series: Species | Documenting AGI at 78,712 views a day, Chase AI at 53,677 a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the contest itself is the line: the faster video's reference pace is 1.47x the slower one's, inside the 2.85x bar where a week is still a contest"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "over a 7 day window either shape can win: the surge holds, or it fades and the steady video takes it"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "YES when the first named video's gain across the window is strictly greater, NO otherwise, the W2 settlement shape."
+   ]
+  },
+  {
+   "id": "D21",
+   "shape": "head_to_head",
+   "status": "DRAFT",
+   "question": "Will the Sleepy Mystery Channel video \"5 Hours of Mind-Bending Mysteries | Will Make You Sleep\" gain more views than the THE SQUIDD video \"36: The Car That Killed Godzilla\" between December 6 and December 12, 2026?",
+   "subject": {
+    "type": "format_group",
+    "format": "question title",
+    "format_key": "pattern:question title",
+    "format_stage": "spread"
+   },
+   "videos": [
+    {
+     "channel_id": "UCTPaH5uxhK1dq5fFaG5ob7Q",
+     "channel": "Sleepy Mystery Channel",
+     "video_id": "cdA5n6aqpyA",
+     "title": "5 Hours of Mind-Bending Mysteries | Will Make You Sleep",
+     "views": 427340,
+     "points": 28,
+     "pace_6h": 5682.3,
+     "pace_per_day": 4794.7,
+     "pace_window": "pace_24h",
+     "pace_min_per_day": 4794.7,
+     "pace_max_per_day": 5682.3,
+     "position_in_latest_window": 7
+    },
+    {
+     "channel_id": "UC6WOxrSKLW8VagrNkfvi6EQ",
+     "channel": "THE SQUIDD",
+     "video_id": "gll-cNaPRi4",
+     "title": "36: The Car That Killed Godzilla",
+     "views": 4069605,
+     "points": 20,
+     "pace_6h": 4337.6,
+     "pace_per_day": 4124.0,
+     "pace_window": "pace_24h",
+     "pace_min_per_day": 3698.7,
+     "pace_max_per_day": 4976.5,
+     "position_in_latest_window": 2
+    }
+   ],
+   "line": null,
+   "window": {
+    "start": "2026-12-06",
+    "end": "December 12, 2026",
+    "end_ts": 1797116399,
+    "timezone": "WAT"
+   },
+   "line_arithmetic": {
+    "window_days": 7,
+    "faster": {
+     "channel": "Sleepy Mystery Channel",
+     "pace_per_day": 4794.7,
+     "projected_gain": 33563
+    },
+    "slower": {
+     "channel": "THE SQUIDD",
+     "pace_per_day": 4124.0,
+     "projected_gain": 28868
+    },
+    "pace_ratio": 1.16
+   },
+   "audit": {
+    "recency": {
+     "verdict": "pass",
+     "detail": "both videos sit in their channels' latest uploads windows"
+    },
+    "live_speed": {
+     "verdict": "pass",
+     "detail": "both videos carry live hourly series: Sleepy Mystery Channel at 4,795 views a day, THE SQUIDD at 4,124 a day"
+    },
+    "reachable_line": {
+     "verdict": "pass",
+     "detail": "the contest itself is the line: the faster video's reference pace is 1.16x the slower one's, inside the 2.85x bar where a week is still a contest"
+    },
+    "doubt": {
+     "verdict": "pass",
+     "detail": "over a 7 day window either shape can win: the surge holds, or it fades and the steady video takes it"
+    }
+   },
+   "failing_rules": [],
+   "notes": [
+    "YES when the first named video's gain across the window is strictly greater, NO otherwise, the W2 settlement shape."
+   ]
+  }
+ ]
+}

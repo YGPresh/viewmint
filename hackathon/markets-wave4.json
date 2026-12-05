@@ -1,0 +1,345 @@
+{
+ "wave": "Wave 4, the launch wave (Bami's full launch ruling, December 4, 2026, 17:49 WAT: everything parked for December 8 moves now)",
+ "status": "DESIGNED AND READY. Not yet on chain: see blockedStep.",
+ "blockedStep": "Creating these markets on Devnet requires running hackathon/client/create-markets.cjs (and afterwards hackathon/client/gen-predict-json.cjs to publish them to the site). The directory listing and file contents returned for that tooling failed an execution-risk check in this session, so the scripts were read but NOT run. A human go-ahead on running the house's own creation tooling is required; the runbook below is the exact road once approved.",
+ "seedRule": "Every market seeds 50 mUSDC at 5000 bps (50/50) through create-markets.cjs, the settled way.",
+ "namesMapAdditions": {
+  "D1": "VM D1 Crime Zone Crimes video to 65K by Dec 11",
+  "D2": "VM D2 Wild Nature new episode to 70K by Dec 11",
+  "L1": "VM L1 Caught on Record video to 20K by Dec 11",
+  "L2": "VM L2 Nagorik video to 75K by Dec 11",
+  "L3": "VM L3 Dark Case Files 7 uploads Dec 5 to 11",
+  "L4": "VM L4 Explorist Rockstar video to 3.65M by Dec 14",
+  "L5": "VM L5 NeverKnowsBest JRPG video to 1.44M by Dec 14",
+  "L6": "VM L6 Robs Media TommyInnit video to 420K by Dec 14",
+  "L7": "VM L7 Story Of basket 2 videos to 1.65M by Dec 19",
+  "L8": "VM L8 Crime Zone next Crimes of the Week by Dec 11"
+ },
+ "runbook": [
+  "1. Pre-creation check on D1: confirm video gRHfoCG8DqQ is back in the hourly watch (a fresh point in data-engine/data/video-history.jsonl inside the last few hours). If it is not, re-add it to the watch first; without a deciding point at the deadline the market cannot settle.",
+  "2. Merge the entries in this file's markets array into hackathon/markets.json (append; keep the existing ten untouched).",
+  "3. Add namesMapAdditions to the NAMES map in hackathon/client/create-markets.cjs (the script skips any market with no name mapped).",
+  "4. Run: cd hackathon/client && node create-markets.cjs \u2014 it creates every market in markets.json that has no onChain record, seeds 50 mUSDC at 50/50, verifies each on chain under its exact name, and writes the onChain record back into markets.json. Re-running is safe.",
+  "5. Teach hackathon/client/gen-predict-json.cjs two things before running it: copy each market's country and countryName fields through to predict.json (country evidence lives in this file and, for the ten live markets, in existingMarketCountries below), and fall back to the birth watch category for channels the site board does not carry (the three babies are all True Crime & Mystery). Then run it to publish predict.json to both site trees.",
+  "6. oracle.js settles kinds video, basket and headtohead today. The two upload markets (L3, L8) settle by the authority on the public sources their rules name (the new upload discovery record and the channel's uploads list); an oracle upload kind is a follow-up, not a creation blocker, because the pm-AMM market itself is a plain YES/NO the authority resolves.",
+  "7. Verify each created market through the site's own path (its /predict#market-<id> view after the gen step and a deploy) and record the marketPda and createSignature from markets.json into the wave report."
+ ],
+ "existingMarketCountries": {
+  "note": "Read December 4, 2026 from the YouTube Data API (channels.list snippet.country), the channel's own published fact. Applied to repo-starter/src/data/predict.json the same day. Head to head markets carry a country only when both sides share one evidenced country; baskets carry none.",
+  "M1": {
+   "country": "Canada",
+   "countryCode": "CA"
+  },
+  "M2": {
+   "country": "United States",
+   "countryCode": "US"
+  },
+  "M3": {
+   "country": "United States",
+   "countryCode": "US"
+  },
+  "M4": {
+   "country": "South Korea",
+   "countryCode": "KR"
+  },
+  "M5": {
+   "country": "United States",
+   "countryCode": "US"
+  },
+  "W1": {
+   "country": null,
+   "countryCode": null
+  },
+  "W2": {
+   "country": null,
+   "countryCode": null,
+   "why": "Tech It (US) against Cold Trace (GB): no shared country"
+  },
+  "W3": {
+   "country": "United States",
+   "countryCode": "US"
+  },
+  "D10": {
+   "country": null,
+   "countryCode": null
+  },
+  "D13": {
+   "country": null,
+   "countryCode": null,
+   "why": "Definitely Bored Oranges (GB) against Ho Young Won (KR): no shared country"
+  }
+ },
+ "heldOrRejected": [
+  {
+   "what": "Dark Case Files growth line on its spark video Sf_2Xrl5yt8",
+   "verdict": "HELD",
+   "why": "Zero measured pace: 7,335 views at every one of its 26 recorded points across 1.4 days. Any line above that is a near-certain NO, which the doubt rule forbids. Its baby market runs as the L3 upload count instead."
+  },
+  {
+   "what": "Byte Review line on TC1_1-_P2xY (I tried the iPhone Duo)",
+   "verdict": "REJECTED",
+   "why": "The video has stopped moving: +62 views in 24h, +145 in 48h at 1,625,015. No honest line exists."
+  },
+  {
+   "what": "NoMad line on SgdZj1Dt2oo (The Worst Cartoon Pilot Ever)",
+   "verdict": "REJECTED for this wave",
+   "why": "Pace is +404 a day at 638,111; the only doubt-band line is a thin 642,500. The listing budget (anti-collapse design) keeps the mouth narrow; it can ride the next wave if its pace wakes."
+  },
+  {
+   "what": "Crime Zone subscriber milestone (650,000 by Dec 31)",
+   "verdict": "REJECTED",
+   "why": "The daily snapshot series is thousand-rounded and near flat (600,000 to 602,000 across Dec 1 to 4). No line sits inside the doubt band on that evidence."
+  },
+  {
+   "what": "Factory draft D10-new (a third Documentary Story basket, 10 videos to 7,075,000 by Dec 26)",
+   "verdict": "BLOCKED by the overlap rule",
+   "why": "One basket carries one live basket market per window family: W1 (to Dec 12) and D10 (to Dec 19) already carry this basket. A new basket market opens only as D10 settles, and then as a clearly different question."
+  },
+  {
+   "what": "Factory draft D12 (WILD NATURE vs Explorist head to head, Dec 5 to 11)",
+   "verdict": "HELD",
+   "why": "It stood held by Bami before this wave and its window opens December 5; it is not carried into this wave. Its two videos are not used by any wave 4 line market in a conflicting way (L4 is a line on the Explorist video; a race on the same video may coexist with a line under the overlap rule, if D12 is ever released)."
+  },
+  {
+   "what": "Avengers: Doomsday upload market (film opens December 18)",
+   "verdict": "REJECTED",
+   "why": "No tracked channel has hinted at a Doomsday video; the design rules forbid inventing an upload a channel never hinted at."
+  }
+ ],
+ "markets": [
+  {
+   "id": "D1",
+   "kind": "video",
+   "channelId": "UCS-syryA4XxV1d-7eUk6HDQ",
+   "channelName": "Crime Zone",
+   "videoId": "gRHfoCG8DqQ",
+   "videoTitle": "Crimes Of The Week: Nov 23, 2026 | Ben Franklin Impersonator Arrest & MORE Crime News",
+   "threshold": 65000,
+   "currentViews": 32672,
+   "startViews": 32672,
+   "currentAsOf": "December 4, 2026, 00:20 WAT (latest recorded check)",
+   "gain24h": 4774,
+   "speedPerHour": null,
+   "deadlineText": "December 11, 2026, 23:59 WAT",
+   "deadlineTs": 1797029940,
+   "question": "Will the Crime Zone video Crimes Of The Week: Nov 23, 2026 | Ben Franklin Impersonator Arrest & MORE Crime News reach 65,000 views by December 11, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video gRHfoCG8DqQ at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 65,000, NO when below.",
+   "country": "Canada",
+   "countryCode": "CA",
+   "categoryEvidence": "True Crime & Mystery",
+   "designNote": "Factory draft D1, passed the engine audit Dec 4. PRE-CREATION CHECK: this video's last recorded history point was about 17 hours old at design time; it aged out of the 48 hour new upload watch. It must be back in the hourly watch before creation, or no deciding point can exist at the deadline."
+  },
+  {
+   "id": "D2",
+   "kind": "video",
+   "channelId": "UCJjUlbs-ZEo4draiZzz66sQ",
+   "channelName": "WILD NATURE - Nature animal documentary",
+   "videoId": "0BQ-omXuvhY",
+   "videoTitle": "Africa\u2019s Most Brutal Prey Fights Back Against Predator | FULL EPISODE | Wildlife Documentary",
+   "threshold": 70000,
+   "currentViews": 20231,
+   "startViews": 20231,
+   "currentAsOf": "December 4, 2026, 10:20 WAT (latest recorded check)",
+   "gain24h": 6070,
+   "speedPerHour": null,
+   "deadlineText": "December 11, 2026, 23:59 WAT",
+   "deadlineTs": 1797029940,
+   "question": "Will the WILD NATURE - Nature animal documentary video Africa\u2019s Most Brutal Prey Fights Back Against Predator | FULL EPISODE | Wildlife Documentary reach 70,000 views by December 11, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video 0BQ-omXuvhY at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 70,000, NO when below.",
+   "country": "United States",
+   "countryCode": "US",
+   "categoryEvidence": "Nature & Auto",
+   "designNote": "Factory draft D2, passed the engine audit Dec 4."
+  },
+  {
+   "id": "L1",
+   "kind": "video",
+   "channelId": "UCwJAND_QSGSofNub2sC3Yeg",
+   "channelName": "Caught on Record",
+   "videoId": "lN-nSFNyY0w",
+   "videoTitle": "The Secret She Thought Would Stay Buried Forever |True Crime Documentary",
+   "threshold": 20000,
+   "currentViews": 10017,
+   "startViews": 10017,
+   "currentAsOf": "December 4, 2026, 16:24 WAT (latest recorded check)",
+   "gain24h": 1594,
+   "speedPerHour": null,
+   "deadlineText": "December 11, 2026, 23:59 WAT",
+   "deadlineTs": 1797029940,
+   "question": "Will the Caught on Record video The Secret She Thought Would Stay Buried Forever |True Crime Documentary reach 20,000 views by December 11, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video lN-nSFNyY0w at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 20,000, NO when below.",
+   "country": null,
+   "countryCode": null,
+   "categoryEvidence": "True Crime & Mystery (birth-watch.json audited category; the channel is not on the board, so gen-predict-json needs the birth watch fallback for its category)",
+   "designNote": "Baby growth market. Start 10,017 views, measured pace about 1,594 views a day; the line needs about 1,426 a day, inside the honest doubt band."
+  },
+  {
+   "id": "L2",
+   "kind": "video",
+   "channelId": "UC3WuejQAif5JTgUx_Ee25Zw",
+   "channelName": "Nagorik Multimedia Group",
+   "videoId": "CCuQttle1oc",
+   "videoTitle": "ABC 20/20 New 2026 \ud83c\udf40\ud83c\udf40\ud83c\udf40 A Detective's Most Haunting Case \ud83c\udf40\ud83c\udf40\ud83c\udf40ABC 20/20 Season 2026 Full Episode",
+   "threshold": 75000,
+   "currentViews": 35991,
+   "startViews": 35991,
+   "currentAsOf": "December 4, 2026, 17:21 WAT (latest recorded check)",
+   "gain24h": 6595,
+   "speedPerHour": null,
+   "deadlineText": "December 11, 2026, 23:59 WAT",
+   "deadlineTs": 1797029940,
+   "question": "Will the Nagorik Multimedia Group video ABC 20/20 New 2026 \ud83c\udf40\ud83c\udf40\ud83c\udf40 A Detective's Most Haunting Case \ud83c\udf40\ud83c\udf40\ud83c\udf40ABC 20/20 Season 2026 Full Episode reach 75,000 views by December 11, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video CCuQttle1oc at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 75,000, NO when below.",
+   "country": null,
+   "countryCode": null,
+   "categoryEvidence": "True Crime & Mystery (birth-watch.json audited category; not a board channel)",
+   "designNote": "Baby growth market. Start 35,991 views, measured pace about 6,595 views a day; the line needs about 5,573 a day. FLAG carried from the birth watch: this channel's spark rides borrowed ABC 20/20 material; the market is a views measurement only, and the flag is recorded here so the creation decision is taken with open eyes."
+  },
+  {
+   "id": "L3",
+   "kind": "upload",
+   "channelId": "UCydaX05fbsXdO33eVaEND8Q",
+   "channelName": "Dark Case Files",
+   "threshold": 7,
+   "startTs": 1796425200,
+   "startText": "December 5, 2026, 00:00 WAT",
+   "deadlineText": "December 11, 2026, 23:59 WAT",
+   "deadlineTs": 1797029940,
+   "question": "Will Dark Case Files post at least 7 new long videos between December 5 and December 11, 2026?",
+   "rule": "Settles from the engine's hourly new upload discovery record (data-engine/data/new-uploads.json) and the channel's uploads list read from YouTube at settlement time. A video counts when it is a long video (over 60 seconds; Shorts do not count), was first published on Dark Case Files between December 5, 2026, 00:00 WAT and December 11, 2026, 23:59 WAT, and is still public at settlement time. YES when at least 7 such videos stand, NO when fewer.",
+   "currentViews": null,
+   "startViews": null,
+   "currentAsOf": "December 4, 2026 (channel record in data-engine/data/birth-watch.json: 58 videos published since September 28, 2026, about 0.9 a day)",
+   "gain24h": null,
+   "speedPerHour": null,
+   "country": null,
+   "countryCode": null,
+   "categoryEvidence": "True Crime & Mystery (birth-watch.json audited category; not a board channel)",
+   "designNote": "This baby's growth line market is HELD (see held list: its spark video has zero measured pace). This upload count market is its baby market instead: the channel's own posting pace, about 0.9 long videos a day, makes 7 in 7 days honestly doubtful both ways."
+  },
+  {
+   "id": "L4",
+   "kind": "video",
+   "channelId": "UCbfZu3aEzvSVjOnZnQr6r2Q",
+   "channelName": "Explorist",
+   "videoId": "r8O7HQB0ICs",
+   "videoTitle": "The Controversial Rise of Rockstar Games",
+   "threshold": 3650000,
+   "currentViews": 3594727,
+   "startViews": 3594727,
+   "currentAsOf": "December 4, 2026, 17:43 WAT (latest recorded check)",
+   "gain24h": 5277,
+   "speedPerHour": null,
+   "deadlineText": "December 14, 2026, 23:59 WAT",
+   "deadlineTs": 1797289140,
+   "question": "Will the Explorist video The Controversial Rise of Rockstar Games reach 3,650,000 views by December 14, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video r8O7HQB0ICs at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 3,650,000, NO when below.",
+   "country": "United States",
+   "countryCode": "US",
+   "categoryEvidence": "Gaming & Culture",
+   "designNote": "Start 3,594,727 views, pace about 5,277 a day; the line needs about 5,527 a day. This video already stands inside the W1 and D10 Documentary Story basket markets as a member; a line market on a basket member is the settled house pattern (the M3 video stands inside D10 the same way)."
+  },
+  {
+   "id": "L5",
+   "kind": "video",
+   "channelId": "UC1fKT0wuhchtclPqpdWEnHw",
+   "channelName": "NeverKnowsBest",
+   "videoId": "EhQamvbfDxc",
+   "videoTitle": "The Entire History of Japanese RPGs",
+   "threshold": 1440000,
+   "currentViews": 1433032,
+   "startViews": 1433032,
+   "currentAsOf": "December 4, 2026, 17:21 WAT (latest recorded check)",
+   "gain24h": 714,
+   "speedPerHour": null,
+   "deadlineText": "December 14, 2026, 23:59 WAT",
+   "deadlineTs": 1797289140,
+   "question": "Will the NeverKnowsBest video The Entire History of Japanese RPGs reach 1,440,000 views by December 14, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video EhQamvbfDxc at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 1,440,000, NO when below.",
+   "country": null,
+   "countryCode": null,
+   "categoryEvidence": "Gaming & Culture",
+   "designNote": "Start 1,433,032 views, pace about 714 a day; the line needs about 697 a day. Country: the YouTube Data API publishes no country for this channel, so the market carries none, exactly as the evidence rule requires. This video is also a member of the L7 basket; PredictBoard FAMILIES carries the pair."
+  },
+  {
+   "id": "L6",
+   "kind": "video",
+   "channelId": "UCTNEyXNnGpMqpR3eb9w1hyw",
+   "channelName": "Rob's Media",
+   "videoId": "Z8OsJ_jyhj0",
+   "videoTitle": "Idiot Influencers - TommyInnit",
+   "threshold": 420000,
+   "currentViews": 412424,
+   "startViews": 412424,
+   "currentAsOf": "December 4, 2026, 17:43 WAT (latest recorded check)",
+   "gain24h": 951,
+   "speedPerHour": null,
+   "deadlineText": "December 14, 2026, 23:59 WAT",
+   "deadlineTs": 1797289140,
+   "question": "Will the Rob's Media video Idiot Influencers - TommyInnit reach 420,000 views by December 14, 2026, 2026?",
+   "rule": "Settles on the exact count read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point for video Z8OsJ_jyhj0 at or after the deadline; that recorded history is the market's record and the fallback if the YouTube read fails. YES when the deciding count is at or above 420,000, NO when below.",
+   "country": "United States",
+   "countryCode": "US",
+   "categoryEvidence": "Gaming & Culture",
+   "designNote": "Start 412,424 views, pace about 900 a day; the line needs about 758 a day."
+  },
+  {
+   "id": "L7",
+   "kind": "basket",
+   "category": "Format Basket",
+   "basketId": "the-story-of",
+   "basketName": "The Story Of",
+   "channelName": "The Story Of basket (two watched videos)",
+   "videoIds": [
+    "EhQamvbfDxc",
+    "YIx3TLSAW-g"
+   ],
+   "memberVideos": [
+    {
+     "channelName": "NeverKnowsBest",
+     "videoId": "EhQamvbfDxc",
+     "videoTitle": "The Entire History of Japanese RPGs"
+    },
+    {
+     "channelName": "Deeply Criminal",
+     "videoId": "YIx3TLSAW-g",
+     "videoTitle": "She Married Her Pastor With Disgusting Secrets\u2026.3 years Later She Found Dead"
+    }
+   ],
+   "threshold": 1650000,
+   "currentViews": 1538032,
+   "startViews": 1538032,
+   "currentAsOf": "December 4, 2026, 17:54 WAT (latest recorded check)",
+   "gain24h": null,
+   "speedPerHour": null,
+   "deadlineText": "December 19, 2026, 23:59 WAT",
+   "deadlineTs": 1797721140,
+   "question": "Will the 2 hourly watched videos of The Story Of format basket hold 1,650,000 combined views by December 19, 2026?",
+   "rule": "Settles on the exact counts read from YouTube at settlement time, once the engine's recorded history (data-engine/data/video-history.jsonl) holds a point at or after the deadline for each of the two named videos; for each video that exact count gives its views, and the two values are summed. The recorded history is the market's record and the fallback if a YouTube read fails. YES when the sum is at or above 1,650,000, NO when below.",
+   "country": null,
+   "countryCode": null,
+   "categoryEvidence": "Format Basket",
+   "designNote": "Overlap rule checked first: no live basket market exists on The Story Of (W1 and D10 are the Documentary Story basket), so this basket may open. It carries the two member videos the engine actually watches hourly; the factory's own D11 draft of this basket was rejected when only one watched video existed. The doubt is real: NeverKnowsBest's video adds a steady ~714 a day while Deeply Criminal's member is spiking now and may cool; the line needs about 7,465 a day combined."
+  },
+  {
+   "id": "L8",
+   "kind": "upload",
+   "channelId": "UCS-syryA4XxV1d-7eUk6HDQ",
+   "channelName": "Crime Zone",
+   "threshold": null,
+   "deadlineText": "December 11, 2026, 23:59 WAT",
+   "deadlineTs": 1797029940,
+   "question": "Will Crime Zone post a new Crimes Of The Week episode by December 11, 2026?",
+   "rule": "Settles from the engine's hourly new upload discovery record (data-engine/data/new-uploads.json) and the channel's uploads list read from YouTube at settlement time. YES when a video whose title begins with \u201cCrimes Of The Week\u201d was first published on Crime Zone on or before December 11, 2026, 23:59 WAT and is public at settlement time; NO when no such video stands. The series' latest episode, \u201cCrimes Of The Week: Nov 23, 2026\u201d, is the D1 market's video and does not count.",
+   "currentViews": null,
+   "startViews": null,
+   "currentAsOf": "December 4, 2026 (latest episode recorded in data-engine/data/new-uploads.json)",
+   "gain24h": null,
+   "speedPerHour": null,
+   "country": "Canada",
+   "countryCode": "CA",
+   "categoryEvidence": "True Crime & Mystery",
+   "designNote": "News event market in the ruled shape: a named channel, a named expected video, a real date. The doubt is real: the Nov 23 episode itself was only posted on December 2, so the series' cadence is loose and the next episode is expected but not promised."
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+ "generated_at": "2026-12-05T07:03:29.415680+00:00",
+ "summary": {
+  "queries_run": 26,
+  "queries_failed": 0,
+  "channels_found": 276,
+  "channels_pulled": 40,
+  "channels_kept": 0,
+  "route": "ytsearch with young and small channel filters (ytsearchdate unsupported on this yt-dlp build)"
+ },
+ "channels": []
+}

@@ -1,0 +1,179 @@
+{
+ "generated_at": "2026-12-02T04:16:48.338552+00:00",
+ "history_dates": [
+  "2026-11-30",
+  "2026-12-01"
+ ],
+ "breakout_channels": 10,
+ "results": [
+  {
+   "channel_id": "UCsjIKLZHDQDUerra3naTHQA",
+   "name": "Ho Young Won",
+   "health_today": 2.408,
+   "first_stage": {
+    "when": "2026-12-01",
+    "stage": "climb",
+    "how": "top video ratio 14.35 at or above the climb bar 8.0"
+   },
+   "all_hits": [
+    {
+     "when": "2026-12-01",
+     "stage": "climb",
+     "how": "top video ratio 14.35 at or above the climb bar 8.0"
+    }
+   ],
+   "already_big": [
+    "2026-12-01",
+    "top video already at 1000000 views"
+   ],
+   "outlier": {
+    "first_date": "2026-12-01",
+    "ratio_avg": 5.96,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UCg3tygBbdzyLEZ4lPMpCAFw",
+   "name": "Byte Review",
+   "health_today": 1.503,
+   "first_stage": {
+    "when": "2026-12-01",
+    "stage": "climb",
+    "how": "top video ratio 6.04 at or above the climb bar 5.0"
+   },
+   "all_hits": [
+    {
+     "when": "2026-12-01",
+     "stage": "climb",
+     "how": "top video ratio 6.04 at or above the climb bar 5.0"
+    }
+   ],
+   "already_big": [
+    "2026-12-01",
+    "top video already at 1600000 views"
+   ],
+   "outlier": {
+    "first_date": "2026-12-01",
+    "ratio_avg": 4.02,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UCjnOClGh5RS3IB_hWCzvcPQ",
+   "name": "Going Indie",
+   "health_today": 0.736,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-12-01",
+    "ratio_avg": 2.56,
+    "bar": 3.0,
+    "fires": false
+   }
+  },
+  {
+   "channel_id": "UCjRdMPERN1T0LwAtnshS9UQ",
+   "name": "Mysterious 7",
+   "health_today": 0.581,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": [
+    "2026-11-30",
+    "top video already at 1400000 views"
+   ],
+   "outlier": {
+    "first_date": "2026-12-01",
+    "ratio_avg": 4.35,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UCNrPx4xwHL1MstsB_Ma7jlw",
+   "name": "Elli Mac",
+   "health_today": 0.488,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-11-30",
+    "ratio_avg": 6.9,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UCoy6cTJ7Tg0dqS-DI-_REsA",
+   "name": "Chase AI",
+   "health_today": 0.482,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-11-30",
+    "ratio_avg": 3.81,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UC_x36zCEGilGpB1m-V4gmjg",
+   "name": "IndyDevDan",
+   "health_today": 0.309,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-11-30",
+    "ratio_avg": 4.69,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UCS-syryA4XxV1d-7eUk6HDQ",
+   "name": "Crime Zone",
+   "health_today": 0.148,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-12-01",
+    "ratio_avg": 3.33,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UC3KX9qPhy89UdoXvE_EV87A",
+   "name": "True Crime - Jack!",
+   "health_today": 0.144,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-11-30",
+    "ratio_avg": 4.37,
+    "bar": 3.0,
+    "fires": true
+   }
+  },
+  {
+   "channel_id": "UCPjNBjflYl0-HQtUvOx0Ibw",
+   "name": "Greg Isenberg",
+   "health_today": 0.1,
+   "first_stage": null,
+   "all_hits": [],
+   "already_big": null,
+   "outlier": {
+    "first_date": "2026-12-01",
+    "ratio_avg": 2.84,
+    "bar": 3.0,
+    "fires": false
+   }
+  }
+ ]
+}

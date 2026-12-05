@@ -1,0 +1,505 @@
+{
+ "generated_at": "2026-12-02T10:51:48.182990+00:00",
+ "count": 83,
+ "avatars": {
+  "UCNJ1Ymd5yFuUPtn21xtRbbw": {
+   "avatar_url": "https://yt3.googleusercontent.com/GFuvgO3IZvs5XkYOxyLoWQto2lyY6-7Ob-7sfZRyoann4eBgvBMxuGgSVU1cvBgRCgAn41St7g=s176-c-k-c0x00ffffff-no-rj",
+   "name": "AI Explained",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCp0N3JPuZodsORz_WAK2RgA": {
+   "avatar_url": "https://yt3.googleusercontent.com/QtFO9ZBm4x1TgVkg99NwjlvKHUjLQ_hDOQRQaTLmA8RQfnEALxdnsNDgkcZzgUT7w0_yIjHt=s176-c-k-c0x00ffffff-no-rj",
+   "name": "AM I?",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCe1Mh6sCPbsIgsgso3QPOow": {
+   "avatar_url": "https://yt3.googleusercontent.com/xJSsD0HAdo02zhLWAcP8-7SaVSbBHzGmLjnvQ8xZL6th6vhHrXY_MkB4k4eKdSwIM9XiBk5zdw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Actual Space",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC6LYB8YhQKo2H6EK3q6U6kw": {
+   "avatar_url": "https://yt3.googleusercontent.com/Xt0DWuIVeSR9oQbI3xUVMERRx0rLaENhYqhykzHLBiFyt7B6O6fHQR1uY30pC2L7d35eotsKcg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Bedtime & Historian ",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCTGrgT-Ld4kH3CxHnCMGn8w": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_nx7n17zdcp4TY4mxi9RBXPMEk55FxXrq5YCosM6ZipIVs=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Big Car",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCTw-N1U_A4wkBhZ2kwIeehA": {
+   "avatar_url": "https://yt3.googleusercontent.com/mMZif4arLHlVyMacRmt_XLtkI6-K7iJX-x1oJtBOVj3gR8JeU2pDjQ8-RHLH-oEldqVznuBl=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Biographer",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCUMZ7gohGI9HcU9VNsr2FJQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/8sL0eqOeU4a1wZBVxn5NOFsug17I2XM0dmCdT7eouq12qE-I-JLCzrzub9Z4SdF0IEt5AzEY=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Bloomberg Originals",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCcyq283he07B7_KUX07mmtA": {
+   "avatar_url": "https://yt3.googleusercontent.com/pjDcIrc21oYPCkKpfY1zElDRHhw907VyW4zpuhJP5YCCvZPpyt0de08XM-uECMPQFAsidNK0bw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Business Insider",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCg3tygBbdzyLEZ4lPMpCAFw": {
+   "avatar_url": "https://yt3.googleusercontent.com/0PzyeQecig7BcBSfLp4GtZvn8TiZgAJWdjKOpM9mR-U11na0mjU0I-ulbvPFKwJ965GQLg54=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Byte Review",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCvJJ_dzjViJCoLf5uKUTwoA": {
+   "avatar_url": "https://yt3.googleusercontent.com/sS9OtcPLL1vQNfGnRudALfNzfpHVy7qwRRKTYF4HEfyICGTfXfHsfP2hhIPgKK0iBxW7p1lH1g=s176-c-k-c0x00ffffff-no-rj",
+   "name": "CNBC",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCXyJmt3PKv0fbsU9DtcreEw": {
+   "avatar_url": "https://yt3.googleusercontent.com/SdR7S9Y3j0Hfs5lV5LkyZXxUS7K8VVNTiWQXxIt4Uuc4t2EkrLcXaoiPa8cbXIyvRvF_dgeDIw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Calm Space",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCoy6cTJ7Tg0dqS-DI-_REsA": {
+   "avatar_url": "https://yt3.googleusercontent.com/o0F_q2m371fwgW87G8R8BA8zvg5-Y5xreztte36ga2xm4uPgwByxhi1OM5UO1P8C-gSpPHzLMg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Chase AI",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCMwVTLZIRRUyyVrkjDpn4pA": {
+   "avatar_url": "https://yt3.googleusercontent.com/hypu_gAVvu_zrtDWjVw833AeSwI2OwJSJ5ZSy1QAhgbIPs1qmNnKreOnHMhaU55bBRLMA47E=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Cole Medin",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC981y22NmOqtqHlp_F9Cg-g": {
+   "avatar_url": "https://yt3.googleusercontent.com/TsM0ZK067EO3jPkjawsnUL735C-9HvGURdFoS6L5dLIzYWBH8-qwBVIhucPApGef-7RyMaumRFo=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Crackle Celebrity Insider",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCW39zufHfsuGgpLviKh297Q": {
+   "avatar_url": "https://yt3.googleusercontent.com/rgphL4c6DGPlwzkxIzE5tH0DPe1yuynH0nTdOAecCVIX5gUjJGsCwXtp9wnxjcsfqboL6C5aFg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "DW Documentary",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC46ccgpPJK-3wLzzQrLGtSg": {
+   "avatar_url": "https://yt3.googleusercontent.com/jnNqrt1hvGxQYm91BO937kiUYw-UP68Lvmuo78vguXPCE8y7Xzp0DzBd0JSmaenOQ9t6brPNVA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "DW Documentary \u0939\u093f\u0928\u094d\u0926\u0940",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCZVhyqi9QA74rDYhheS9U-A": {
+   "avatar_url": "https://yt3.googleusercontent.com/X7dzjzojyFNQs7zFaPdm6X6-0DS7jWdShcTyeIUwdsXmK3VlLP3S7RbIwSOXl8R9pKNsG8pg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "DarkSideSports",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCHuT42wxxfhgtGY9y3DRuaw": {
+   "avatar_url": "https://yt3.googleusercontent.com/pyrxboFsGZuU5H4MqyLOHMCREUabjZPbBBz7LtGWHMKZHlHdXQPQru2Na8nZulFFuzl5BTa6wPg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Deeply Criminal",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCFmKR2RZxmWM8lb-Rb1o1pQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/_5EPDuTIjmYTzRUZoDEKMAGqXLzWFup-cnIDcUTRa5pvyt-2gB20XmJikZHasHzYo4fniYEVEQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Definitely Bored Oranges",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC-rhmn9JLIKAUb9XX0rjA7g": {
+   "avatar_url": "https://yt3.googleusercontent.com/sA8ujJO2K5pFKSGpQOpLXV3PrydUy5dbJKCBQ_d9yBep4a7q6EPKPWVWij0_Jk_Q2FgCGJ9Z=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Der Legion\u00e4r English",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCUOKq4-XMOzHIAGdunZROqQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/8ILTZhrpcUAPkMIMqKOdqZkdwkUR_5oN_dXDfATIGgvE8ohe_Vb5A0hyXTPktqcT3myT89jX4Q=s176-c-k-c0x00ffffff-no-rj",
+   "name": "DerangedDoomer",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCRxL0nf9H3ZL-CeI8wGmPHQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/2aZf4qDigSpsusgRPaHVF71FWE0rWxQs5taUag1xE1XWhTKFJUjKiyR9bhAFNfmpXp4PC5XfXA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Discover Wildlife",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCmWP4f7x5sO4EaJvmCAi0vw": {
+   "avatar_url": "https://yt3.googleusercontent.com/nUi5wTk_xgCD7r_V3swuiMXqr1VUU29sjdlefaoFFrG4NGoDTGJ0A36S71j9d_kw-3LzobuSBA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "DocuReal",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCjnYCUIym8wNRjLtZCc6gNg": {
+   "avatar_url": "https://yt3.googleusercontent.com/vUw9zbyps_ieS14C-HNk28ZKdkAJ32nY7CYvXVBYhSokoZZQyMYnJKa8ugF3KXcVJWEvzXKaqA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Dr Insanity",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCuw0GgMlZlAsWvpI8PgCN8g": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_njolthD8WHPmujl2x58aw29y5cyNPyd7lHmWXkiQTwkWI=s176-c-k-c0x00ffffff-no-rj",
+   "name": "ENDEVR",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCNrPx4xwHL1MstsB_Ma7jlw": {
+   "avatar_url": "https://yt3.googleusercontent.com/km2CYEHcwgZIxRqBH00Ob8srOVk8LnEjzSdUS1qmeCcp8LdS8oVIDOZfc0LdVhGVhuzINLYX1Q=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Elli Mac",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCbfZu3aEzvSVjOnZnQr6r2Q": {
+   "avatar_url": "https://yt3.googleusercontent.com/z5QSCP74vsHv2fQqWoOQ2FVF1g4viNENsV5DP9wSnVfJyrjkELa33Pju2l4OaWwW3-S1dIc=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Explorist",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC3ScyryU9Oy9Wse3a8OAmYQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/jFMDozYJNM8EbQmokJA_ki7TQmnUCwB7fEEaw6d8YRLchiLorMqyNbJwoKE0wJ11q2T0f7Fj6g=s176-c-k-c0x00ffffff-no-rj",
+   "name": "FRONTLINE PBS | Official",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC9fHMOaJXWjqFx597YH99sw": {
+   "avatar_url": "https://yt3.googleusercontent.com/zyX9qXdq2CRzxkmaktpKL_CMXTDQocj5oa2VJQqDX-nlfbCVe1Ji55l1BFH1icriLTDXoMrIeQY=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Fight Story",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCQtW2oz8ec8pHjjxawujNjg": {
+   "avatar_url": "https://yt3.googleusercontent.com/6kgN5uo3fzAOOQFJHpbKOI8n2-6rAOwsTHlG0guKXK7G8X8NsY6LuL3nu_aBjgiM8ly-k--L=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Free Documentary - Nature",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCqJ-Xo29CKyLTjn6z2XwYAw": {
+   "avatar_url": "https://yt3.googleusercontent.com/fZzS7tuwCW14i6tAAtGG6q8E1Y3-_k2G36mbn7VNKHOwtaJ4vKF8Es8Ky6745TiNGOAVSAyR6A=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Game Maker's Toolkit",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCnbvPS_rXp4PC21PG2k1UVg": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_lKlK89aO4hmppBTMBfDCptCpqZUa_EdEzSy8AR5BpnTGE=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Gaming Historian",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCjnOClGh5RS3IB_hWCzvcPQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/QUbu6bdM5tOqIj7PsfHB4oSJlGyYBjGjTbctO1zlu3BSTEePKy6WfJxeUiBn024Dl2p7thWlkKA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Going Indie",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCm8H1IdVGKaEW3HDJJ8KcaA": {
+   "avatar_url": "https://yt3.googleusercontent.com/1y6NNRWxhTQRokEOsbJL5CwazhkI7bWT7zDTgjssOLuM-9NLo5yoBanqyA0XJkxqn5WiJHC5n_8=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Grapevine Documentaries",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCPjNBjflYl0-HQtUvOx0Ibw": {
+   "avatar_url": "https://yt3.googleusercontent.com/5wiiTxMamM0NnCmGOt0iJ6eoVRmFLNIGF-BEiTZ_AVqaS02YIxAsB-2XY6xwLCUWQfoENG1MHKo=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Greg Isenberg",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC9MAhZQQd9egwWCxrwSIsJQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/PuK25BOIG4MnfQL68iXXMaI_AbJ1vACxdE_seCkpTeD3hftaEOhdl-i0LYBBoWelxWUZNvWi=s176-c-k-c0x00ffffff-no-rj",
+   "name": "HISTORY",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCUVAAuBjnDPd1xhJtUhNpaQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/4MdjmmUC-URII1a4RSpagzTnMq_021hlJzXD2aXlh6y9c-WleZ7F_lxmo8SIov4C3Qqy31wqK1g=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Hagerty Drivers Foundation",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCSIZ7Juq1t1six5rd31D9SA": {
+   "avatar_url": "https://yt3.googleusercontent.com/Mbt_MVEEpgoeV7e_A3HVNGD4YM_l3nYEcOAYRwUF5j6MpVy81oRjk_BAdn9ikVwf4ZKyTc_l=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Her Crime Stories & Mysteries",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCyGxH1NyzDSt-qdCKEGXggA": {
+   "avatar_url": "https://yt3.googleusercontent.com/ywEiqMgQxHeDX011HjrGSDG8DBugMaXi8VqSsflPhdAnyTFwKLGGEFl3JgreIhqyTHMtZ-iQPO0=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Hidden Truths",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCsjIKLZHDQDUerra3naTHQA": {
+   "avatar_url": "https://yt3.googleusercontent.com/tzSTraoehIqwvCMPzIBeV3i888SnuCPne-rtt7OQsUIuKEEtB1erXSnEjDAAtDBUytyp5ysa=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Ho Young Won",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCVdDUN69YsAXPxh2y71sMtQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/sIa6-7tRtbUwV3kR35IN6KsQw-E29BFkmf5m1BUwuA8vsmNO1e9NQBuXiisMOfE7BDu8IbfXVw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "I Finished A Video Game",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC_x36zCEGilGpB1m-V4gmjg": {
+   "avatar_url": "https://yt3.googleusercontent.com/BMf5YUX1T-_JNAeS6bDrxU1Dw1DGDI9AEUSE2IMb0v5hUD2I0k0wEedFw2hJeLsyPq2v75Q0TQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "IndyDevDan",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCVSVUWH39QeeAfEdC0KADgQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/t44oon25zUXQ6bF04C3YI5BKSWo8t2QdlTfV4y5R1CMygUfkvlPDfeJDt6PqWkEcxAiz3BTCDA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Inside The Music",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCzhYQIZPJhiiBWQHMSX5MDQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/kRtbO8xWY5qGXM6ADtHKayiIlK-QtdyrevgDnGSImuDvayxpcwgMXhluAW554CPpTJggKc414A=s176-c-k-c0x00ffffff-no-rj",
+   "name": "JustThoughtLounge",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCAQT5PJUvzCz-OXSiRcF1iQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/QZaf2gnkwoNRrkbLAgd7xmKsDUEB_d9rsV6Lwy7C4NVhNe10P32oa1d5Ut1dx4fr12vB1cAWOw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "More Than Athletes",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCsAegdhiYLEoaFGuJFVrqFQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/JgxaUidJv3ovVL0BUK5z6duaNqRcjgWZPrgC85Lw0fGTw_h9GRtGij67rfoN582B5_sSOy6VfJs=s176-c-k-c0x00ffffff-no-rj",
+   "name": "MotorTrend Channel",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCIXccIKvDXeCiotkUV_vKZw": {
+   "avatar_url": "https://yt3.googleusercontent.com/3qsWn-pVMyclJJ5DMjP3DQm-QSq6N5wDqPnxM-rvRDiZnq_SMKLFg9Im5-VY89_UYGCjpnU5yA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "NEW Unsolved Mysteries",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCY3NEq2LYrmdoGkevo9BH5A": {
+   "avatar_url": "https://yt3.googleusercontent.com/ibM6KASyw38p9fpcmQQcfTDckaQ3jEidVh4Migxk-cwYSJq-NZmXTigmvCORKFIaRFKQB0GO=s176-c-k-c0x00ffffff-no-rj",
+   "name": "NFL Films",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCjHz5SVHeMT0AViCYZvsGDA": {
+   "avatar_url": "https://yt3.googleusercontent.com/yx6flJI75s--RAq27RgNOD-BQ_u_H4UNoQZlma1j1Txb0iSPZO5RoUW4sROUvP0g2-aClkjruO8=s176-c-k-c0x00ffffff-no-rj",
+   "name": "NOVA PBS Official",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC7R28A21ABhLnvY9bRed8MQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/XZJKh_EcN_mk0TMqPQ_vENTBuBXYIc2Pgyef9vg_flYTUccpQOqPA4EzWOIbGPcf8oDc8YMKqQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Nature's Moments",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC1fKT0wuhchtclPqpdWEnHw": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_lqcD6lJY1ltAuMkQ7xpQl_oeQUFRxCbXaa87Qw5ZUgqM4=s176-c-k-c0x00ffffff-no-rj",
+   "name": "NeverKnowsBest",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCwX8RD5ivBjTm1QHIv7fm_Q": {
+   "avatar_url": "https://yt3.googleusercontent.com/nWa4RhQN2FE58rENjJMIZtuBGnLABi8wvW8X535fUrkDiKbke3dMuYRVwS28W91oRFN1F69gMvQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Nookrium",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCRln3Naeg3t99GwKhWVCtJQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/xXM3Xc252wghzN8Gbu8UOGzcoeWxuZgZhsEcO0NbQp90F2M68hyQRpVX9Z6346XCVP0GYy7GLg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Old Money Documentaries",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCQTy7TKZTsi_vmKXGBaGJBw": {
+   "avatar_url": "https://yt3.googleusercontent.com/9ce9Pmxa7EFV8YmNCpD-lD16ZfZu3GI2pw_ycDEQ6fkA_c_uROBh_6P1gHzsl_rCPCHj5Gd5UQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Piotrekz Productions",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCc0nOJerxC8JHf7sg3CK3Vg": {
+   "avatar_url": "https://yt3.googleusercontent.com/KPvIYLqmniO1Rr5Oq9DVTy4CBpbQMe93LszcPuI72Hp9pmVmMNmmTpHb4mISlQyqV_izAYINWpQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Requested Reads",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCTNEyXNnGpMqpR3eb9w1hyw": {
+   "avatar_url": "https://yt3.googleusercontent.com/wv-Lx6UteYn6onIzsdwcnN7xo9CDGtnkdY-09BvDYnbhVVJP8kxoowdl5NXWsMnv7aWSWGTpjg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Rob's Media",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCGDXj3vSgJ8MCbzbb_C9thA": {
+   "avatar_url": "https://yt3.googleusercontent.com/UhYeLF65otCMTwPS7xW8taRcfuFw_RDQPvdPsZ7ZB6gnA6v83i8Xq3EVNjxb4PEqLQxVsuj2WUw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "SLICE Full Doc",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCoV5rqQ-ZwLahX1Q0aEsneA": {
+   "avatar_url": "https://yt3.googleusercontent.com/ri3FKyTGWhn4wNWGtNyqHNhH5QtXODsb0Bz_QJZdjBG14XstSQhzOn7Jri1XWnNq4riSNiTJIg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "STAYAWAKE - Crime & Psychology",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCM1og9pwIfAlg2jEtWh-Z7A": {
+   "avatar_url": "https://yt3.googleusercontent.com/-lJzZA6I9qpLtkFAL4JnXd7D-XN9CfCX1TrzT4K7sYD40W7uM6PHzJFIEzqehXJImA-e6s0-DHk=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Sakharu Baguette",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCUiD1Ph7YbaQfBEn_Lr0DPw": {
+   "avatar_url": "https://yt3.googleusercontent.com/THk7Aox9hT9RY-7xPuRQgclENa53mfrG9CldJ_Gqi1E3Aw_i67JOML2TrZgZR-ou1OcBOdbujg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Selwen",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCPnXkFy7z7JoLBtV2LLK2cQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/GO2ztfAXUCnTVvSXvxB8udgwYVEXEXcye4AqYfzSTfDfnV_Gs5K1jCGD8yoUCjURvq99vPp2=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Serial Killers Documentaries",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCG-4BzMqH-UA6cl7mnUruCQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/zOlxfJv5YPKwD0nOo1zN0knzFNuEMVFfXItC2GBPHvdAZZEfcx88ModSHsMi7u4M9t3Vco_M=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Sideline Films",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCTPaH5uxhK1dq5fFaG5ob7Q": {
+   "avatar_url": "https://yt3.googleusercontent.com/8P4nuBvxGFYfHz-MErpcVYYC1qmVBM28Mh24f94UTacbOuFokFYdYa_-cd1FcNaW7EP8sRuTo0U=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Sleepy Mystery Channel",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCEENWVBdvDy-QWfuQoXC9HQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/dQWafNHONNPf4PzXubVMVclGXfHPSEy5Kbi6XhNb7GSdQgGYGTsHk1pv-aBlRQhk2RZEgUHaj5U=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Species | Documenting AGI",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UChTBjLpnzZWyVk63xdnM2Fg": {
+   "avatar_url": "https://yt3.googleusercontent.com/dfW5gXMD4ZZs-_6FimWE6T-tV0RjNM_9IlaFQqH34gxYecAAkMH-clxYmpM2AqBMcuGMmTic=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Sport X",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC6WOxrSKLW8VagrNkfvi6EQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/T4b1V5LXgfHjGME2pYu1OTYFjgTCE9gFDHN_iiwtqr1qwfuYX-MStOOfC3xUpMgTkpDJTR1WDyk=s176-c-k-c0x00ffffff-no-rj",
+   "name": "THE SQUIDD",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCysrLtMd8M_FvgnZjQ875qw": {
+   "avatar_url": "https://yt3.googleusercontent.com/3vszQ9TeXiy7WO4s7bg_AYgotLfX7MMKhKp-zOUTHxbmaB3-T1gSsoO7cyYV_WCjcKd8yF7d6w=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Tech It Before You Wreck It",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCK2Dxvy9H1NojirvaxnEnqw": {
+   "avatar_url": "https://yt3.googleusercontent.com/Nwv7XhW6D25SfjGf20U16OnDxyWXyf4EmrHSjsnPY5pXwz3xLpZdhMFBC6msW2DftH3xk2gexw=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Terra Mater",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCD6TPU-PvTMvqgzC_AM7_uA": {
+   "avatar_url": "https://yt3.googleusercontent.com/GbZjoUpdp1ioaPd3N6rG61fsL4fsUvCDzF23trJyUM_vXVKyRwtsmL6O4HgoTOQRhBhVAEGJ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "The People Profiles",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCpoDubCFwGJo-opOhpDjuiw": {
+   "avatar_url": "https://yt3.googleusercontent.com/9sfGD2fKupu9Ma_HozWbqdME_q-skTH43h4MVH4tZLJqnR0s8GWQG99ytPa4uOODJRHyjBNmZg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "The Ring Historian",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCK7tptUDHh-RYDsdxO1-5QQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/zbPzRWTIiIg_sNPoAgBf4COWvAoac3vgbiTEu1dfpqH3YPDNvnxMjDtAGftuw5EPx8wfSjMzr2I=s176-c-k-c0x00ffffff-no-rj",
+   "name": "The Wall Street Journal",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCbY9xX3_jW5c2fjlZVBI4cg": {
+   "avatar_url": "https://yt3.googleusercontent.com/zykRE68V93q9vVgXCxs-g9hNYCxzLF_FSmcTJoknlzvj3J4TaURzyYHghslyITHjYEt5gurVJQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "TheAIGRID",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UC3Qk2OVPcNtzAvvjEyOkyxw": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_nYRB3LWAb1wUWRRZPRjRRO1RvLxZyV7wHhOcfcVzogTg=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Tom O'Regan",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UClOsa428GnbjAxw5TpG7EIQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_mt-10XwKhjckkYFT4V-MP_05hfQxyQLLX0dYbFhprWGEo=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Trice",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCIczOFxwgv27AlTkZZMj8yw": {
+   "avatar_url": "https://yt3.googleusercontent.com/ytc/AIdro_kk4nHtTCxhxM2UP_dFckuLN2CoiVwSrtOpVb1_AuEeZAA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Unexplained Mysteries",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCrD9iL5Lkzio-llw6dXDw_w": {
+   "avatar_url": "https://yt3.googleusercontent.com/qVNqM_1Ftbi_THUklf2ZTvZl1NKsDffKljHq43R22aFbaPgBl_K-kJS-Bi3mF2evo0UfzEeAJA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "Unreal True Crime",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCG2bhoFKZJqFNTKpt_qzHuA": {
+   "avatar_url": "https://yt3.googleusercontent.com/42eJHUmnd6dZip1xwA67WWuZKtLX9WZLLIwXZESimukID52Mnvok-1GnwbXkHcibTlC0qHoyJA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "VICE Forever",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCfi5WDLF5paBigZnKSsPiEw": {
+   "avatar_url": "https://yt3.googleusercontent.com/Q6NnBB-EYolWpKr2NhJg-0uSdF81l2h3gXGf37CUzw75ceGImnUEKqIRpCSCcw-wKoJuFViLOA=s176-c-k-c0x00ffffff-no-rj",
+   "name": "VICE Vault",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCBAeFXaLV1ZqKqc-Uf3pKaA": {
+   "avatar_url": "https://yt3.googleusercontent.com/OMieFw8mcvZSH6UROWUzFWgR4F-jdx7nKCre-AA23jtkSC-bFUMq_ACC3iIkl4akA334YAAQ=s176-c-k-c0x00ffffff-no-rj",
+   "name": "WELT Documentary",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCJjUlbs-ZEo4draiZzz66sQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/DD1zMuxhqa8CftMG65Pd6qFyIO5OTLfbP3w8xtR02WQMxOv14yEuenBTttujo67rslzjY1ub=s176-c-k-c0x00ffffff-no-rj",
+   "name": "WILD NATURE - Nature animal documentary",
+   "source": "board snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCaiRK8HOPpj3v-WuUsAFUZg": {
+   "avatar_url": "https://yt3.googleusercontent.com/lsubYamOwX4sIjolc4fXqY3u_URwV2d0frBEoVK6cEzcb4iQ1izTbM7Xk1EOnwYa5eCb5CS_hpI=s176-c-k-c0x00ffffff-no-rj",
+   "name": "World Tour",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCNMYqL3oYecTEet-GAIDS6A": {
+   "avatar_url": "https://yt3.googleusercontent.com/VLoByhdVirOJXgBBBolmtjiDRQdxccstRlG_WuU7Sz2jvs5exODDSvDIRWOXEy5M41e1BO3v=s176-c-k-c0x00ffffff-no-rj",
+   "name": "automobilistic",
+   "source": "cohort snapshot",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  },
+  "UCODHrzPMGbNv67e84WDZhQQ": {
+   "avatar_url": "https://yt3.googleusercontent.com/7Pztg8I_KJBkX9XhWnQRQNmulnqCI6KEkSpWX5qYuzZiSoDv4QT7MiEu4XcCQQNBPcrUX1ko=s176-c-k-c0x00ffffff-no-rj",
+   "name": "fern",
+   "source": "backfill fetch",
+   "fetched_at": "2026-12-02T10:51:48.182990+00:00"
+  }
+ },
+ "missing": []
+}
