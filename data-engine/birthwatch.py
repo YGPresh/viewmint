@@ -43,6 +43,23 @@ the 2026-12-02 birth watch run inside stages.py):
   ancient history documentary   World Tour, health 4.58
   mystery stories documentary   Sleepy Mystery Channel, 30,300 subs
 
+Widened 2026-12-06 (the head's brief, on the founder catching the
+bias: four of the five nursery babies are true crime, because the
+light patrol hunts around crime heavy seeds). The patrol now also
+seeds one query per tracked FORMAT FAMILY on the board, phrased in
+that family's own title words, taken from the real member titles in
+data/formats-latest.json (36 families, 33 unique phrases after
+dedupe: "the entire history of" serves two families, "why does"
+serves two, "true horror stories" serves two). A format family
+cuts across territories, so a baby blowing on any family's recipe
+in any niche is found, not only babies in the crime and
+documentary neighbourhoods. The volume rule does not move: the
+costly part of a patrol is the channel pulls, and MAX_LIGHT_PULLS
+stays 20; the family queries run at 5 results each against the
+territory queries' 10, so the wider net costs searches, never
+pulls. The keep bar does not move either: Spark plus the TRUE
+BABY test, exactly as before.
+
 Everything is deduped against what the house already knows: the
 tracked 35 in channels.json, the radar cohort, every candidate in
 data/radar-candidates.json, the last full birth watch, and the finds
@@ -84,7 +101,58 @@ from radar import EXCLUDE_IDS, EXCLUDE_NAMES, categorise  # noqa: E402
 from snapshot import fetch_avatar  # noqa: E402
 
 BIRTH_WATCH_PATH = DATA / "birth-watch.json"
+WATCH_EXITS_PATH = DATA / "birth-watch-exits.json"
 WATCH_WINDOW = 48 * 3600  # a kept find rides the hourly set 48 hours
+
+
+def record_exits(before, after, now_ts):
+    """Write the reason for every exit from the baby list into
+    data/birth-watch-exits.json at the moment the exit happens
+    (Wave C, 2026-12-05). The list shrank from 3 channels to 1 in
+    a day with no reason stored anywhere, and a list that decides
+    what the company watches next cannot change in silence. An
+    entry leaves this watch in exactly one way in this patrol:
+    its 48 hour window ends and the patrol does not keep it
+    again, so that is the reason written, with the moment it was
+    seen leaving. Exits from before this record existed are
+    carried in the same file, marked as not recorded at the time,
+    never invented after the fact."""
+    after_ids = {e["channel_id"] for e in after}
+    exits = []
+    if WATCH_EXITS_PATH.exists():
+        try:
+            exits = json.loads(WATCH_EXITS_PATH.read_text()).get("exits", [])
+        except json.JSONDecodeError:
+            exits = []
+    known = {(e.get("channel_id"), e.get("left_at")) for e in exits}
+    changed = False
+    for e in before:
+        cid = e["channel_id"]
+        if cid in after_ids:
+            continue
+        key = (cid, now_ts)
+        if key in known:
+            continue
+        exits.append({
+            "channel_id": cid,
+            "name": e.get("name"),
+            "left_at": now_ts,
+            "reason": "watch_window_ended",
+            "reason_plain": (
+                "The 48 hour watch window for this find ended and "
+                "the patrol did not keep it again, so it left the "
+                "baby list."
+            ),
+            "first_seen": e.get("first_seen"),
+        })
+        known.add(key)
+        changed = True
+        print(f"baby list exit recorded: {e.get('name')}: "
+              f"watch window ended")
+    if changed:
+        WATCH_EXITS_PATH.write_text(json.dumps(
+            {"exits": exits}, indent=1))
+    return exits
 
 LIGHT_QUERIES = [
     "boxing story documentary",
@@ -100,6 +168,53 @@ LIGHT_QUERIES = [
 ]
 LIGHT_RESULTS_PER_QUERY = 10
 MAX_LIGHT_PULLS = 20
+
+# One seed phrase per tracked format family (2026-12-06 widening),
+# each phrased in the family's own title words from the real member
+# titles in data/formats-latest.json. (family key, search phrase).
+# Three phrases serve two families each, so 36 families ride 33
+# unique searches; the patrol dedupes phrases at run time.
+FAMILY_QUERIES = [
+    ("pattern:how question format", "how does"),
+    ("pattern:from X to Y transformation format", "from zero to"),
+    ("pattern:question title", "what happens when"),
+    ("pattern:documentary labelled format", "documentary"),
+    ("pattern:full story / complete timeline format",
+     "the entire history of"),
+    ("pattern:the story of / life of format", "the story of"),
+    ("pattern:explained format", "explained in minutes"),
+    ("pattern:why question format", "why does"),
+    ("pattern:the last / the only format", "the last"),
+    ("pattern:versus format", "vs"),
+    ("pattern:numbered list format", "top 10"),
+    ("style:reddit stories format", "reddit stories"),
+    ("pattern:rise and fall format", "rise and fall of"),
+    ("skeleton:the x x x ever x", "the most ever"),
+    ("pattern:what happened to format", "what happened to"),
+    ("skeleton:how x x the x x x", "how police captured the"),
+    ("skeleton:the entire history of x x", "the entire history of"),
+    ("style:bodycam footage format", "bodycam"),
+    ("pattern:dark side format", "dark side of"),
+    ("pattern:I tried / first person experiment format", "i tried"),
+    ("skeleton:why x x x x x", "why everyone"),
+    ("skeleton:the x x x x x x", "the most"),
+    ("skeleton:the x x x x", "the internet's"),
+    ("skeleton:the x x in x history", "greatest in history"),
+    ("skeleton:the x x x", "the forgotten"),
+    ("skeleton:# x true x x x x", "true horror stories"),
+    ("skeleton:# x x x x x", "ancient legends"),
+    ("skeleton:youtube x x x x", "youtube just"),
+    ("skeleton:the entire story of x so x explained in # x",
+     "so far explained in"),
+    ("skeleton:why x x x x x x x", "why does"),
+    ("skeleton:why x x x x x x", "why nobody can"),
+    ("skeleton:how x x x", "how it works"),
+    ("skeleton:how x x x x x x", "how actually works"),
+    ("skeleton:the x x", "the oldest"),
+    ("skeleton:the x x x x x", "nobody talks about"),
+    ("skeleton:# true x x x x x", "true horror stories"),
+]
+FAMILY_RESULTS_PER_QUERY = 5
 
 # The TRUE BABY test (Bami's ruling, 2026-12-03, corrected the same
 # day): ONE test, no arms. The first ever upload landed inside the
@@ -347,14 +462,33 @@ def patrol():
     known = known_ids(active_ids)
 
     # ---- discovery ------------------------------------------------
+    # Territory seeds at 10 results each, then one seed per format
+    # family at 5 results each, phrases deduped (three phrases
+    # serve two families). The pull cap below is the volume that
+    # matters, and it does not move.
+    jobs = [(q, LIGHT_RESULTS_PER_QUERY, "territory")
+            for q in LIGHT_QUERIES]
+    seen_phrases = {q for q, _, _ in jobs}
+    family_jobs = 0
+    for _fam, phrase in FAMILY_QUERIES:
+        if phrase in seen_phrases:
+            continue
+        seen_phrases.add(phrase)
+        jobs.append((phrase, FAMILY_RESULTS_PER_QUERY, "family"))
+        family_jobs += 1
     found = {}
     queries_run, queries_failed = 0, 0
-    for q in LIGHT_QUERIES:
+    family_run, family_failed = 0, 0
+    for q, n_results, kind in jobs:
         try:
-            entries = stages.search(q, LIGHT_RESULTS_PER_QUERY)
+            entries = stages.search(q, n_results)
             queries_run += 1
+            if kind == "family":
+                family_run += 1
         except Exception as exc:
             queries_failed += 1
+            if kind == "family":
+                family_failed += 1
             print(f"light search failed: {q}: {exc}")
             continue
         for e in entries:
@@ -498,6 +632,9 @@ def patrol():
                 if a["channel_id"] == e["channel_id"])
     watch_out = sorted(merged.values(),
                        key=lambda e: e["first_seen"])
+    # Every exit from the list is recorded with its reason at the
+    # moment it happens, before the new list is written.
+    record_exits(load_watch(), watch_out, now_ts)
     BIRTH_WATCH_PATH.write_text(json.dumps(
         {"generated_at": now.isoformat(), "channels": watch_out},
         indent=1))
@@ -524,10 +661,15 @@ def patrol():
     lines = [
         f"\n## Birth watch light run {stamp} ({clock} UTC)",
         "",
-        f"- Mode: light patrol, {len(LIGHT_QUERIES)} seed queries, "
-        f"{LIGHT_RESULTS_PER_QUERY} results each, at most "
+        f"- Mode: light patrol, {len(LIGHT_QUERIES)} territory seed "
+        f"queries at {LIGHT_RESULTS_PER_QUERY} results each plus "
+        f"{family_jobs} family seed queries at "
+        f"{FAMILY_RESULTS_PER_QUERY} results each, covering all "
+        f"{len(FAMILY_QUERIES)} tracked format families, at most "
         f"{MAX_LIGHT_PULLS} pulls",
-        f"- Queries run: {queries_run} ({queries_failed} failed)",
+        f"- Queries run: {queries_run} ({queries_failed} failed), "
+        f"of which family queries {family_run} "
+        f"({family_failed} failed)",
         f"- Channels found: {len(found)}",
         f"- Deduped away (already tracked, cohort, candidates or "
         f"on the watch): {deduped_away}",
@@ -574,7 +716,8 @@ def patrol():
     with open(DATA / "radar-log.md", "a") as fh:
         fh.write("\n".join(lines))
 
-    print(f"\nlight patrol done: queries {queries_run}, "
+    print(f"\nlight patrol done: queries {queries_run} "
+          f"(family {family_run}), "
           f"found {len(found)}, deduped {deduped_away}, "
           f"pulled {pulls_done}, scored {len(scored_in)}, "
           f"kept {len(kept)}, heat only {len(heat_only)}, "

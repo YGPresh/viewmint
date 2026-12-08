@@ -34,6 +34,15 @@ DATA = HERE / "data"
 sys.path.insert(0, str(HERE))
 
 from snapshot import fetch_avatar, fetch_channel  # noqa: E402
+from hourly import guard_reading, load_last_exact  # noqa: E402
+# The Wave C rounded count guard (hourly.py): the extractor sometimes
+# returns a rounded placeholder instead of the exact count, and this
+# collector used to append whatever it returned. On 2026-12-06 its
+# 06:03 UTC run wrote a whole pass of 26 rounded readings into the
+# raw history (ts 1796537023, tenth pass in data/rounded-passes.json),
+# three of which stood above their last exact counts and were kept by
+# velocity. The guard below refuses such a reading before it is
+# written, and logs the refusal in data/refused-readings.jsonl.
 
 
 def collect():
@@ -43,6 +52,8 @@ def collect():
     ts = int(now.timestamp())
     records = []
     points = []
+    refused = []
+    last_exact = load_last_exact()
     for ch in cohort:
         rec = {
             "date": stamp,
@@ -79,12 +90,15 @@ def collect():
         vids = [v for v in rec["latest_videos"] if v.get("id") and isinstance(v.get("views"), int)]
         if vids and rec["channel_id"]:
             top = max(vids, key=lambda v: v["views"])
-            points.append({
-                "ts": ts,
-                "video_id": top["id"],
-                "channel_id": rec["channel_id"],
-                "views": top["views"],
-            })
+            if guard_reading(top["id"], top["views"], last_exact.get(top["id"]), ts):
+                points.append({
+                    "ts": ts,
+                    "video_id": top["id"],
+                    "channel_id": rec["channel_id"],
+                    "views": top["views"],
+                })
+            else:
+                refused.append(top["id"])
         time.sleep(1.5)
     snap_path = DATA / f"cohort-snapshot-{stamp}.json"
     snap_path.write_text(json.dumps(records, indent=2))
@@ -92,10 +106,11 @@ def collect():
     with open(history_path, "a") as fh:
         for p in points:
             fh.write(json.dumps(p) + "\n")
+            fh.flush()  # A killed pass must never lose readings already collected (2026-12-07).
     landed = sum(1 for r in records if r["error"] is None and r["latest_videos"])
     print(f"cohort pass done: {landed}/{len(records)} channels with data, "
-          f"{len(points)} history points appended, wrote {snap_path}")
-    return {"attempted": len(records), "landed": landed, "points": len(points)}
+          f"{len(points)} history points appended, {len(refused)} rounded readings refused, wrote {snap_path}")
+    return {"attempted": len(records), "landed": landed, "points": len(points), "refused": len(refused)}
 
 
 if __name__ == "__main__":

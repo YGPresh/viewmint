@@ -27,7 +27,7 @@ import "../leap-predict.css";
 export const metadata = {
   title: "Predict · ViewMint",
   description:
-    "Prediction markets on YouTube channel milestones, settled by measured channel data. Markets trade with test money on the test chain.",
+    "Prediction markets on YouTube channel milestones, settled by measured channel data. Markets trade with test money on the test network.",
   openGraph: {
     title: "Predict · ViewMint",
     description:
@@ -53,6 +53,15 @@ export default function PredictPage() {
   for (const c of channelsData.channels || []) {
     if (c.channelId && c.avatarUrl) boardAvatars[c.channelId] = c.avatarUrl;
   }
+  // The same source keyed by channel name (Predict wave, Dec 7,
+  // 2026): a basket market's member videos carry a channel name
+  // and no channel id, so the basket badges — the lead video's
+  // face on the ticket and each video's face on the opened
+  // strip — read their avatar from this map.
+  const boardAvatarsByName = {};
+  for (const c of channelsData.channels || []) {
+    if (c.name && c.avatarUrl) boardAvatarsByName[c.name] = c.avatarUrl;
+  }
   // The stored market rule is internal wording (file names, video
   // IDs, engine terms). The board writes its own settlement lines
   // in plain bettor language from the market's fields, so the
@@ -69,36 +78,31 @@ export default function PredictPage() {
     <main className="wrap leap-predict">
       <SiteHead active="predict" />
 
-      <h1 className="section-title">ViewMint Predict</h1>
-      <p className="section-sub">
-        Each game asks one question about a channel. People set the
-        price. The real view count decides who wins. The Yes and No
-        prices move only because people buy and sell, never because
-        of views.
-      </p>
-
+      {/* The page title and sub render inside PredictBoard's
+          list branch (density pass, Dec 6, 2026): they belong
+          to the list, and the opened market does not carry
+          them over its decision. */}
       <PredictBoard
         markets={markets}
         boardChannelIds={boardChannelIds}
         boardAvatars={boardAvatars}
+        boardAvatarsByName={boardAvatarsByName}
       >
         <PredictPositions markets={markets} />
       </PredictBoard>
 
+      {/* The counting note moved below the board (Dec 5, 2026,
+          visual upgrade round): two full paragraphs stood
+          between the title and the first market, so a phone's
+          first screen held no market at all. The words are
+          unchanged; the settlement explanation now stands
+          where a reader who wants it looks for it, under the
+          markets it describes. */}
       <p className="note">
-        This is practice with fake money. A price is only what
-        people think — not a promise.
-      </p>
-
-      <p className="note">
-        New to all of this? The full walkthrough lives on{" "}
-        <Link href="/how-it-works">How It Works</Link>.
-      </p>
-
-      <p className="note">
-        See a market we should run?{" "}
-        <Link href="/propose">Propose a market</Link> and the house
-        will check it by hand.
+        This runs with test money, not real money — a price is only
+        what people think, not a promise. New here? See{" "}
+        <Link href="/how-it-works">How It Works</Link>. Want a market
+        we should run? <Link href="/propose">Propose a market</Link>.
       </p>
 
       <SiteFoot />

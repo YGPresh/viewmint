@@ -32,7 +32,7 @@ function stateOf(channel) {
 function stateLine(state) {
   if (!state) return null;
   if (state.state === "market") return "Market live on Predict";
-  if (state.state === "basket") return `In the ${state.format.name} basket`;
+  if (state.state === "basket") return `In the ${state.format.name} group`;
   return "No market yet";
 }
 

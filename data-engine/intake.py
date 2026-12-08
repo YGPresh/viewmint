@@ -180,7 +180,7 @@ def main(argv):
     repo_file = None
     if "--repo-file" in argv:
         repo_file = argv[argv.index("--repo-file") + 1]
-    queue = gather(repo_file=repo_file, use_api="--api" in argv)
+    queue = gather(repo_file=repo_file, use_api="--no-api" not in argv)
     if "--merge" in argv:
         LOCAL_QUEUE.write_text(json.dumps(queue, indent=2) + "\n", encoding="utf-8")
         print(f"intake: merged queue written to {LOCAL_QUEUE}")

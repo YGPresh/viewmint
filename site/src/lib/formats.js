@@ -107,6 +107,24 @@ export function findFormat(data, slug) {
   return allFormats(data).find((f) => f.slug === slug) || null;
 }
 
+// A style basket's own page: the format route serves it beside
+// the format pages (its coin trades there once one stands), while
+// the Format Index shelves keep counting formats only. The shape
+// matches a basket entry so the page renders it whole.
+export function findAnyFormat(data, slug) {
+  const f = findFormat(data, slug);
+  if (f) return f;
+  const b = allStyleBaskets(data).find((x) => x.slug === slug);
+  if (!b) return null;
+  return {
+    ...b,
+    label: b.name,
+    styles: [],
+    recipe: null,
+    examples: null,
+  };
+}
+
 // Style baskets ride in their own list, never inside allFormats:
 // a style coin is its own instrument beside the format coins,
 // its pool separate, and the stage track above the format grid
@@ -125,7 +143,7 @@ export function allStyleBaskets(data) {
     combined_daily_views: b.combined_daily_views,
     index: b.index || null,
     channels: b.channels || [],
-    coin: null,
+    coin: b.coin || null,
   }));
 }
 
@@ -157,7 +175,33 @@ export function stageCounts(formats) {
   return counts;
 }
 
-export const STAGE_ORDER = ["spark", "climb", "spread", "wave", "forming"];
+export const STAGE_ORDER = ["forming", "spark", "climb", "spread", "wave"];
+
+// When counting for a group started, in plain words, read from
+// the index record itself (Wave C, 2026-12-05). The record
+// carries the first counted date; the words say "today" only
+// when that date is the day the site data was last counted, and
+// name the true date otherwise. A group whose index series
+// already holds an earlier day was not born today, and no
+// surface may say it was.
+export function indexStartText(index, countedIso) {
+  if (!index || !index.baseDate) return null;
+  const countedDay = countedIso ? String(countedIso).slice(0, 10) : null;
+  if (countedDay && index.baseDate === countedDay) {
+    return "Tracking for this group started today";
+  }
+  const d = new Date(`${index.baseDate}T12:00:00Z`);
+  if (Number.isNaN(d.getTime())) {
+    return `Tracking for this group started on ${index.baseDate}`;
+  }
+  const when = new Intl.DateTimeFormat("en-US", {
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(d);
+  return `Tracking for this group started on ${when}`;
+}
 
 export function stageName(stage) {
   if (!stage) return "";

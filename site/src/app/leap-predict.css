@@ -9,8 +9,8 @@
 /* ---------- The card slab ---------- */
 
 .leap-predict .mkt-card {
-  background: linear-gradient(180deg, #16202c, #0c1219);
-  border-radius: 20px;
+  background: var(--tint-card);
+  border-radius: var(--radius-trade);
   box-shadow:
     0 18px 40px rgba(0, 0, 0, 0.45),
     0 2px 8px rgba(0, 0, 0, 0.35),
@@ -32,7 +32,7 @@
 }
 
 .leap-predict .family-group .mkt-card {
-  background: linear-gradient(180deg, #16202c, #0c1219);
+  background: var(--tint-card);
 }
 
 .leap-predict .mkt-card:hover {
@@ -152,11 +152,11 @@
   transform: translate(-50%, -50%);
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: #0c1219;
+  border-radius: 999px;
+  background: var(--tint-quiet);
   border: 1px solid rgba(255, 255, 255, 0.18);
   color: var(--text);
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 800;
   letter-spacing: 0.5px;
   display: flex;
@@ -179,7 +179,7 @@
 /* ---------- Card body ---------- */
 
 .leap-predict .mkt-question {
-  font-size: 21px;
+  font-size: 20px;
   font-weight: 750;
   line-height: 1.35;
 }
@@ -197,10 +197,16 @@
    compact cards' fallback title lines, and on the stat
    labels that name each side's video. Channel names and
    every other word keep the plain colour. */
+/* The side A highlight leaves emerald for warm gold (Dec 7,
+   2026, the founder's ruling): the highlighted title inside
+   the question, and a name highlighted the same way, wear
+   the channel name family's warm gold on every market
+   shape. Emerald stays reserved for numbers, prices and
+   actions. Side B keeps the NO family red. */
 .leap-predict .mkt-question .qt-a,
 .leap-predict .mkt-vs-title.qt-a,
 .leap-predict .mkt-row-vtitle.qt-a {
-  color: var(--accent-bright);
+  color: #fbbf24;
 }
 .leap-predict .mkt-question .qt-b,
 .leap-predict .mkt-vs-title.qt-b,
@@ -217,7 +223,7 @@
 .leap-predict .mkt-stats {
   background: var(--bg-2);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
-  border-radius: 14px;
+  border-radius: var(--radius);
 }
 
 .leap-predict .mkt-stat b {
@@ -232,10 +238,65 @@
   box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
 }
 
+/* The opened market's bar, made unmissable (Dec 5, 2026,
+   visual upgrade round): the bar stood in the card all along
+   at 6px on a ground nearly the card's own colour, and the
+   founder's phone walk read it as no bar at all. On the big
+   card it now stands at 12px on a deep track with a real
+   border, and it carries the pace marker: a white tick where
+   the count lands by the deadline if the pace of the last
+   check holds, with the pace line under the bar stating the
+   same race in words. Both are plain arithmetic on the
+   counted figure, the counted speed and the deadline the
+   market already holds; where any of those is missing,
+   neither renders. */
+.leap-predict .mkt-progress .line-progress {
+  position: relative;
+  height: 12px;
+  background: var(--ground-soft);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+/* The progress block stacks (Dec 5, 2026, visual upgrade
+   round, caught in this round's own after capture): the
+   base block is a flex row built for a bar and one label,
+   and the new pace line became a third item squeezed into
+   a narrow column while the bar collapsed to a sliver.
+   Bar, counted label and pace line now stand in a column
+   at the card's full width, in reading order. */
+.leap-predict .mkt-progress {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.leap-predict .pace-marker {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  margin-left: -1px;
+  background: var(--ink);
+  border-radius: 999px;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.55);
+  z-index: 2;
+}
+
+.leap-predict .mkt-pace-line {
+  margin: 8px 0 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.leap-predict .mkt-pace-line b {
+  color: var(--text);
+}
+
 /* ---------- Family groups ---------- */
 
 .leap-predict .family-group {
-  border-radius: 24px;
+  border-radius: var(--radius-trade);
 }
 
 .leap-predict .family-group.violet {
@@ -253,62 +314,15 @@
 /* ---------- The trade surface ---------- */
 
 .leap-predict .predict-trade {
-  background: linear-gradient(180deg, var(--panel-2), #10161e);
-  border-radius: 20px;
+  background: var(--tint-money);
+  border-radius: var(--radius-trade);
   padding-top: 18px;
   padding-bottom: 18px;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
   margin-top: 4px;
 }
 
-/* The pinned market head (Dec 5, 2026): the trade panel's
-   first strip names its market and asks its question, and
-   pins under the site header while any part of the panel is
-   on screen, so a trader who scrolls down to the amount and
-   the Buy buttons, and back, never loses which market they
-   belong to. The pin offsets are the site header's
-   measured heights with a small buffer: the header was
-   measured on Dec 5, 2026 at 101px on a 390px phone and
-   104px on desktop (it wraps to two rows on the phone
-   since the wallet unit joined the head, so the older
-   60px phone figure no longer holds). The strip spans the panel's
-   full width over its padding and wears the panel's own top
-   corners. Inside the featured rail the rail is the scroll
-   box, so there the strip stands at the panel's head
-   without pinning; on the market's own view and in the
-   family view it pins. */
-.leap-predict .trade-mkt-head {
-  position: sticky;
-  top: 118px;
-  z-index: 5;
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  margin: -18px -20px 4px;
-  padding: 10px 20px;
-  background: linear-gradient(180deg, var(--panel-2), #10161e);
-  border-bottom: 1px solid var(--line);
-  border-radius: 20px 20px 0 0;
-}
-
 @media (max-width: 640px) {
-  .leap-predict .trade-mkt-head {
-    top: 110px;
-  }
-}
-
-.leap-predict .trade-mkt-name {
-  font-size: 14.5px;
-  font-weight: 800;
-  color: var(--text);
-  overflow-wrap: break-word;
-}
-
-.leap-predict .trade-mkt-q {
-  font-size: 12.5px;
-  line-height: 1.4;
-  color: var(--muted);
-  overflow-wrap: break-word;
 }
 
 .leap-predict .predict-price {
@@ -326,7 +340,7 @@
 }
 
 .leap-predict .leap-seg {
-  border-radius: 14px;
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -352,7 +366,7 @@
 }
 
 .leap-predict .leap-seg-label {
-  font-size: 10px;
+  font-size: 11px;
   text-transform: uppercase;
   letter-spacing: 1.2px;
   font-weight: 800;
@@ -369,7 +383,7 @@
 }
 
 .leap-predict .leap-seg-num {
-  font-size: clamp(15px, 5vw, 30px);
+  font-size: 24px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   line-height: 1.1;
@@ -422,8 +436,8 @@
 
 .leap-predict .predict-actions .action {
   min-height: 52px;
-  font-size: 16px;
-  border-radius: 14px;
+  font-size: 17px;
+  border-radius: var(--radius);
 }
 
 .leap-predict .predict-actions .action.no {
@@ -443,7 +457,7 @@
 
 @media (max-width: 640px) {
   .leap-predict .mkt-question {
-    font-size: 19px;
+    font-size: 20px;
   }
 
   .leap-predict .mkt-stat b {
@@ -471,7 +485,7 @@
 
 /* Poster scale page title. */
 .leap-predict .section-title {
-  font-size: clamp(30px, 5.4vw, 46px);
+  font-size: 32px;
   font-weight: 850;
   letter-spacing: -1.1px;
   line-height: 1.08;
@@ -480,9 +494,9 @@
 
 /* The guide panel is lit like a launch surface. */
 .leap-predict .demo-panel {
-  background: linear-gradient(180deg, #16202c, #0c1219);
+  background: var(--tint-card);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  border-radius: 20px;
+  border-radius: var(--radius-trade);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.05),
     0 18px 44px rgba(0, 0, 0, 0.45),
@@ -591,36 +605,7 @@
   }
 }
 
-/* ============================================================
-   Redesign Wave 3 (Dec 3, 2026; Plan v2, Movement 4, R1, R2,
-   R7, Movement 5): markets first, the collapsed guide strip,
-   and the equal width trade boxes. Appended last so it wins
-   over the launch layers above.
-   ============================================================ */
-
-/* ---------- The hero market ---------- */
-
-.leap-predict .predict-hero {
-  max-width: 980px;
-  margin: 26px auto 0;
-}
-
-.leap-predict .mkt-hero .mkt-question {
-  font-size: 26px;
-}
-
-.leap-predict .mkt-hero .mkt-stat b {
-  font-size: 28px;
-}
-
 @media (max-width: 640px) {
-  .leap-predict .mkt-hero .mkt-question {
-    font-size: 22px;
-  }
-
-  .leap-predict .mkt-hero .mkt-stat b {
-    font-size: 22px;
-  }
 }
 
 /* ---------- The collapsed guide strip ---------- */
@@ -643,7 +628,7 @@
 .leap-predict .predict-guide-line {
   margin: 0;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.55;
 }
 
@@ -654,7 +639,7 @@
   list-style: none;
   margin: 14px 0 0;
   padding: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--text);
 }
@@ -669,7 +654,7 @@
   content: "";
   width: 6px;
   height: 6px;
-  border-radius: 50%;
+  border-radius: 999px;
   background: var(--accent);
   flex: none;
 }
@@ -680,7 +665,7 @@
 
 .leap-predict .predict-guide-more summary {
   cursor: pointer;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--muted);
 }
@@ -705,7 +690,7 @@
   flex: 1 1 0;
   min-width: 0;
   height: 64px;
-  border-radius: 14px;
+  border-radius: var(--radius);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -813,7 +798,7 @@
   border-radius: 0;
   padding: 3px 0;
   background: none;
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--faint);
 }
@@ -835,32 +820,7 @@
   position: relative;
 }
 
-/* ---------- The featured rail ---------- */
-
-.leap-predict .predict-rail {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding: 26px 2px 10px;
-  margin: 0 -2px;
-  scrollbar-width: none;
-}
-
-.leap-predict .predict-rail::-webkit-scrollbar {
-  display: none;
-}
-
-.leap-predict .predict-rail-cell {
-  flex: 0 0 min(600px, 92%);
-  scroll-snap-align: start;
-  min-width: 0;
-}
-
 @media (min-width: 1100px) {
-  .leap-predict .predict-rail-cell {
-    flex-basis: 600px;
-  }
 }
 
 /* ---------- The compact list ---------- */
@@ -874,9 +834,9 @@
 
 .leap-predict .mkt-row {
   position: relative;
-  background: linear-gradient(180deg, #141d28, #0c1219);
+  background: var(--tint-card);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   box-shadow:
     0 10px 24px rgba(0, 0, 0, 0.35),
     inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -924,7 +884,7 @@
   flex: 0 0 112px;
   width: 112px;
   aspect-ratio: 4 / 3;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -951,7 +911,7 @@
   display: flex;
   gap: 14px;
   align-items: center;
-  padding: 8px 0;
+  padding: 5px 0;
 }
 
 .leap-predict .mkt-lane:first-child {
@@ -970,7 +930,7 @@
   flex: 0 0 112px;
   width: 112px;
   aspect-ratio: 16 / 9;
-  border-radius: 10px;
+  border-radius: 12px;
   overflow: hidden;
 }
 
@@ -998,14 +958,25 @@
 }
 
 .leap-predict .mkt-lane-title {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--text);
+  /* Two lines per lane (Dec 5, 2026, visual upgrade round,
+     the founder's phone walk): the one line clamp cut a
+     featured card's title at an ellipsis on his phone, and a
+     title that cannot be read cannot sell its market. The
+     clamp now allows the title two lines, which carries
+     nearly every real title whole; the full title still
+     stands on the market's own view. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .leap-predict .mkt-lane-views {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   color: var(--muted);
   font-variant-numeric: tabular-nums;
@@ -1020,7 +991,7 @@
 }
 
 .leap-predict .mkt-row-names {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.4px;
   text-transform: uppercase;
@@ -1029,15 +1000,60 @@
 }
 
 .leap-predict .mkt-row-q {
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
   color: var(--text);
+  /* The short card ruling (Dec 5): a list question never
+     runs past two lines. The full wording stands one tap
+     away on the market's own view; a stored question that
+     would sprawl to three or four lines in the list is
+     trimmed by the clamp, not by rewriting its words. */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* The film title on a compact card (Dec 5, 2026, Predict
+   Wave A): one line in the lane title's dress, under the
+   channel names. The clamp holds the card inside the
+   compact height family; the full title stands on the
+   market's own view. The visual upgrade round (Dec 5,
+   the founder's phone walk) raised the clamp to two
+   lines, the lane title's own cure above: a title cut at
+   an ellipsis on a featured card cannot sell its market. */
+.leap-predict .mkt-row-title {
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 .leap-predict .mkt-row-meta {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--faint);
+}
+
+/* The crossed line on a compact card (Dec 5, 2026, Predict
+   Wave A): a market past its line, or close to it, carries
+   the plain reason the call is still open, in the meta
+   line's quiet dress, under the progress row. */
+.leap-predict .mkt-row-crossed {
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.leap-predict .mkt-crossed {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 10px 0 0;
 }
 
 .leap-predict .mkt-row-pills {
@@ -1045,18 +1061,23 @@
   gap: 6px;
   width: 100%;
   margin-top: 2px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .leap-predict .mkt-pill {
   flex: 1 1 0;
-  min-width: 0;
+  /* A floor under the pill (Dec 5, 2026, visual upgrade
+     round): measured on the phone, a pill's own word needed
+     more room than the box it was squeezed into, so the word
+     itself clipped. The pill never renders narrower than its
+     word and its padding ask for. */
+  min-width: 58px;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  padding: 7px 12px;
-  border-radius: 10px;
+  padding: 6px 12px;
+  border-radius: 12px;
   font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
@@ -1105,7 +1126,7 @@
   width: 100%;
   text-align: left;
   padding: 16px;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--line);
   border-left: 3px solid var(--line);
   background: var(--panel);
@@ -1141,15 +1162,8 @@
   gap: 12px;
 }
 
-.leap-predict .family-card-view {
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--accent-bright);
-  white-space: nowrap;
-}
-
 .leap-predict .family-card-label {
-  font-size: 16.5px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.35;
 }
@@ -1167,7 +1181,7 @@
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 10px 22px;
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--text);
   cursor: pointer;
@@ -1188,7 +1202,7 @@
   padding: 18px;
   background: var(--bg-2);
   border: 1px solid var(--line);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   display: flex;
   flex-direction: column;
   align-items: flex-start;
@@ -1214,7 +1228,7 @@
   padding-top: 12px;
   padding-bottom: 12px;
   background: var(--bg-2);
-  border-radius: 12px;
+  border-radius: var(--radius);
   box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
 }
 
@@ -1224,7 +1238,7 @@
   align-items: baseline;
   padding-left: 14px;
   padding-right: 14px;
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .leap-predict .mkt-tl-row span {
@@ -1247,134 +1261,13 @@
   margin-top: 28px;
 }
 
-/* ---------- The instruction cards ---------- */
-
-.leap-predict .coach-bubble {
-  position: absolute;
-  z-index: 30;
-  width: min(340px, calc(100% - 24px));
-  background: linear-gradient(180deg, #1a2635, #10161f);
-  border: 1px solid rgba(16, 185, 129, 0.5);
-  border-radius: 16px;
-  box-shadow:
-    0 20px 44px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.06);
-  padding: 16px 18px 14px;
-}
-
-.leap-predict .coach-bubble::before {
-  content: "";
-  position: absolute;
-  width: 14px;
-  height: 14px;
-  background: #1a2635;
-  border-left: 1px solid rgba(16, 185, 129, 0.5);
-  border-top: 1px solid rgba(16, 185, 129, 0.5);
-  transform: rotate(45deg);
-}
-
-.leap-predict .coach-top {
-  top: 12px;
-  right: 12px;
-}
-
-.leap-predict .coach-top::before {
-  top: -8px;
-  right: 34px;
-}
-
-.leap-predict .coach-bottom {
-  position: fixed;
-  top: auto;
-  right: 12px;
-  bottom: 20px;
-}
-
-.leap-predict .coach-bottom::before {
-  bottom: -8px;
-  right: 34px;
-  transform: rotate(225deg);
-}
-
-.leap-predict .coach-x {
-  position: absolute;
-  top: 6px;
-  right: 10px;
-  background: none;
-  border: none;
-  color: var(--muted);
-  font-size: 20px;
-  line-height: 1;
-  cursor: pointer;
-  padding: 4px;
-}
-
-.leap-predict .coach-x:hover {
-  color: var(--text);
-}
-
-.leap-predict .coach-step {
-  margin: 0 0 4px;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.2px;
-  text-transform: uppercase;
-  color: var(--accent-bright);
-}
-
-.leap-predict .coach-title {
-  margin: 0 26px 6px 0;
-  font-size: 16.5px;
-  font-weight: 750;
-  color: var(--text);
-}
-
-.leap-predict .coach-body {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.55;
-  color: var(--muted);
-}
-
-.leap-predict .coach-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-  margin-top: 12px;
-}
-
-.leap-predict .coach-quiet {
-  background: none;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 16px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--muted);
-  cursor: pointer;
-}
-
-.leap-predict .coach-next {
-  background: rgba(16, 185, 129, 0.16);
-  border: 1px solid rgba(16, 185, 129, 0.55);
-  border-radius: 999px;
-  padding: 7px 16px;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--accent-bright);
-  cursor: pointer;
-}
-
 /* ---------- Phone ---------- */
 
 @media (max-width: 640px) {
-  .leap-predict .predict-rail-cell {
-    flex-basis: 88%;
-  }
 
   .leap-predict .mkt-row-link {
-    gap: 11px;
-    padding: 12px 40px 12px 12px;
+    gap: 10px;
+    padding: 10px 40px 10px 12px;
   }
 
   .leap-predict .mkt-row-top {
@@ -1390,26 +1283,17 @@
     gap: 11px;
   }
 
+  /* A slimmer lane picture on phone (Dec 5): at 72 wide
+     the 16/9 frame stands about 40 tall, and the two
+     lanes together give back about a line of height to
+     the card's short budget. */
   .leap-predict .mkt-lane-thumb {
-    flex-basis: 88px;
-    width: 88px;
+    flex-basis: 72px;
+    width: 72px;
   }
 
   .leap-predict .mkt-row-q {
-    font-size: 15.5px;
-  }
-
-  .leap-predict .coach-bottom {
-    bottom: calc(56px + env(safe-area-inset-bottom) + 12px);
-    right: 12px;
-    left: 12px;
-    width: auto;
-  }
-
-  .leap-predict .coach-top {
-    right: 12px;
-    left: 12px;
-    width: auto;
+    font-size: 15px;
   }
 }
 
@@ -1419,10 +1303,6 @@
   .leap-predict .mkt-row-pills.flash-up .mkt-pill.yes,
   .leap-predict .mkt-row-pills.flash-down .mkt-pill.no {
     animation: none;
-  }
-
-  .leap-predict .predict-rail {
-    scroll-behavior: auto;
   }
 }
 
@@ -1442,6 +1322,42 @@
    source now (HeroThumb), so no letterboxed file is asked
    to fill anything.
 
+   SUPERSEDED THE SAME WEEK (Dec 5, 2026, visual round
+   leftovers): the band came back on the founder's phone
+   after this cure shipped, on the opened market view as on
+   the homepage hero. The pattern itself is the fault's
+   home: a frame reserving height from aspect-ratio alone,
+   a picture out of flow stretched to height 100% of the
+   reservation, and on the phone's engine the picture comes
+   up shorter than the room reserved for it. The rules
+   below retire the pattern here as on the hero: the
+   picture stands in flow and carries its own box at 16/9,
+   and the media and its cells take their height from the
+   picture, so no reserved area exists for a band to stand
+   in. Full account in leap-home.css at the same date.
+
+   SUPERSEDED AGAIN THE SAME DAY (Dec 5, 2026, the void's
+   second pass): the band survived the in-flow cure on the
+   founder's phone as well, on the opened market (Species,
+   N5) as on the hero, in the same push whose Claim fixes
+   stood visible on that phone. The ancestor audit (in the
+   Engineering log at the same date) found no rule on this
+   chain reserving the band: the media's height came only
+   from the img, and the img's height only from the
+   aspect-ratio declaration retired below, stacked over
+   globals.css .mover-thumb; the versus and basket media
+   are flex rows whose cells stood stretch aligned. As on
+   the hero, the img now leaves the paint path on the big
+   cards (HeroFrame in HeroMarket.js): the picture is the
+   background of a frame whose height is padding-top
+   56.25% of its own width — the 16/9 these cards have
+   always rendered, in the cells as standing alone — and
+   background cover paints the frame's whole box by
+   definition, so the area IS the picture. The media rows
+   take align-items flex-start, so no cell stretches past
+   its frame. The compact rail thumbs keep their img
+   treatment; they have never shown the void.
+
    2. THE PILL ROW: the category badge and the Ends pill were
    two absolutes pinned to opposite top corners; on a rail
    width card their widths summed past the media and the
@@ -1455,20 +1371,36 @@
    loading, the pill is empty with a soft pulse — never an
    ellipsis standing where a price should be.
    ============================================================ */
-.leap-predict .mkt-media:not(.versus):not(.basket) {
-  aspect-ratio: 16 / 9;
-}
-.leap-predict .mkt-media-cell {
+/* The void's third pass (Dec 5, 2026): as on the hero
+   (full account in leap-home.css at the same date), the
+   frame's height leaves the padding-top percentage —
+   the one link in this chain where a factor of two can
+   enter, a percentage resolving against a wider
+   containing block than the frame's own — and stands on
+   aspect-ratio on the frame itself. The paint is
+   unchanged: background cover over the frame's whole
+   box. The footer build stamp (SiteHead.js) names this
+   push on every page, so a phone reading can be matched
+   against it before the shape is judged again. */
+.leap-predict .mkt-media .mover-frame {
+  display: block;
   position: relative;
+  width: 100%;
   aspect-ratio: 16 / 9;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
 }
-.leap-predict .mkt-media .mover-thumb {
+.leap-predict .mkt-media.versus,
+.leap-predict .mkt-media.basket {
+  align-items: flex-start;
+}
+.leap-predict .mkt-media .mover-frame .mover-frame-art {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  aspect-ratio: auto;
-  object-fit: cover;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 /* The Fix Wave 6f row that carried the badge and the Ends
@@ -1544,14 +1476,14 @@
   text-decoration: none;
 }
 .leap-predict .mkt-vs-name {
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 700;
   line-height: 1.25;
   color: var(--text);
   overflow-wrap: break-word;
 }
 .leap-predict .mkt-vs-title {
-  font-size: 12.5px;
+  font-size: 12px;
   line-height: 1.3;
   color: var(--faint);
 }
@@ -1570,6 +1502,46 @@
   font-size: 13px;
   font-weight: 600;
   color: var(--muted);
+}
+
+/* The compact card's progress row (Dec 5, the founder's
+   short card ruling): a slim bar over one line of figures,
+   standing at the card's full width between the top storey
+   and the pills. The bar is slimmer than the big card's —
+   this is a summary, and the full size bar stands on the
+   market's own view. The label is one line; on the longest
+   figure strings the pace tail is what gives, by ellipsis,
+   never the counted figure or the line. */
+.leap-predict .mkt-row-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+
+.leap-predict .mkt-row-progress .line-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+}
+
+.leap-predict .mkt-row-progress-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  /* The pace never dies (Dec 5, 2026, visual upgrade round,
+     the founder's phone walk): the label used to stand on one
+     line and give up its tail to an ellipsis, and the tail was
+     always the pace, lost exactly on the biggest markets
+     whose counts run long. The label now wraps whole: the
+     counted figure and the line lead the first line, and the
+     pace wraps to a second line intact. */
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  line-height: 1.45;
 }
 
 /* One fact, one home (Dec 4): where the progress line
@@ -1600,4 +1572,2027 @@
 }
 .leap-predict .mkt-pill {
   cursor: pointer;
+}
+
+/* The markets filters on a phone (Dec 5, 2026, the founder's
+   phone exercise): the category chips wrapped into three
+   rows and the country chips into two more, stacked one
+   block on the other, and a visitor scrolled past five rows
+   of filters before the first market. Each filter now
+   stands as ONE line that scrolls sideways under the thumb:
+   the category line, the country line, then the search box,
+   three compact lines in all. Every chip keeps its words
+   and its count and stays tappable; the row's own scroll
+   carries the chips that do not fit the width. Desktop
+   keeps the wrapped rows it has always had. */
+@media (max-width: 640px) {
+  .leap-predict .markets-block .controls {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    margin: 16px 0 12px;
+  }
+  .leap-predict .markets-block .controls .tabs {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    /* The row is a flex item in the column controls, and a
+       flex item's automatic minimum size is its full content
+       width, so without this the row grew to fit every chip
+       (measured 1,161px on a 343px column), its own sideways
+       scroll never engaged (scroll width equal to client
+       width), and the page's overflow clip cut the far chips
+       off the screen for good. Zero minimum lets the stretch
+       hold the row to the column width so the scroll inside
+       the row is the one that moves. Proven Dec 5, 2026. */
+    min-width: 0;
+    max-width: 100%;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2px;
+  }
+  .leap-predict .markets-block .controls .tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .leap-predict .markets-block .controls .tab {
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+  .leap-predict .markets-block .controls .search {
+    min-width: 0;
+    width: 100%;
+  }
+}
+
+/* The Predict search takes its room (Dec 5, 2026, visual
+   upgrade round): the input stood at its 230px floor in the
+   controls row, and its own placeholder clipped inside it
+   at desktop width ("Search markets, channels, vi"). It now
+   grows into the row's free space, capped before it can
+   crowd the sort chips beside it. */
+.leap-predict .markets-block .controls .search {
+  flex: 1 1 320px;
+  max-width: 520px;
+}
+
+/* Wave D (Dec 5, 2026): the cold price note under the loading pills */
+.leap-predict .mkt-row-pricenote {
+  flex-basis: 100%;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 4px;
+}
+.leap-predict .tester-note {
+  margin: 0 0 8px;
+  max-width: 560px;
+}
+
+/* ============================================================
+   VISUAL REBUILD WAVE 2 (Dec 6, 2026) — Predict, the list and
+   the opened market. Design passes B2 and B3 of the design
+   system sheet, built on Wave 1's foundation classes in
+   globals.css (.vm-card, .vm-hero, .vm-money, .vm-chip and
+   the type utilities). Appended last so it wins over every
+   earlier layer on this sheet. No new tokens are invented
+   here; every colour, radius and duration below is a Wave 1
+   token or a sheet value.
+   ============================================================ */
+
+/* ---------- B2.1: market cards take the card dress ---------- */
+
+.leap-predict .mkt-card.vm-card,
+.leap-predict .mkt-row.vm-card {
+  background: var(--tint-card);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.leap-predict .mkt-row.vm-card {
+  overflow: hidden;
+}
+
+.leap-predict .mkt-card.vm-card:hover {
+  transform: translateY(-4px);
+  border-color: transparent;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* The picture takes the card's full width at 16 by 9 (the
+   HeroFrame already paints at that ratio), words under it,
+   nothing on it but the standing VS medallion. The media's
+   top corners take the card's own radius. */
+.leap-predict .vm-card .mkt-media {
+  border-radius: 20px 20px 0 0;
+}
+.leap-predict .vm-hero .mkt-media {
+  border-radius: 24px 24px 0 0;
+}
+.leap-predict .mkt-media::after {
+  display: none;
+}
+
+/* Card questions take Card title; the hero and the opened
+   market take Page title (below). */
+.leap-predict .mkt-question.vm-cardtitle {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+/* The counted views figure stands above its progress bar:
+   Wow row on a card, Wow hero on the hero and the opened
+   market, in seed-bright either way. */
+.leap-predict .mkt-counted-figure {
+  display: block;
+  color: var(--seed-bright);
+}
+.leap-predict .mkt-progress {
+  gap: 8px;
+}
+.leap-predict .mkt-progress-barwrap {
+  position: relative;
+  display: block;
+}
+.leap-predict .mkt-progress-barwrap .line-progress {
+  display: block;
+  width: 100%;
+}
+.leap-predict .mkt-pace-unit {
+  margin: 0;
+  color: var(--ink-quiet);
+}
+
+/* ---------- B2.2: the featured market in hero dress ---------- */
+
+.leap-predict .mkt-card.vm-hero {
+  background: linear-gradient(180deg, var(--tint-hero), var(--ground-soft));
+  border: none;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 32px 64px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+/* Exhibit A (Dec 6, 2026): on the opened market the
+   question stands ONCE, at reading size — never hero type
+   on a detail page. This rule carried 32px hero type
+   through the density pass's first build; the founder's
+   exhibit overrules it. */
+/* The founder's compression (Dec 7, 2026): the opened
+   question steps down one size, to the card title step;
+   the head line above it already names the two sides. */
+.leap-predict .mkt-detail .mkt-question {
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.3;
+}
+
+/* ---------- B2.3/B2.4: chips, filter head, sort row ---------- */
+
+.leap-predict .markets-block .tab.vm-chip {
+  background: var(--tint-chip);
+  border: none;
+  color: var(--ink-quiet);
+  min-height: 44px;
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  transition: background var(--dur-press) var(--ease-fade), color var(--dur-press) var(--ease-fade);
+}
+.leap-predict .markets-block .tab.vm-chip:hover {
+  color: var(--ink);
+}
+.leap-predict .markets-block .tab.vm-chip-on,
+.leap-predict .markets-block .tab.vm-chip.active {
+  background: var(--seed);
+  color: var(--seed-ink);
+}
+.leap-predict .markets-block .tab.vm-chip-on .chip-count,
+.leap-predict .markets-block .tab.vm-chip.active .chip-count {
+  color: var(--seed-ink);
+}
+.leap-predict .markets-block .chip-count {
+  color: var(--seed-bright);
+}
+.leap-predict .markets-block .tab.is-zero {
+  background: var(--tint-quiet);
+  color: var(--ink-faint);
+  cursor: default;
+  opacity: 0.65;
+}
+.leap-predict .markets-block .tab.is-zero .chip-count {
+  color: var(--ink-faint);
+}
+.leap-predict .markets-block .tab.is-zero:hover {
+  color: var(--ink-faint);
+}
+
+/* On the phone rails the chips stand 36px tall in a 44px
+   hit area: the row keeps its 44px height and each chip
+   centres inside it. */
+@media (max-width: 640px) {
+  .leap-predict .markets-block .controls .tab.vm-chip {
+    min-height: 44px;
+  }
+}
+
+.leap-predict .results-line.vm-small {
+  font-size: 13px;
+  color: var(--ink-quiet);
+}
+
+/* ---------- B2.5: entrances ---------- */
+
+.leap-predict .vm-rise-card {
+  animation: vm-rise var(--dur-card) var(--ease-out) backwards;
+}
+.leap-predict .mkt-rows.is-fading {
+  animation: vm-fade 180ms var(--ease-fade);
+}
+
+/* ---------- B3: the opened market ---------- */
+
+.leap-predict .predict-detail .mkt-card {
+  animation: vm-hero-in var(--dur-card) var(--ease-out) backwards;
+}
+
+/* The opened market's bar: 12px, ground-soft track, seed
+   fill, radius 999px; the pace marker a 4px ink tick with a
+   Micro label standing under it. */
+.leap-predict .predict-detail .mkt-progress .line-progress {
+  height: 12px;
+  background: var(--ground-soft);
+  border: none;
+  border-radius: 999px;
+}
+.leap-predict .predict-detail .line-progress-fill {
+  background: var(--seed);
+  box-shadow: none;
+}
+.leap-predict .predict-detail .mkt-progress-barwrap {
+  margin-bottom: 8px;
+}
+.leap-predict .predict-detail .pace-marker {
+  width: 4px;
+  margin-left: -2px;
+  background: var(--ink);
+  box-shadow: none;
+  border-radius: 999px;
+  top: -2px;
+  bottom: -2px;
+}
+.leap-predict .pace-marker-label {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+
+/* The trade panel stands on money ground. */
+.leap-predict .predict-trade.vm-money {
+  background: var(--tint-money);
+  border: none;
+  border-radius: 24px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.leap-predict .price-pair-line {
+  margin: 0;
+  color: var(--ink-quiet);
+}
+.leap-predict .trade-standing {
+  margin: 0;
+}
+.leap-predict .amount-dim {
+  color: var(--ink-quiet);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leap-predict .vm-rise-card,
+  .leap-predict .predict-detail .mkt-card,
+  .leap-predict .mkt-rows.is-fading {
+    animation: none;
+  }
+}
+
+/* ---------- Addendum B: trade buttons clear the bottom nav ----------
+   The fixed bottom tab bar stands 56px plus the safe area
+   tall (globals.css). The opened view carries its own
+   bottom room at phone width — the bar's full height plus
+   48px to spare — so the whole trade panel, its Buy buttons
+   included, can always scroll clear of the nav and rest
+   above it; the actions row also keeps a scroll margin so
+   the panel's own scroll-into-view (a side pick) lands the
+   buttons above the bar, never under it. */
+@media (max-width: 640px) {
+  .leap-predict .predict-detail {
+    padding-bottom: calc(56px + env(safe-area-inset-bottom) + 48px);
+  }
+  .leap-predict .predict-detail .predict-actions {
+    scroll-margin-bottom: calc(56px + env(safe-area-inset-bottom) + 24px);
+  }
+}
+@media (max-width: 640px) {
+}
+
+/* ============================================================
+   VISUAL REBUILD WAVE 2B (Dec 6, 2026) — the opened market's
+   settle block folds. Round report finding 21: the long
+   plain "How this settles" block stood forced open on the
+   market's own view and read as a wall of explanatory text.
+   The Small settle line under the question stays standing as
+   the rule's home; the long block now renders closed by
+   default as a quiet tint panel (.vm-quiet dress, radius
+   20px), its head one tappable summary row carrying its
+   standing title, opening on tap with the vm-fade / 320ms
+   settle (A7). Its words are unchanged inside, and the
+   crossed line paragraph — which teaches the same deadline
+   rule — folds into the same panel on this view. Board
+   cards keep the plain toggle they already had.
+   ============================================================ */
+
+.leap-predict .predict-detail .mkt-details.mkt-settle-fold {
+  margin: 16px 20px 0;
+  padding: 0;
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* The head row: one tappable row, a full 44px tap target,
+   naming what opens in the block's standing title. */
+.leap-predict .predict-detail .mkt-settle-fold > summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* The guide inside loses its own panel dress: the fold
+   panel is the panel, the words simply stand inside it. */
+.leap-predict .predict-detail .mkt-settle-fold .mkt-settle-guide {
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  margin-top: 0;
+  padding: 0 20px 16px;
+}
+
+/* The opening settle: the folded words fade in over the
+   card duration when the panel opens. */
+.leap-predict .predict-detail .mkt-settle-fold[open] .mkt-settle-guide {
+  animation: vm-fade var(--dur-card) var(--ease-fade);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leap-predict .predict-detail .mkt-settle-fold[open] .mkt-settle-guide {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   VISUAL REBUILD WAVE 2C (Dec 6, 2026) — Predict rebuilt
+   under the Tear Down Pass: the list as tickets, the opened
+   market composed once, the number law (Part 4), the slim
+   sticky head with a 52px search field, the instruction
+   card sets, and the Top Law's stack clearance. Appended
+   last so it wins over every earlier layer on this sheet.
+   ============================================================ */
+
+/* ---------- Named numbers: the label above every figure --- */
+
+.leap-predict .mkt-figure-label {
+  display: block;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  margin-bottom: 6px;
+}
+
+/* ---------- The race block (Part 4.1 / 4.2) ---------- */
+
+.leap-predict .mkt-countline {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.leap-predict .mkt-needed {
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+.leap-predict .mkt-barline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.leap-predict .mkt-barline-name {
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+.leap-predict .mkt-bar-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (min-width: 641px) {
+}
+.leap-predict .vm-instr-hide {
+  background: none;
+  border: none;
+  padding: 8px 2px;
+  min-height: 44px;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-quiet);
+  cursor: pointer;
+}
+.leap-predict .vm-instr-hide:hover {
+  color: var(--ink);
+}
+
+/* The collapsed set's door line, at the foot of the board:
+   one slim tappable line, a full 44px target. */
+.leap-predict .vm-instr-door {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 44px;
+  margin-top: 24px;
+  padding: 10px 2px;
+  background: none;
+  border: none;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--seed-bright);
+  cursor: pointer;
+  text-align: left;
+}
+
+/* ---------- The slim sticky head (Part 1.2, 6.1) ---------- */
+
+.leap-predict .predict-head {
+  position: static;
+  background: var(--ground);
+  padding: 12px 0 10px;
+  margin: 0;
+}
+
+.leap-predict .predict-head .controls {
+  margin: 0;
+}
+.leap-predict .predict-head .results-line {
+  margin: 10px 0 0;
+}
+
+/* ---------- The search field (Catch 2) ---------- */
+
+/* The wrapper carries the controls row's flex; the input
+   itself is fixed at 52px tall, one line, on recessed
+   ground, its icon standing inside at the left. The old
+   flex-basis fault (a 320px basis becoming the field's
+   height inside the phone's column controls) cannot
+   return: the input takes no flex at all. */
+.leap-predict .markets-block .controls .predict-search {
+  position: relative;
+  display: block;
+  flex: 1 1 320px;
+  max-width: 520px;
+  min-width: 0;
+}
+.leap-predict .predict-search-icon {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 18px;
+  height: 18px;
+  color: var(--ink-faint);
+  pointer-events: none;
+}
+.leap-predict .markets-block .controls .predict-search .search {
+  flex: none;
+  width: 100%;
+  height: 52px;
+  min-height: 52px;
+  max-height: 52px;
+  padding: 0 14px 0 42px;
+  font-size: 15px;
+  line-height: 52px;
+  background: var(--ground-soft);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  appearance: none;
+  -webkit-appearance: none;
+  box-sizing: border-box;
+}
+.leap-predict .markets-block .controls .predict-search .search:focus {
+  border-color: var(--seed);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.18);
+}
+@media (max-width: 640px) {
+  .leap-predict .markets-block .controls .predict-search {
+    flex: 1 1 100%;
+    max-width: none;
+    width: 100%;
+  }
+}
+
+/* ---------- The board's price name line (Part 4.1) ------- */
+
+.leap-predict .predict-price-now-line {
+  color: var(--ink-quiet);
+  margin: 18px 0 0;
+}
+
+/* ---------- Tickets (Part 1.2) ---------- */
+
+.leap-predict .mkt-row-link {
+  padding: 12px;
+}
+.leap-predict .tkt-top {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  width: 100%;
+}
+.leap-predict .tkt-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+/* Channel names take warm amber (Dec 7, 2026, the
+   founder's ruling): the name head line on the list
+   cards and the names on the counted rows read in a
+   warm amber yellow, proven readable against both card
+   tints, and yellow is reserved for channel names only
+   on these cards. Caps and size stand. */
+.leap-predict .tkt-names {
+  color: #fbbf24;
+}
+.leap-predict .tkt-q {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* The side picture: the video's own 16/9 shape at its
+   column width, filled edge to edge by cover (the well
+   law). The frame owns the shape; the img fills it whole,
+   so no dead space can stand inside the frame. */
+.leap-predict .tkt-thumb {
+  flex: 0 0 118px;
+  width: 118px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tint-quiet);
+}
+.leap-predict .tkt-thumb .mover-thumb {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+@media (max-width: 640px) {
+  .leap-predict .tkt-thumb {
+    flex-basis: 104px;
+    width: 104px;
+  }
+}
+.leap-predict .tkt-race {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 100%;
+  min-width: 0;
+}
+.leap-predict .tkt-countline {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.leap-predict .tkt-count {
+  display: flex;
+  flex-direction: column;
+}
+.leap-predict .tkt-count .mkt-figure-label {
+  margin-bottom: 2px;
+}
+.leap-predict .tkt-needed {
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  padding-bottom: 3px;
+}
+.leap-predict .tkt-barline {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+.leap-predict .tkt-barline-name {
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+.leap-predict .tkt-bar-pct {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.leap-predict .tkt-race .line-progress {
+  display: block;
+  width: 100%;
+  height: 6px;
+}
+.leap-predict .tkt-pace {
+  color: var(--ink-quiet);
+}
+
+/* ---------- The featured rail's peek (spec 5.6) ---------- */
+
+/* Supersedes the Wave 2B full width cell: at phone width a
+   cell now takes the rail's width less the gap and a 24px
+   peek, so the next card shows at rest and the peek itself
+   teaches the sideways ride. No hint line stands. */
+@media (max-width: 640px) {
+}
+
+/* ---------- The opened view (Part 1.3) ---------- */
+
+.leap-predict .predict-detail-channel {
+  color: var(--ink-quiet);
+  margin: 10px 0 12px;
+}
+.leap-predict .mkt-links-line {
+  padding-left: 20px;
+  padding-right: 20px;
+  margin: 14px 0 0;
+  color: var(--ink-quiet);
+}
+.leap-predict .mkt-links-line a {
+  color: var(--seed-bright);
+}
+.leap-predict .mkt-links-line .predict-linkbtn {
+  color: var(--seed-bright);
+}
+
+/* The folds below the trade panel: one column, 12px apart,
+   each header a 56px button with its name and its honest
+   summary line (Part 1 fold anatomy, Part 6.4). */
+.leap-predict .mkt-folds {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 16px 20px 20px;
+}
+.leap-predict .mkt-folds .mkt-settle-fold {
+  margin: 0;
+}
+.leap-predict .mkt-fold {
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.leap-predict .predict-detail .mkt-folds .mkt-settle-fold > summary,
+.leap-predict .mkt-fold > summary {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 20px;
+  cursor: pointer;
+}
+.leap-predict .fold-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.leap-predict .fold-head-line {
+  color: var(--ink-quiet);
+}
+.leap-predict .mkt-fold-body {
+  padding: 0 20px 16px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.leap-predict .mkt-fold-body p {
+  margin: 0 0 8px;
+}
+.leap-predict .mkt-fold-body p:last-child {
+  margin-bottom: 0;
+}
+.leap-predict .mkt-fold[open] .mkt-fold-body {
+  animation: vm-fade var(--dur-card) var(--ease-fade);
+}
+.leap-predict .mkt-fold-videos {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.leap-predict .mkt-fold-videos b {
+  color: var(--ink);
+}
+
+/* The trade panel on the opened view: PRICE NOW stands at
+   its head, and its Buy pair takes the primary dress —
+   56px on money ground (Part 6.4). */
+.leap-predict .predict-trade .price-now-label {
+  margin-bottom: 0;
+}
+.leap-predict .predict-detail .predict-actions .action {
+  min-height: 56px;
+}
+.leap-predict .trade-balance .mkt-figure-label,
+.leap-predict .trade-standing .mkt-figure-label {
+  margin-bottom: 4px;
+}
+.leap-predict .receive-label {
+  margin: 10px 0 0;
+}
+
+/* Fee area doors (free roam addendum): the market app and
+   Solscan doors at the trade panel's foot are tappable and
+   must read tappable — seed bright with an underline, a
+   real tap height — never the pale grey of a disabled
+   line. Non doors on the panel stay plain text. */
+.leap-predict .predict-trade .mkt-foot-links a {
+  color: var(--seed-bright);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  padding: 10px 0;
+  font-size: 13px;
+}
+
+/* ---------- Stack clearance (free roam addendum) -------- */
+
+/* Anchored and headed content on Predict clears the sticky
+   stack — the site header plus this page's own sticky head
+   — at its measured height. Measured on this wave's final
+   build (Dec 6, 2026): at 390px the predict head sticks at
+   top 110px and stands 296px tall, so the stack is 406px;
+   at 1280px it sticks at 118px and stands 281px tall, so
+   the stack is 399px. Each margin is its stack plus a 10px
+   breathing gap. The global sheet's smaller offsets are
+   superseded here for Predict only; the site wide rollout
+   is a later wave's work. The ticket rows and the family
+   card stand in the list since this wave's addendum: a
+   card top is a card top, whatever its dress. */
+.leap-predict .mkt-card,
+.leap-predict .markets-block,
+.leap-predict .section-title,
+.leap-predict .predict-detail,
+.leap-predict .family-group,
+.leap-predict .mkt-row,
+.leap-predict .family-card {
+  scroll-margin-top: 132px;
+}
+@media (max-width: 640px) {
+  .leap-predict .mkt-card,
+  .leap-predict .markets-block,
+  .leap-predict .section-title,
+  .leap-predict .predict-detail,
+  .leap-predict .family-group,
+  .leap-predict .mkt-row,
+  .leap-predict .family-card {
+    scroll-margin-top: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leap-predict .mkt-fold[open] .mkt-fold-body {
+    animation: none;
+  }
+}
+
+/* ============================================================
+   TOP PRIORITY FAULT FIX (Dec 6, 2026) — the connected trade
+   panel at phone width. The pair's one line labels (side,
+   amount and percent in a row) spilled outside their buttons
+   and collided in the middle, and the Yes button's full seed
+   fill flooded the panel. The buttons now stand on two
+   lines, and the pair's dress follows the pick: the
+   unselected side wears its quiet tint, the selected side
+   carries the full fill. The panel ground stays money tint.
+   ============================================================ */
+
+.leap-predict .predict-actions .action.trade-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  min-height: 54px;
+  padding: 6px 10px;
+}
+.leap-predict .trade-action-side {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+.leap-predict .trade-action-amount {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.15;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+/* The pair's dress: quiet tints by default, the picked side
+   in full fill. Neither button wears the full seed fill
+   before a side is picked, so the panel can never read
+   flooded; the emerald flood itself stays licensed for a
+   completed trade only (A7), and it is not a button dress. */
+.leap-predict .predict-actions .action.yes.trade-action {
+  background: rgba(16, 185, 129, 0.14);
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  color: var(--seed-bright);
+}
+.leap-predict .predict-actions .action.yes.trade-action.picked {
+  background: var(--seed);
+  border-color: var(--seed);
+  color: var(--seed-ink);
+}
+.leap-predict .predict-actions .action.no.trade-action.picked {
+  background: #f87171;
+  border-color: #f87171;
+  color: #2a0a0a;
+}
+
+/* The opened view's PRICE NOW pair line: the two percents
+   standing named at the panel head, in the pair's own
+   colours, after the buttons gave up their percents. */
+.leap-predict .price-now-pair {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ============================================================
+   Wave 2C logic addendum (Dec 6, 2026): the filter stack's
+   group labels, the empty result's road out, and the crossed
+   market's state sentence. The chip group label is a Micro
+   standing at its row's head — every control group in the
+   sticky head names itself (the filter lessons: no unlabelled
+   groups, search at the head of the one filter home). The
+   label is furniture, never a control: quiet ink, no box.
+   ============================================================ */
+.predict-head .chip-group-label {
+  align-self: center;
+  color: var(--ink-quiet);
+  margin-right: 2px;
+  white-space: nowrap;
+}
+.predict-head .empty-clear {
+  margin-top: 12px;
+  min-height: 48px;
+}
+.predict-trade .trade-crossed {
+  color: var(--ink-soft);
+  margin-top: 8px;
+}
+
+/* ============================================================
+   VISUAL REBUILD WAVE 2D (Dec 6, 2026) — the founder's filter
+   ruling (findings 53–55) and his Balance Law (finding 58).
+   One filter button in a slim sticky head; the sheet over
+   the results; the race card rebuilt as a compact, number
+   led ticket with modest thumbs. Appended last so it wins
+   over every earlier layer on this sheet.
+   ============================================================ */
+
+/* ---------- The slim head: one row, and only it sticks --- */
+
+.leap-predict .predict-head {
+  padding: 10px 0 8px;
+}
+.leap-predict .predict-head .controls.predict-head-row {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+}
+.leap-predict .predict-head-row .predict-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+@media (max-width: 640px) {
+  .leap-predict .markets-block .controls.predict-head-row {
+    flex-direction: row;
+    align-items: center;
+  }
+  .leap-predict .markets-block .controls .predict-search {
+    flex: 1 1 auto;
+    width: auto;
+  }
+}
+
+/* The results line stands on the surface under the head —
+   it is not part of the sticky head any more. */
+.leap-predict .markets-block .results-line {
+  margin: 10px 0 0;
+}
+
+/* ---------- The one filter button ---------- */
+
+.leap-predict .filter-btn {
+  flex: 0 0 auto;
+  height: 52px;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--tint-chip);
+  border: none;
+  border-radius: 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.leap-predict .filter-btn:hover {
+  color: var(--seed-bright);
+}
+.leap-predict .filter-btn-mark {
+  width: 20px;
+  height: 20px;
+  flex: none;
+}
+.leap-predict .filter-btn-mark circle {
+  fill: var(--ground-soft);
+}
+.leap-predict .filter-btn-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- The filter sheet, over the results ---------- */
+
+.leap-predict .filter-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 8, 6, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: vm-fade 180ms var(--ease-fade);
+}
+.leap-predict .filter-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--tint-card);
+  border-radius: 24px 24px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 -18px 48px rgba(0, 0, 0, 0.55);
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 641px) {
+  .leap-predict .filter-sheet-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+  .leap-predict .filter-sheet {
+    border-radius: 24px;
+  }
+}
+.leap-predict .filter-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.leap-predict .filter-sheet-close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 999px;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.leap-predict .filter-sheet-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.leap-predict .filter-group-label {
+  color: var(--ink-quiet);
+  margin: 0 0 8px;
+}
+.leap-predict .filter-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.leap-predict .filter-sheet .tab.vm-chip {
+  background: var(--tint-chip);
+  border: none;
+  color: var(--ink-quiet);
+  min-height: 44px;
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+  transition: background var(--dur-press) var(--ease-fade), color var(--dur-press) var(--ease-fade);
+}
+.leap-predict .filter-sheet .tab.vm-chip:hover {
+  color: var(--ink);
+}
+.leap-predict .filter-sheet .tab.vm-chip-on,
+.leap-predict .filter-sheet .tab.vm-chip.active {
+  background: var(--seed);
+  color: var(--seed-ink);
+}
+.leap-predict .filter-sheet .tab.vm-chip-on .chip-count,
+.leap-predict .filter-sheet .tab.vm-chip.active .chip-count {
+  color: var(--seed-ink);
+}
+.leap-predict .filter-sheet .chip-count {
+  color: var(--seed-bright);
+}
+.leap-predict .filter-sheet .tab.is-zero {
+  background: var(--tint-quiet);
+  color: var(--ink-faint);
+  cursor: default;
+  opacity: 0.65;
+}
+.leap-predict .filter-sheet .tab.is-zero .chip-count {
+  color: var(--ink-faint);
+}
+.leap-predict .filter-sheet-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 4px;
+}
+.leap-predict .filter-clear {
+  flex: 0 0 auto;
+  min-height: 56px;
+  padding: 0 18px;
+  background: none;
+  border: none;
+  color: var(--seed-bright);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.leap-predict .filter-apply {
+  flex: 1 1 auto;
+  min-height: 56px;
+  background: var(--seed);
+  border: none;
+  border-radius: 14px;
+  color: var(--seed-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- The race ticket (finding 55, Balance Law) ---- */
+
+.leap-predict .race-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+}
+.leap-predict .race-side {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  min-width: 0;
+}
+/* The side thumb: a supporting picture at a fixed modest
+   size in its true 16/9 shape — the numbers lead the card,
+   the picture never takes it over (Balance Law). */
+.leap-predict .race-thumb {
+  flex: 0 0 56px;
+  width: 56px;
+  aspect-ratio: 16 / 9;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--tint-quiet);
+}
+.leap-predict .race-thumb .mover-thumb {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+.leap-predict .race-side-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.leap-predict .race-side-name {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fbbf24;
+}
+.leap-predict .race-side-figs {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  line-height: 1.3;
+}
+.leap-predict .race-side-figs b {
+  color: var(--text);
+}
+.leap-predict .race-side-figs b.race-gain {
+  color: var(--seed-bright);
+}
+/* The gain bar: side A's share of the combined gain in
+   seed, side B's remainder in the No family's tint — the
+   race read as one slim line, earning its place inside the
+   compact height. */
+.leap-predict .race-bar {
+  display: block;
+  width: 100%;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(248, 113, 113, 0.35);
+  overflow: hidden;
+}
+.leap-predict .race-bar-a {
+  display: block;
+  height: 100%;
+  background: var(--seed);
+  border-radius: 999px;
+}
+.leap-predict .race-leader {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--seed-bright);
+}
+.leap-predict .mkt-row.race-ticket .mkt-row-link {
+  gap: 8px;
+}
+
+/* ---------- Stack clearance for the slim head ---------- */
+
+/* Supersedes the Wave 2C stack margins on Predict: the
+   sticky stack is now the site head plus the slim head
+   only. Values are set from this wave's measurements (see
+   the w2d audit folder) plus a breathing gap. */
+.leap-predict .mkt-card,
+.leap-predict .markets-block,
+.leap-predict .section-title,
+.leap-predict .predict-detail,
+.leap-predict .family-group,
+.leap-predict .mkt-row,
+.leap-predict .family-card {
+  scroll-margin-top: 132px;
+}
+@media (max-width: 640px) {
+  .leap-predict .mkt-card,
+  .leap-predict .markets-block,
+  .leap-predict .section-title,
+  .leap-predict .predict-detail,
+  .leap-predict .family-group,
+  .leap-predict .mkt-row,
+  .leap-predict .family-card {
+    scroll-margin-top: 132px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leap-predict .filter-sheet-backdrop {
+    animation: none;
+  }
+}
+/* The race thumb's initials fallback at its modest size:
+   the shared fallback art stands at 46px for big frames;
+   inside the 56px race thumb it takes the thumb's own
+   scale so the initials stand whole, never cropped. */
+.leap-predict .race-thumb .mover-thumb-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 0.5px;
+}
+
+/* ============================================================
+   DENSITY PASS (Dec 6, 2026) — Predict list + opened market.
+   The featured dress, the sticky head and the grouping strips
+   died above in this same wave (their rules are deleted, not
+   overridden). What stands here is only the new furniture
+   this pass adds: the on-card Same video pill, the slim
+   instruction fold, the opened market's facts block and slim
+   related rows, and the faucet note's two line budget.
+   ============================================================ */
+
+/* The intro prose keeps two lines of room, no more. */
+.leap-predict .section-sub {
+  margin-bottom: 12px;
+}
+
+/* ---------- The on-card overlap pill (ruling 4) ----------
+   The family grouping strip that stood between cards dies;
+   a market that shares its video or group with another
+   carries this small pill on its own face instead, in the
+   homepage Spotlight pill's grammar: seed ground, dark
+   text, pill radius. */
+.leap-predict .mkt-same-pill {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  background: var(--seed);
+  color: var(--seed-ink);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+/* ---------- The slim instruction fold (ruling 6) ----------
+   The first visit teaching folds into one in-flow bar: a
+   44px summary line closed, the three steps as compact
+   lines inside. Guidance kept, wall gone. */
+.leap-predict .vm-instr-fold {
+  margin: 16px 0 0;
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35);
+}
+.leap-predict .vm-instr-summary {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  padding: 10px 16px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+.leap-predict .vm-instr-fold-body {
+  padding: 0 16px 12px;
+}
+.leap-predict .vm-instr-line {
+  margin: 0 0 6px;
+  color: var(--ink-quiet);
+}
+.leap-predict .vm-instr-line b {
+  color: var(--ink);
+}
+
+/* ---------- The faucet slot budget (ruling 6) ---------- */
+
+.leap-predict .predict-faucet-slot {
+  padding: 12px;
+  gap: 6px;
+}
+.leap-predict .tester-note {
+  /* Rebuild Wave 1 (Dec 6, 2026): the clamp cut this honesty
+     note mid word on the founder's phone ("without th...").
+     The note now stands whole, however many lines it takes. */
+}
+
+/* ---------- The opened market (ruling 5) ---------- */
+
+/* The picture stands below the trade panel with one block
+   of air above it, at its ruled full width and 16/9. */
+.leap-predict .mkt-detail .mkt-media {
+  margin-top: 16px;
+}
+
+/* One compact facts set under the picture: tight lines,
+   doors in seed bright. */
+.leap-predict .mkt-facts {
+  padding: 12px 20px 0;
+  color: var(--ink-quiet);
+}
+/* The share row under the trade panel (Dec 7, 2026, item
+   14): the Share this market control wears a real button
+   body in the site's chip grammar, and the Copy market
+   link rides beside it. */
+.leap-predict .mkt-share-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 14px 20px 4px;
+}
+
+.leap-predict .mkt-share-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--tint-chip);
+  border: 1px solid var(--line);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.leap-predict .mkt-settle-guide .mkt-facts {
+  padding: 0;
+  margin-top: 10px;
+}
+.leap-predict .mkt-facts-line {
+  margin: 0 0 4px;
+  line-height: 1.45;
+}
+.leap-predict .mkt-facts-line:last-child {
+  margin-bottom: 0;
+}
+.leap-predict .mkt-facts a,
+.leap-predict .mkt-facts .predict-linkbtn {
+  color: var(--seed-bright);
+}
+
+/* The trade panel's short fee line and one line receive. */
+.leap-predict .predict-trade .fee-line {
+  margin: 8px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+.leap-predict .predict-trade .receive-line {
+  margin: 8px 0 0;
+}
+
+/* The trade block tightens (Dec 7, 2026, the founder's
+   compression and his line that the buy and sell things
+   must not be too long): the amount group sits tight as
+   one group, the field at a normal input height, the
+   buttons at a firm compact height with their two lines
+   kept, and no dead air between the parts — the whole
+   block, amount label to fee line, completes well inside
+   one phone screen. */
+.leap-predict .predict-trade .field {
+  margin-bottom: 5px;
+}
+.leap-predict .predict-trade .preset-row {
+  margin: 6px 0 8px;
+}
+.leap-predict .predict-trade .preset {
+  padding: 6px 12px;
+}
+.leap-predict .predict-trade .amount {
+  height: 46px;
+  font-size: 17px;
+  padding: 10px 13px;
+}
+.leap-predict .predict-trade .predict-actions {
+  margin-top: 10px;
+}
+
+/* Related markets as slim rows: names over one question
+   line, the whole row a door, never a second ticket. */
+.leap-predict .mkt-related-row {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  background: var(--tint-card);
+  border-radius: 16px;
+  text-decoration: none;
+  color: inherit;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.leap-predict .mkt-related-names {
+  color: var(--ink-quiet);
+}
+.leap-predict .mkt-related-q {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ============================================================
+   REBUILD WAVE 1 · THE SEARCH PLACEHOLDER (Dec 6, 2026): the
+   placeholder never cuts mid word at phone width — its words
+   are shorter and its size steps down inside the field the
+   head row actually gives it.
+   ============================================================ */
+.leap-predict .markets-block .controls .predict-search .search::placeholder {
+  font-size: 13.5px;
+  letter-spacing: 0;
+}
+
+/* ============================================================
+   REBUILD WAVE 2 (Dec 6, 2026) — the founder's phone walk of
+   the wave 1 build: alternating card grounds, the word
+   diet's plain family line and Reached marker, the basket
+   strip scrolling whole, and the opened market compacted
+   toward two screens with tighter related rows.
+   ============================================================ */
+
+/* Alternating card grounds (item 8): A, B, A, B down the
+   Predict list. Predict wave (Dec 7, 2026): the founder
+   found the wave 2 pair too subtle to read, and crowned the
+   stronger pair from the card previews — A #16241f, the
+   house tint hero, then B #0d1218, a deep blue black, no two
+   neighbours sharing a colour and the difference readable
+   at a glance. */
+.leap-predict .mkt-row.alt-a {
+  background: #16241f;
+}
+.leap-predict .mkt-row.alt-b {
+  background: #0d1218;
+}
+
+/* The family line as plain text (item 2): the Same group /
+   Same video pill dress dies; the words stand as one small
+   quiet line. */
+.leap-predict .mkt-same-line {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-quiet);
+}
+
+/* The Reached marker (item 3): a crossed market's one small
+   state line on its list card. */
+.leap-predict .mkt-reached {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--seed-bright);
+}
+
+/* The compact card's percent rides the count line's right
+   end now that the barline name is gone (item 2). */
+.leap-predict .tkt-countline .tkt-bar-pct {
+  margin-left: auto;
+  padding-bottom: 3px;
+  font-size: 15px;
+}
+
+/* The basket strip on the opened market (item 4): every
+   video in the basket is reachable by a sideways scroll
+   inside one compact strip, instead of three fixed cells
+   with the rest unreachable. */
+.leap-predict .mkt-media.basket-scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+.leap-predict .mkt-media.basket-scroll::-webkit-scrollbar {
+  display: none;
+}
+.leap-predict .mkt-media.basket-scroll .mkt-media-cell {
+  flex: 0 0 148px;
+}
+
+/* Opened market compaction (item 7): the media under the
+   trade panel rounds all its corners and takes a banner
+   crop, the folds and facts tighten, and the trade panel's
+   own padding trims. */
+.leap-predict .mkt-detail .mkt-media {
+  border-radius: 16px;
+}
+.leap-predict .mkt-detail .mkt-media .mover-frame {
+  aspect-ratio: 2 / 1;
+}
+.leap-predict .mkt-detail .mkt-media.basket-scroll .mover-frame {
+  aspect-ratio: 16 / 9;
+}
+.leap-predict .mkt-folds {
+  gap: 8px;
+  margin: 10px 16px 14px;
+}
+.leap-predict .mkt-facts {
+  padding: 10px 16px 0;
+}
+.leap-predict .predict-trade {
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.leap-predict .mkt-fold-videos-head {
+  margin: 12px 0 6px;
+  color: var(--ink-quiet);
+}
+
+/* Related markets (item 7): compact one line rows, names
+   then the question on a single truncating line, stacked
+   tight — at least five visible without a long scroll. */
+.leap-predict .predict-related {
+  margin-top: 16px;
+}
+.leap-predict .predict-related .mkt-rows {
+  gap: 6px;
+  margin-top: 8px;
+}
+.leap-predict .mkt-related-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+}
+.leap-predict .mkt-related-names {
+  flex: none;
+}
+.leap-predict .mkt-related-q {
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+/* ============================================================
+   INDEX WAVE · TASK 3, 4 (Dec 6, 2026): the opened market's
+   stat tiles and the basket strip's chevrons. Every tile
+   wears the founder's anatomy: the label on top, a hairline
+   margin line under the label, the value under the line.
+   ============================================================ */
+
+/* The founder's compression (Dec 7, 2026): the four tiles
+   stand in ONE row, the coin page's standing treatment,
+   the holdings tile widest so its one line fits.
+   THE LANE CURE (Dec 7, 2026, the founder's phone
+   screenshot): the fractional columns starved the first
+   three tiles at phone width — the PRICE NOW label and
+   value wrapped line by line, STATUS and USDC collided,
+   and the row stretched hundreds of pixels tall. The
+   four stats now sit on one compact lane: the first
+   three columns size to their content, the holdings
+   column takes what is left and ellipsizes under real
+   pressure, every label and value reads on one line,
+   and the whole strip stands about fifty pixels tall. */
+.leap-predict .trade-tiles {
+  display: grid;
+  grid-template-columns: auto auto auto 1fr;
+  gap: 4px;
+  margin: 2px 0 4px;
+}
+.leap-predict .trade-tile {
+  background: var(--tint-stat, rgba(16, 185, 129, 0.06));
+  border-radius: 10px;
+  padding: 6px 7px 7px;
+  min-width: 0;
+}
+.leap-predict .trade-tile .tt-k {
+  display: block;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  padding-bottom: 4px;
+  border-bottom: 1px solid rgba(143, 168, 155, 0.22);
+  white-space: nowrap;
+}
+.leap-predict .trade-tile .tt-v {
+  display: block;
+  margin-top: 5px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.3;
+  white-space: nowrap;
+}
+/* The holdings value reads on one line in compact form. */
+.leap-predict .trade-tile .tt-v.hold {
+  font-size: 9.5px;
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* The basket strip's chevrons: small round buttons floating
+   on the strip's edges; a chevron fades out at its end. */
+.leap-predict .mkt-basket-wrap {
+  position: relative;
+}
+.leap-predict .mkt-chev {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(4, 21, 13, 0.72);
+  color: #e8f0eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  z-index: 3;
+  transition: opacity 0.25s ease;
+}
+.leap-predict .mkt-chev.left { left: 6px; }
+.leap-predict .mkt-chev.right { right: 6px; }
+.leap-predict .mkt-chev.is-off {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================================
+   PREDICT WAVE (Dec 7, 2026) — the founder's crowns of Dec 6,
+   built as one wave: the button process head (the faucet's
+   paragraph dies, its teaching moves into the card the one
+   button opens), the avatar badge in arrangement B with the
+   white glow on every Predict thumbnail, and the white line
+   play mark on Predict surfaces only. The alternating card
+   tints stand in the Wave 2 section above, recrowned to the
+   stronger pair.
+   ============================================================ */
+
+/* ---------- The button process head ---------- */
+
+/* The faucet slot loses its panel dress: what stands at the
+   head is the title lines and ONE button on the page's own
+   ground, exactly as the crowned head preview drew it. */
+.leap-predict .predict-faucet-slot {
+  background: transparent;
+  border: none;
+  padding: 0;
+  align-items: stretch;
+}
+.leap-predict .predict-faucet-slot .predict-faucet {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* ---------- The claim card ---------- */
+
+/* One card over the page, centred, on the money tint the
+   crowned head preview drew; states change inside it, never
+   a walk through screens. */
+.leap-predict .claim-card-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  background: rgba(0, 0, 0, 0.62);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.leap-predict .claim-card {
+  background: var(--tint-money);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 24px 60px rgba(0, 0, 0, 0.55);
+  width: 100%;
+  max-width: 358px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.leap-predict .claim-card-check {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 12px;
+}
+.leap-predict .claim-card-title {
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text);
+  margin: 0 0 10px;
+}
+.leap-predict .claim-card-line {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--muted);
+  margin: 0 0 6px;
+}
+.leap-predict .claim-card-line strong {
+  color: var(--seed-bright);
+  font-weight: 700;
+}
+.leap-predict .claim-card-line a {
+  color: var(--seed-bright);
+  font-weight: 600;
+}
+.leap-predict .claim-card-confirm {
+  width: 100%;
+  margin-top: 14px;
+}
+.leap-predict .claim-card-quiet {
+  align-self: center;
+  margin-top: 12px;
+  background: none;
+  border: none;
+  padding: 4px 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--muted);
+  cursor: pointer;
+}
+.leap-predict .claim-card-quiet:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+
+/* ---------- The avatar badge, arrangement B ---------- */
+
+/* The badge disc: centred exactly on its thumbnail's bottom
+   left corner by the translate, ringed in clean white at
+   3px with a soft white halo, the ring and halo carried by
+   the avatar's own border and shadow so the face itself is
+   the disc. The small size (the race lanes) scales the ring
+   and halo down with the disc. */
+.leap-predict .thumb-badge {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  transform: translate(-50%, 50%);
+  border-radius: 999px;
+  pointer-events: none;
+  z-index: 3;
+  display: block;
+}
+.leap-predict .thumb-badge .row-avatar,
+.leap-predict .thumb-badge .avatar-fallback {
+  border: 3px solid #fff;
+  box-sizing: border-box;
+  box-shadow:
+    0 0 16px 6px rgba(255, 255, 255, 0.38),
+    0 2px 8px rgba(0, 0, 0, 0.45);
+}
+.leap-predict .thumb-badge.sm .row-avatar,
+.leap-predict .thumb-badge.sm .avatar-fallback {
+  border-width: 2px;
+  box-shadow:
+    0 0 10px 4px rgba(255, 255, 255, 0.38),
+    0 2px 6px rgba(0, 0, 0, 0.45);
+}
+/* The versus end badge (the founder's correction, Dec 7,
+   2026): the second lane's badge mirrors the first, centred
+   on its thumbnail's bottom RIGHT corner, so the two badges
+   bookend the band. Centred on the second lane's bottom
+   left corner it sat in the band's middle, crowded under
+   the VS disc; the founder's words on his own phone shot of
+   the opened W2 market: "Should have been on the right side
+   why center?" */
+.leap-predict .thumb-badge.end {
+  left: auto;
+  right: 0;
+  transform: translate(50%, 50%);
+}
+
+/* The ticket thumb wrap: the badge hangs half below the
+   frame, so the wrap reserves that half underneath, inside
+   the card, before the progress block. */
+.leap-predict .tkt-thumb-wrap {
+  position: relative;
+  flex: 0 0 118px;
+  width: 118px;
+  padding-bottom: 22px;
+  display: block;
+}
+.leap-predict .tkt-thumb-wrap .tkt-thumb {
+  flex: none;
+  width: 100%;
+  display: block;
+}
+.leap-predict .tkt-thumb-wrap .thumb-badge {
+  bottom: 22px;
+}
+@media (max-width: 640px) {
+  .leap-predict .tkt-thumb-wrap {
+    flex-basis: 104px;
+    width: 104px;
+  }
+}
+
+/* The race lane wrap: the same reserve at lane scale. On a
+   list card the lane thumb starts one card padding (12px)
+   from the card's edge, exactly the small badge's radius, so
+   the badge would sit flush on the card's rounded corner and
+   be bitten by the card's clip; the lane insets by the
+   badge's radius, the move preview v3 drew, so the badge
+   stands whole inside the card. The opened view's lanes
+   already stand 20px in, so the inset applies to list cards
+   only. */
+.leap-predict .race-thumb-wrap {
+  position: relative;
+  flex: 0 0 56px;
+  width: 56px;
+  padding-bottom: 14px;
+  display: block;
+}
+.leap-predict .mkt-row .race-thumb-wrap {
+  margin-left: 12px;
+}
+.leap-predict .race-thumb-wrap .race-thumb {
+  flex: none;
+  width: 100%;
+  display: block;
+}
+.leap-predict .race-thumb-wrap .thumb-badge {
+  bottom: 14px;
+}
+
+/* The media wrap: the opened market's picture band clips
+   its own children, so the badge stands in this unclipped
+   wrap at the band's corner, with air reserved under it
+   before the facts. */
+.leap-predict .mkt-media-wrap {
+  position: relative;
+  margin-bottom: 22px;
+}
+.leap-predict .mkt-detail .mkt-media-wrap {
+  /* The side insets align the picture with the card's own
+     20px text column and give the badge its radius of room:
+     the band ran edge to edge before this wave, and a badge
+     centred on its corner would have hung past the card and
+     off the phone's edge. */
+  margin: 16px 20px 24px;
+}
+.leap-predict .mkt-detail .mkt-media-wrap .mkt-media {
+  margin-top: 0;
+}
+
+/* The basket strip: cells anchor their own badges, and the
+   strip carries padding on the left and under the frames so
+   a badge centred on a cell's corner stands inside the
+   scroll box instead of being clipped by it. */
+.leap-predict .mkt-media-cell {
+  position: relative;
+}
+.leap-predict .mkt-media.basket-scroll {
+  padding: 0 24px 26px;
+}
+
+/* ---------- The basket head line ---------- */
+
+/* The lead face and its +N disc at the left of the names
+   line, as drawn in preview v1: the disc rides the avatar's
+   right edge on the card's own chip ground. */
+.leap-predict .tkt-names-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.leap-predict .tkt-lead {
+  position: relative;
+  flex: none;
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.leap-predict .tkt-plus {
+  position: absolute;
+  left: 15px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: var(--tint-money);
+  border: 2px solid var(--tint-card);
+  color: var(--text);
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.leap-predict .tkt-names-row .tkt-names {
+  margin-left: 12px;
+  min-width: 0;
+}
+
+/* ---------- The white line play mark ---------- */
+
+/* Predict surfaces only (this sheet loads on no other page,
+   and the line variant renders only where a caller asks for
+   it): no fill, a thin white outline circle, the picture
+   showing through. The Index rows and the homepage hero
+   keep their crowned solid mark. */
+.leap-predict .watch-mark.line {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 2px solid #fff;
+  box-shadow: none;
+}
+.leap-predict .race-thumb .watch-mark.line {
+  width: 22px;
+  height: 22px;
+  border-width: 1.6px;
+}
+
+/* Related rows carry their channel (Dec 7, 2026, item 15):
+   the avatar stands at the row's left in the white glow
+   ring, seated inside its own box so the badge's corner
+   transform does not pull it out of the row, and the names
+   take the warm yellow of the channel name family. */
+.leap-predict .mkt-related-avatar {
+  position: relative;
+  flex: none;
+  width: 34px;
+  height: 34px;
+}
+
+.leap-predict .mkt-related-avatar .thumb-badge {
+  left: 0;
+  bottom: 0;
+  transform: none;
+}
+
+.leap-predict .mkt-related-names {
+  color: #fbbf24;
 }

@@ -62,7 +62,7 @@ export default function CurveChart({ realSol = 0, price = 0, markerText = "Curre
       viewBox={`0 0 ${width} ${height}`}
       width="100%"
       role="img"
-      aria-label="Bonding curve price chart"
+      aria-label="Bonding curve: the price climbs as SOL collects in the curve"
     >
       <defs>
         <linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1">
@@ -78,7 +78,7 @@ export default function CurveChart({ realSol = 0, price = 0, markerText = "Curre
           x2={padL + innerW}
           y1={padT + innerH * f}
           y2={padT + innerH * f}
-          stroke="#1e293b"
+          stroke="rgba(16, 90, 70, 0.35)"
           strokeWidth="1"
           strokeDasharray="3 5"
         />
@@ -109,7 +109,7 @@ export default function CurveChart({ realSol = 0, price = 0, markerText = "Curre
       <text
         x={markerLabelX}
         y={Math.max(my - 12, 14)}
-        fill="#e8eef4"
+        fill="#f2f6f3"
         fontSize="13"
         fontWeight="700"
         textAnchor={markerAnchor}
@@ -117,19 +117,19 @@ export default function CurveChart({ realSol = 0, price = 0, markerText = "Curre
         {markerText} · {priceNowPerMillion.toFixed(4)} SOL per 1M tokens
       </text>
 
-      <text x={padL} y={height - 8} fill="#5b6b7f" fontSize="12">
+      <text x={padL} y={height - 8} fill="#94a89b" fontSize="12">
         0 SOL collected
       </text>
       <text
         x={padL + innerW}
         y={height - 8}
-        fill="#5b6b7f"
+        fill="#94a89b"
         fontSize="12"
         textAnchor="end"
       >
-        85 SOL · Graduation
+        85 SOL · Grows up
       </text>
-      <text x={padL} y={16} fill="#5b6b7f" fontSize="12">
+      <text x={padL} y={16} fill="#94a89b" fontSize="12">
         Price climbs as SOL collects in the curve
       </text>
     </svg>

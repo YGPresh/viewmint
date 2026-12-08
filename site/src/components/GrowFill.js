@@ -19,6 +19,16 @@ export default function GrowFill({ pct, className = "" }) {
     }
     const el = ref.current;
     if (!el) return undefined;
+    // The observer watches the fill itself (Dec 5, 2026,
+    // visual upgrade round): at rest the fill is 0 wide, and
+    // a zero area target with a 0.3 threshold never fired on
+    // the founder's phone, so whole families of bars stood
+    // as empty tracks, the format page's Moving now bars
+    // among them, every bar the same sliver whatever its
+    // number said. The threshold is now any touch of the
+    // viewport, and a plain timer stands behind the observer
+    // so a bar reaches its true width even where the
+    // observer never speaks.
     const io = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting)) {
@@ -26,10 +36,14 @@ export default function GrowFill({ pct, className = "" }) {
           io.disconnect();
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0 }
     );
     io.observe(el);
-    return () => io.disconnect();
+    const t = setTimeout(() => setOn(true), 1400);
+    return () => {
+      io.disconnect();
+      clearTimeout(t);
+    };
   }, []);
 
   return (

@@ -31,10 +31,14 @@ EXCLUDE_IDS = {
     "UC1LFwBRy9-ENQ5I20vxw08g",
     "UC-93l1ug0guTtZh0S7F7K6Q",
     "UCEHYEnOkKZJgxcGhPQvFF_Q",
+    # Magicimals, removed from the board 2026-12-05 by the founder's
+    # ruling: made for kids content, excluded by the category law.
+    "UCoytcz-q2FUpXSi-qjX8WHg",
 }
 EXCLUDE_NAMES = {
     "culture covered", "rare car storys", "mma connect",
     "robbers iq", "spacedust", "insane curiosity",
+    "magicimals",
 }
 
 SEEDS = [

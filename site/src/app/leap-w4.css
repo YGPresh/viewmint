@@ -1,0 +1,1119 @@
+/* ============================================================
+   VISUAL REBUILD WAVE 4 · CHANNEL, FORMAT, FORMATS EXPLORER
+   (Dec 6, 2026)
+   The design system sheet's tokens only: six tints, the type
+   scale as .vm-* utilities, radii 24/20/16/14/999, the rhythm
+   4/8/12/16/24/32/48. No panel here carries a border; panels
+   are tint, radius and the sheet's shadows. Figures and their
+   units are one unbreakable piece (.w4-nowrap, spec 5.8).
+   ============================================================ */
+
+.w4 .w4-nowrap { white-space: nowrap; }
+.w4 .w4-fig-label { color: var(--ink-quiet); }
+.w4 .w4-notcounted {
+  font-size: 15px;
+  color: var(--ink-quiet);
+}
+.w4 .w4-note {
+  color: var(--ink-quiet);
+  margin: 12px 0 0;
+}
+.w4 .w4-panel {
+  padding: 20px;
+  margin-top: 16px;
+}
+.w4 section.w4-panel > h2:first-child { margin-top: 0; }
+
+/* ---------- Folds (spec Part 1, the CoinFold pattern) ------ */
+
+.w4 .w4-fold {
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  margin-top: 12px;
+}
+.w4 .w4-fold-head {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.w4 .w4-fold-head::-webkit-details-marker { display: none; }
+.w4 .w4-fold-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w4 .w4-fold-name { color: var(--ink); }
+.w4 .w4-fold-summary { color: var(--ink-quiet); }
+.w4 .w4-fold-chevron {
+  flex: none;
+  color: var(--ink-quiet);
+  display: inline-flex;
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.w4 .w4-fold[open ] .w4-fold-chevron { transform: rotate(180deg); }
+.w4 .w4-fold-chevron.open { transform: rotate(180deg); }
+.w4 .w4-fold-body {
+  padding: 0 20px 16px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.w4 .w4-fold-body p { margin: 0 0 8px; }
+.w4 .w4-fold-body p:last-child { margin-bottom: 0; }
+.w4 .w4-fold[open ] .w4-fold-body {
+  animation: vm-fade 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.w4 .w4-fold-rows { display: flex; flex-direction: column; }
+.w4 .w4-fold-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 7px 0;
+}
+.w4 .w4-fold-row span { color: var(--ink-quiet); flex: 0 1 auto; }
+.w4 .w4-fold-row b {
+  color: var(--ink);
+  font-weight: 600;
+  text-align: right;
+  flex: 1 1 auto;
+}
+
+/* ---------- Shared panels + slim rows (spec 4.2, 4.3) ----- */
+
+.w4 .w4-shared {
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  padding: 8px 12px;
+}
+.w4 .w4-shared-fold {
+  background: transparent;
+  padding: 0;
+}
+
+/* ---------- Window / sort switch chips -------------------- */
+
+.w4 .w4-switch {
+  display: inline-flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.w4 .w4-switch-chip {
+  min-height: 36px;
+  padding: 6px 14px;
+  background: var(--tint-chip);
+  border: none;
+  border-radius: 999px;
+  color: var(--ink-quiet);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.w4 .w4-switch-chip.on {
+  background: var(--seed);
+  color: var(--seed-ink);
+}
+
+/* ---------- Channel hero + stat band ---------------------- */
+
+.w4 .w4-hero {
+  padding: 20px;
+  margin-top: 10px;
+}
+.w4 .w4-hero-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.w4 .w4-hero-main { flex: 1 1 auto; min-width: 0; }
+.w4 .w4-hero-name { margin: 0; overflow-wrap: break-word; }
+.w4 .w4-hero-fresh .fresh-line { margin: 10px 0 0; }
+.w4 .w4-hero-star { flex: none; }
+.w4 .w4-hero-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.w4 .w4-statband {
+  background: var(--tint-stat);
+  border-radius: 24px;
+  margin-top: 16px;
+  padding: 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+.w4 .w4-band-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.w4 .w4-band-figure {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.w4 .w4-band-word { font-size: 13px; color: var(--ink-quiet); }
+.w4 .w4-band-bright { color: var(--seed-bright); }
+@media (max-width: 480px) {
+  .w4 .w4-statband { grid-template-columns: 1fr 1fr; }
+  .w4 .w4-band-cell:first-child { grid-column: 1 / -1; }
+}
+
+/* ---------- The health gauge with its 10+ zone ------------ */
+
+.w4 .w4-gauge-wrap { margin-top: 16px; padding: 0 2px; }
+.w4 .w4-gauge { position: relative; padding-top: 30px; }
+.w4 .w4-gauge-unknown { color: var(--ink-quiet); font-size: 13px; margin: 0; }
+.w4 .w4-gauge-track {
+  position: relative;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ground-soft);
+}
+.w4 .w4-gauge-seg {
+  position: absolute;
+  top: 0;
+  height: 12px;
+  opacity: 0.28;
+}
+.w4 .w4-gauge-seg-0 { background: #3d5546; border-radius: 999px 0 0 999px; }
+.w4 .w4-gauge-seg-1 { background: #5f7d6b; }
+.w4 .w4-gauge-seg-2 { background: #34d399; }
+.w4 .w4-gauge-seg-3 { background: #10b981; }
+.w4 .w4-gauge-seg.on { opacity: 1; }
+.w4 .w4-gauge-zone {
+  position: absolute;
+  top: 0;
+  left: 84%;
+  width: 16%;
+  height: 12px;
+  border-radius: 0 999px 999px 0;
+  background: repeating-linear-gradient(
+    -45deg,
+    rgba(52, 211, 153, 0.55) 0 4px,
+    rgba(6, 78, 59, 0.55) 4px 8px
+  );
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.w4 .w4-gauge-zone.on {
+  background: repeating-linear-gradient(
+    -45deg,
+    #34d399 0 4px,
+    #064e3b 4px 8px
+  );
+}
+.w4 .w4-gauge-zone-label {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: #eaf3ed;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.7);
+}
+.w4 .w4-gauge-marker {
+  position: absolute;
+  top: 0;
+  height: 12px;
+}
+.w4 .w4-gauge-needle {
+  position: absolute;
+  left: 0;
+  top: -3px;
+  width: 2px;
+  height: 18px;
+  background: var(--ink);
+  border-radius: 999px;
+}
+.w4 .w4-gauge-pill {
+  position: absolute;
+  bottom: 22px;
+  left: 1px;
+  transform: translateX(0);
+  background: var(--ink);
+  color: #0a100d;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.w4 .w4-gauge-pill.flip {
+  left: auto;
+  right: 1px;
+}
+.w4 .w4-gauge-names,
+.w4 .w4-gauge-marks {
+  position: relative;
+  height: 18px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: var(--ink-faint);
+}
+.w4 .w4-gauge-name {
+  position: absolute;
+  text-align: left;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 11px;
+}
+.w4 .w4-gauge-name.on { color: var(--seed-bright); }
+.w4 .w4-gauge-name { white-space: nowrap; }
+/* Density pass (Dec 6, 2026): the zone name left the names
+   row — FLYING at 75% and "10+ zone" at 84% printed over
+   each other at phone width (head phone roam). The zone is
+   named once, on the marks row, where the 10 mark stood. */
+.w4 .w4-gauge-mark-zone { font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+.w4 .w4-gauge-mark-zone.on { color: var(--seed-bright); }
+.w4 .w4-gauge-marks { margin-top: 0; height: 16px; }
+.w4 .w4-gauge-marks span {
+  position: absolute;
+  transform: translateX(-50%);
+  font-variant-numeric: tabular-nums;
+}
+.w4 .w4-gauge-marks span:first-child { transform: none; }
+
+/* ---------- Channel state + quiet coin panel -------------- */
+
+.w4 .w4-state { padding: 16px 20px; margin-top: 16px; }
+.w4 .w4-state-line { margin: 0 0 4px; font-size: 15px; }
+.w4 .w4-state-sub { color: var(--ink-quiet); margin: 0 0 8px; }
+.w4 .w4-quiet-coin {
+  padding: 16px 20px;
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.w4 .w4-quiet-line { color: var(--ink-quiet); margin: 0; flex: 1 1 220px; }
+
+/* ---------- Gains block + chart --------------------------- */
+/* Channel page wave (Dec 6, 2026): the block is three stat
+   tiles in the standing tile anatomy (the label on top, a
+   hairline under the label, the value under the line) and
+   the chart under them. The window switch, the stacked
+   figure and the gain cells are dead. */
+
+.w4 .w4-gains-title { margin: 0; }
+.w4 .w4-gtiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 12px;
+}
+.w4 .w4-gtile {
+  background: var(--tint-stat);
+  border-radius: 12px;
+  padding: 8px 10px 9px;
+  min-width: 0;
+}
+.w4 .w4-gtile .gt-k {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  padding-bottom: 5px;
+  border-bottom: 1px solid rgba(143, 168, 155, 0.22);
+}
+.w4 .w4-gtile .gt-v {
+  display: block;
+  margin-top: 6px;
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.w4 .w4-chart { margin-top: 12px; }
+.w4 .w4-chart-line { color: var(--ink-quiet); margin: 0 0 10px; }
+.w4 .w4-chart-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  padding: 16px 20px;
+}
+
+/* ---------- Videos ---------------------------------------- */
+/* Channel page wave (Dec 6, 2026): compact rows lead the
+   body. The play button owns a protected column at the
+   row's right; the text column reserves it, so no title
+   or fact ever runs under the button. */
+
+.w4 .w4-videos { margin-top: 24px; }
+.w4 .w4-videos h2 { margin: 0 0 6px; }
+.w4 .w4-vidrow {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.w4 .w4-vidrow-thumb {
+  flex: 0 0 112px;
+  width: 112px;
+  aspect-ratio: 16 / 9;
+  border-radius: 10px;
+  overflow: hidden;
+  display: block;
+  background: var(--tint-quiet);
+}
+.w4 .w4-vidrow-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.w4 .w4-vidrow-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-right: 42px;
+}
+.w4 .w4-vidrow-title {
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ink);
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+}
+.w4 .w4-vidrow-facts {
+  font-size: 12.5px;
+  color: var(--ink-quiet);
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.w4 .w4-vidrow-gain { color: var(--seed-bright); font-weight: 700; }
+.w4 .w4-vidplay {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: transparent;
+  border: 2px solid #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+/* The See more videos expander: a quiet head under the
+   lead rows, the rest of the rows inside. */
+.w4 .w4-more { margin-top: 10px; }
+.w4 .w4-more-head {
+  min-height: 48px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px;
+  background: var(--tint-quiet);
+  border-radius: 16px;
+  cursor: pointer;
+  list-style: none;
+}
+.w4 .w4-more-head::-webkit-details-marker { display: none; }
+.w4 .w4-more-name { font-size: 15px; font-weight: 700; color: var(--ink); }
+.w4 .w4-more-count { font-size: 13px; color: var(--ink-quiet); }
+.w4 .w4-more-head .w4-fold-chevron { margin-left: auto; }
+.w4 .w4-more[open ] .w4-more-head .w4-fold-chevron { transform: rotate(180deg); }
+.w4 .w4-more-body { padding-top: 2px; }
+
+/* ---------- Empty pattern (spec 5.5) ----------------------- */
+
+.w4 .w4-empty {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  padding: 16px 20px;
+  margin-top: 12px;
+}
+.w4 .w4-empty-art {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  border-radius: 12px;
+  background: var(--tint-stat);
+  color: var(--seed-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+.w4 .w4-empty-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.w4 .w4-empty-line { color: var(--ink); margin: 0; }
+.w4 .w4-empty-door { color: var(--seed-bright); font-size: 13px; font-weight: 700; }
+.w4 .w4-empty-btn {
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 16px;
+  margin-top: 6px;
+  background: var(--seed);
+  border: none;
+  border-radius: 16px;
+  color: var(--seed-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- Channel formats rows --------------------------- */
+
+.w4 .w4-format-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding: 8px 0;
+  flex-wrap: wrap;
+}
+.w4 .w4-format-name { font-weight: 600; }
+.w4 .w4-format-fig { color: var(--ink-quiet); }
+
+/* ---------- Format hero ------------------------------------ */
+
+.w4 .w4-fhero { padding: 20px; margin-top: 10px; }
+.w4 .w4-fhero-name { margin: 0; overflow-wrap: break-word; }
+.w4 .w4-fhero-job {
+  color: var(--ink-quiet);
+  margin: 6px 0 0;
+  max-width: 62ch;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w4 .w4-fhero-pills {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin-top: 10px;
+}
+.w4 .w4-pill-line { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.w4 .w4-pill-meaning { color: var(--ink-quiet); }
+.w4 .w4-fhero-level {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 14px;
+}
+.w4 .w4-fhero-value { color: var(--seed-bright); }
+.w4 .w4-fhero-meaning { color: var(--ink-quiet); max-width: 62ch; }
+.w4 .w4-fhero-counted {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 12px;
+}
+.w4 .w4-fhero-combined { color: var(--ink); }
+.w4 .w4-cover { margin-top: 12px; }
+.w4 .w4-cover .format-banner { margin: 0; }
+
+/* ---------- Moving now ------------------------------------- */
+
+.w4 .w4-mover-row {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  height: 56px;
+  padding: 6px 8px;
+}
+.w4 .w4-mover-bottom {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.w4 .w4-mover-name {
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.w4 .w4-mover-bar {
+  flex: 1 1 auto;
+  min-width: 30px;
+  height: 12px;
+  border-radius: 999px;
+  background: var(--ground-soft);
+  position: relative;
+  overflow: hidden;
+}
+.w4 .w4-mover-fill {
+  border-radius: 999px;
+  background: var(--seed);
+}
+.w4 .w4-mover-value {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+.w4 .w4-mover-value b { font-size: 15px; white-space: nowrap; }
+.w4 .w4-mover-unit { color: var(--ink-faint); white-space: nowrap; }
+
+/* ---------- Index day rows --------------------------------- */
+
+.w4 .w4-day-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  min-height: 40px;
+  padding: 6px 8px;
+}
+.w4 .w4-day-value { font-weight: 800; font-size: 15px; }
+.w4 .w4-day-views { color: var(--ink-quiet); margin-left: auto; text-align: right; }
+
+/* ---------- Member cards ------------------------------------ */
+
+.w4 .w4-members-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+.w4 .w4-members-count { color: var(--ink-quiet); }
+.w4 .w4-mcards { display: flex; flex-direction: column; gap: 12px; }
+.w4 .w4-mcard {
+  background: var(--tint-card);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+/* Density pass (Dec 6, 2026): min-height, not height — a two line name plus the subscribers line outgrew the fixed 70px and printed over the video title below (head phone roam). The block grows; nothing overlaps. */
+.w4 .w4-mcard-top { display: flex; gap: 12px; align-items: flex-start; min-height: 70px; }
+.w4 .w4-mcard-quiet {
+  display: block;
+  height: 20px;
+  white-space: nowrap;
+}
+.w4 .w4-mcard-headmain {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.w4 .w4-mcard-namerow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: nowrap;
+}
+.w4 .w4-mcard-rank { color: var(--ink-faint); font-size: 13px; font-weight: 700; }
+.w4 .w4-mcard-name {
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.w4 .w4-mcard-quiet { color: var(--ink-quiet); }
+.w4 .w4-mcard-health {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.w4 .w4-mcard-hword { color: var(--ink-quiet); }
+.w4 .w4-mcard-videos {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 57px;
+}
+.w4 .w4-mcard-video {
+  color: var(--ink-quiet);
+  overflow-wrap: break-word;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.w4 .w4-mcard-video a { color: var(--ink); }
+.w4 .w4-mcard-top-line { color: var(--ink-quiet); margin: 0; }
+.w4 .w4-mcard-stats {
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-top: 4px;
+  height: 54px;
+}
+.w4 .w4-mcard-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.w4 .w4-mcard-stat .w4-fig-label { min-height: 29px; }
+.w4 .w4-mcard-stat b { font-size: 15px; white-space: nowrap; }
+.w4 .w4-mcard-stat .w4-stat-empty { font-size: 13px; color: var(--ink-quiet); line-height: 1.35; }
+.w4 .w4-door {
+  width: 100%;
+  min-height: 56px;
+  margin-top: 12px;
+  background: var(--tint-chip);
+  border: none;
+  border-radius: 16px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 10px 16px;
+}
+
+/* ---------- Formats explorer -------------------------------- */
+
+.w4 .w4-explorer-line { color: var(--ink-quiet); margin: 8px 0 0; max-width: 62ch; }
+.w4 .w4-explorer-head {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+  margin-top: 16px;
+}
+.w4 .w4-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--ground-soft);
+  border-radius: 14px;
+  padding: 0 14px;
+  height: 52px;
+}
+.w4 .w4-search-icon { width: 19px; height: 19px; flex: none; color: var(--ink-quiet); }
+.w4 .w4-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  height: 52px;
+}
+.w4 .w4-search-input::placeholder { color: var(--ink-faint); }
+.w4 .w4-filter-btn {
+  flex: 0 0 auto;
+  height: 52px;
+  min-height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--tint-chip);
+  border: none;
+  border-radius: 14px;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.w4 .w4-filter-mark { width: 20px; height: 20px; flex: none; }
+.w4 .w4-filter-mark circle { fill: var(--ground-soft); }
+.w4 .w4-filter-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.w4 .w4-results-line { color: var(--ink-quiet); margin: 10px 0 0; }
+
+.w4 .w4-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 8, 6, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: vm-fade 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.w4 .w4-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--tint-card);
+  border-radius: 24px 24px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 -18px 48px rgba(0, 0, 0, 0.55);
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 641px) {
+  .w4 .w4-sheet-backdrop { align-items: center; padding: 24px; }
+  .w4 .w4-sheet { border-radius: 24px; }
+}
+.w4 .w4-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.w4 .w4-sheet-close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.w4 .w4-sheet-body { display: flex; flex-direction: column; gap: 18px; }
+.w4 .w4-filter-group-label { color: var(--ink-quiet); margin: 0 0 8px; }
+.w4 .w4-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.w4 .w4-chip {
+  background: var(--tint-chip);
+  border: none;
+  color: var(--ink-quiet);
+  min-height: 44px;
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+.w4 .w4-chip.on { background: var(--seed); color: var(--seed-ink); }
+.w4 .w4-chip-count { color: var(--seed-bright); }
+.w4 .w4-chip.on .w4-chip-count { color: var(--seed-ink); }
+.w4 .w4-chip.is-zero {
+  background: var(--tint-quiet);
+  color: var(--ink-faint);
+  cursor: default;
+  opacity: 0.65;
+}
+.w4 .w4-chip.is-zero .w4-chip-count { color: var(--ink-faint); }
+.w4 .w4-sheet-foot { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+.w4 .w4-filter-clear {
+  flex: 0 0 auto;
+  min-height: 56px;
+  padding: 0 18px;
+  background: none;
+  border: none;
+  color: var(--seed-bright);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.w4 .w4-filter-apply {
+  flex: 1 1 auto;
+  min-height: 56px;
+  background: var(--seed);
+  border: none;
+  border-radius: 14px;
+  color: var(--seed-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- Stage shelves ------------------------------------ */
+
+.w4 .w4-shelves { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.w4 .w4-shelf-head {
+  width: 100%;
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  background: none;
+  border: none;
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+.w4 .w4-shelf-head-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w4 .w4-shelf-summary { color: var(--ink-quiet); }
+.w4 .w4-shelf-panel { margin-top: 2px; }
+.w4 .w4-shelf-zero {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 12px 4px;
+  color: var(--ink-faint);
+}
+.w4 .w4-shelf-zero-line { color: var(--ink-faint); }
+.w4 .w4-shelf-row {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  height: 72px;
+  justify-content: center;
+  padding: 4px 8px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.w4 .w4-shelf-row .w4-shelf-level {
+  flex-direction: row;
+  align-items: baseline;
+  gap: 6px;
+}
+.w4 .w4-shelf-line1 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.w4 .w4-shelf-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  white-space: nowrap;
+  overflow: hidden;
+}
+.w4 .w4-shelf-sub { color: var(--ink-quiet); padding-left: 52px; }
+.w4 .w4-shelf-level {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+.w4 .w4-shelf-level-v { font-size: 17px; color: var(--seed-bright); }
+.w4 .w4-shelf-nolevel { color: var(--ink-faint); }
+.w4 .w4-style-section { margin-top: 32px; }
+.w4 .w4-style-section h2 { margin: 0 0 8px; }
+
+/* ---------- Style group cards (density pass) ---------------
+   The card is one compact block: the chips ride the name row,
+   the count is ONE figures line (channels · combined views ·
+   views per day), member names clamp to one line with the
+   "+N more" tail. The old stacked globals dress (badges row,
+   "The count as it stands today" filler line, wrapped stat
+   paragraph, standing spark box) is replaced here, not
+   stacked on: every rule below overrides a globals rule of
+   the same property on the same element. */
+.w4 .w4-style-card { padding: 16px; gap: 8px; }
+.w4 .w4-style-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.w4 .w4-style-head .badge,
+.w4 .w4-style-head .cat-chip { flex: none; }
+.w4 .w4-style-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.3;
+  overflow-wrap: break-word;
+}
+.w4 .w4-style-figs {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w4 .w4-style-figs b { color: var(--ink); font-size: 15px; }
+.w4 .w4-style-index { margin: 0; }
+.w4 .w4-style-index .format-index-line { margin: 0; }
+.w4 .w4-style-needs {
+  margin: 0;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w4 .w4-style-members {
+  margin: 0;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- Coin births (density pass) ----------------------
+   A birth entry is a compact row set, not a full card stack:
+   badges and name on one row, the born line under it, and the
+   evidence as three figures on one line set. The section's
+   long explainer sub folds behind its head line. */
+.w4 .birth-section { margin: 16px 0 0; }
+.w4 .birth-section .section-title { margin: 0 0 6px; }
+.w4 .birth-fold { margin-top: 0; }
+.w4 .birth-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+.w4 .birth-card {
+  overflow-wrap: break-word;
+  padding: 16px;
+  gap: 8px;
+}
+.w4 .birth-card .birth-badges { flex-wrap: nowrap; overflow: hidden; }
+.w4 .birth-card .format-name {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w4 .birth-card .format-stats {
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow: hidden;
+}
+.w4 .birth-card .format-stats span { white-space: nowrap; }
+.w4 .birth-card .format-stats b { display: inline; }
+.w4 .birth-card .birth-wait {
+  margin-top: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.w4 .birth-card .format-open { margin-top: 0; }
+
+/* ---------- The in-flow coach bar (density pass) ------------
+   One line, at most 44px: the kicker and the lesson title
+   ride a single nowrap line and the title ellipsises whole
+   rather than wrapping the bar to two lines. */
+.w4 .vm-coach.vm-coach-bar {
+  min-height: 44px;
+  padding: 6px 44px 6px 16px;
+  margin: 12px 0;
+}
+.w4 .vm-coach-bar-main { flex-wrap: nowrap; min-width: 0; }
+.w4 .vm-coach-bar-title {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w4 .w4-fold[open ] .w4-fold-body,
+  .w4 .w4-sheet-backdrop { animation: none; }
+  .w4 .w4-fold-chevron { transition: none; }
+}
+
+/* ============================================================
+   REBUILD WAVE 1 · THE GAUGE MARKS ROW (Dec 6, 2026): the
+   "10+ zone" mark was centred on 84% and printed over the "3"
+   mark beside it, wrapping "zone" onto a second line. It now
+   anchors to the right edge on one line, clear of the 3.
+   ============================================================ */
+.w4 .w4-gauge-marks .w4-gauge-mark-zone {
+  left: auto;
+  right: 0;
+  transform: none;
+  white-space: nowrap;
+  text-align: right;
+}
+
+/* ============================================================
+   REBUILD WAVE 1 · BIRTH CARDS (Dec 6, 2026): the stats row
+   was locked nowrap with hidden overflow, so the third stat
+   clipped mid word at the card edge ("35,508,200 Com"), and
+   the waiting note was cut mid sentence. The row wraps whole
+   stats onto the next line and the note stands whole.
+   ============================================================ */
+.w4 .birth-card .format-stats {
+  flex-wrap: wrap;
+  overflow: visible;
+}
+.w4 .birth-card .birth-wait {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* ============================================================
+   REBUILD WAVE 1 · THE FORMAT JOB LINE (Dec 6, 2026): the
+   format's own one sentence description was locked to one
+   line and cut mid word ("documentary sto..."). It wraps
+   whole now, however many lines the sentence takes.
+   ============================================================ */
+.w4 .w4-fhero-job {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
+/* Index wave (Dec 6, 2026): the one plain line of meaning
+   under the channel page's health gauge. */
+.w4 .w4-health-meaning {
+  margin: 8px 2px 0;
+  color: var(--muted);
+}

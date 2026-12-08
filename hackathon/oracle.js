@@ -235,12 +235,37 @@ function fetchVideoDuration(videoId) {
 
 // --- History store ---
 
+// Collector passes marked rounded in data-engine/data/
+// rounded-passes.json (Wave C, 2026-12-05). The history store is
+// append only and is never rewritten, so a rounded pass stays in
+// the file; this sidecar is how readers know to skip it. A marked
+// reading must never gate a settlement, never serve as a head to
+// head base value, and never be the value a history fallback
+// settles on. A missing or unreadable sidecar means no marked
+// passes.
+function roundedPassTs() {
+  try {
+    const raw = fs.readFileSync(
+      path.join(dataDir, "rounded-passes.json"),
+      "utf8"
+    );
+    const data = JSON.parse(raw);
+    return new Set(
+      (data.passes || []).map((p) => p.ts).filter((ts) => ts != null)
+    );
+  } catch {
+    return new Set();
+  }
+}
+
 function loadHistory() {
   const file = path.join(dataDir, "video-history.jsonl");
+  const skipTs = roundedPassTs();
   const byVideo = new Map();
   for (const line of fs.readFileSync(file, "utf8").split("\n")) {
     if (!line.trim()) continue;
     const row = JSON.parse(line);
+    if (skipTs.has(row.ts)) continue;
     if (!byVideo.has(row.video_id)) byVideo.set(row.video_id, []);
     byVideo.get(row.video_id).push(row);
   }

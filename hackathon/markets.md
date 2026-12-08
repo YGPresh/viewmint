@@ -141,3 +141,95 @@ All ten markets were created through the pm-AMM program with a 50 mUSDC seed at 
 * W3 · 5nwJ2AVicQwNpwhJR8KwvZUdCTYYporZVSvqn7HCbWdT · create 2EPmc2CjicchqfqrCx3CDtKUSQ7s94tSr5x8qHKry2pqKjbM2NHoXUL9fLfehQdJNJwX3DPy6ipfHbpV1vox2t2E
 * D10 · BS6hF1GCNZt7pJYVMou4HQvPXoqfdNabW1HcPPfVBedT · create 45KPxpF11dW6NisbudQ5cKcJSqyDQsSznoH4ZTVcemTP8PG2zfvmmLJ53froPoqzMmTD5eUVWRSyf1T6jxTJoxmM
 * D13 · gQmBrGUcqRtnVSkdkWtebmaiDmNGYePeK4FLM96itaF · create 4VcTERRyxChqR9TqWVMbMe9UpaVYFEFnYTTa9hXJQsQnGJr9Juu45LhGzJDoywu5K6oN4EGYxnAzxmSujWhQbeSf
+
+## Stage three · added December 5, 2026
+
+Nine more markets, created in the exact order ruled by the Chief Product Officer seat the same day (data-engine/data/slate-ruling-2026-12-05.md), on the counted evidence in the Data Engine slate (data-engine/data/proposed-slate-2026-12-05.md). This wave carries out the founder's market direction of the same morning: big topics a stranger already holds an opinion on, at their true size. The three held markets in that ruling (Born in Lore, the STAYAWAKE against Born in Lore race, and World Tour) were not created in this wave; their confirmations are owed by the Data Engine by December 6, 2026 at 14:20 WAT. Every deadline below is 23:59 WAT on the day named, and every market settles by the standing rule written in markets.json: the exact count read from YouTube at settlement time, once the recorded history holds a point at or after the deadline, with the recorded history as the record and the fallback.
+
+## Market N1 · Internet Today
+
+**Question.** Will the Internet Today video "Jensen Huang is a Terrible Liar & Maybe Going to Jail - News Dump" reach 500,000 views by December 9, 2026?
+
+**Where it stands.** 128,830 views at December 5, 2026, 12:20 WAT. Its exact pace across its counted window runs at 135,906 views a day against 51,484 a day over the last six hours, and the line needs 92,800 a day, between the two.
+
+**Resolution rule.** Deadline December 9, 2026, 23:59 WAT. The first recorded point for video _431AilHgjk in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 500,000, NO when below.
+
+## Market N2 · Dr Insanity, the fresh film
+
+**Question.** Will the Dr Insanity video "Psycho Teens Can't Stop Laughing After Torturing Their Friend To Death" reach 6,500,000 views by December 10, 2026?
+
+**Where it stands.** First counted at 20,283 views on December 4, 2026, and standing at 2,272,755 views at December 5, 2026, 14:20 WAT. The line needs 845,000 views a day for five days, far under the current pace, and that is the honest trap: fresh films fall hard, and a film that halves each day lands close to this line.
+
+**Resolution rule.** Deadline December 10, 2026, 23:59 WAT. The first recorded point for video GwEVsaNLV78 in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 6,500,000, NO when below.
+
+## Market N3 · Dr Insanity, the record about to fall
+
+**Question.** Will the Dr Insanity video "How Police Captured The Highway Cop Killer" reach 20,000,000 views by December 11, 2026?
+
+**Where it stands.** 18,666,790 views at December 5, 2026, 14:20 WAT, the biggest counted video in the house records. The line needs 222,200 views a day, close to the full exact pace of 234,277 a day and well above the last six hours at 184,018 a day.
+
+**Resolution rule.** Deadline December 11, 2026, 23:59 WAT. The first recorded point for video lkDiORTwO1A in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 20,000,000, NO when below.
+
+## Market N4 · STAYAWAKE, the CCTV case
+
+**Question.** Will the STAYAWAKE - Crime & Psychology video ""Friendly" Ex-Wife Has No Idea She Was Caught On CCTV" reach 5,750,000 views by December 11, 2026?
+
+**Where it stands.** 4,815,665 views at December 5, 2026, 14:20 WAT. The line needs 155,700 views a day, squarely between the full exact pace of 198,131 a day and the last six hours at 89,405 a day.
+
+**Resolution rule.** Deadline December 11, 2026, 23:59 WAT. The first recorded point for video OBKblA3HpBU in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 5,750,000, NO when below.
+
+## Market N5 · Species, the endings of AI
+
+**Question.** Will the Species | Documenting AGI video "MIT Explains the 12 Possible Endings for AI" reach 18,150,000 views by December 12, 2026?
+
+**Where it stands.** 17,662,172 views at December 5, 2026, 14:20 WAT. The line needs 69,700 views a day against a full exact pace of 75,361 a day and a last six hours pace of 47,831 a day.
+
+**Resolution rule.** Deadline December 12, 2026, 23:59 WAT. The first recorded point for video FLcrvMfHUJM in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 18,150,000, NO when below.
+
+## Market N6 · More Than Athletes, the NFL story
+
+**Question.** Will the More Than Athletes video "The 'Dumb Jock' Who Outsmarted The NFL" reach 3,100,000 views by December 12, 2026?
+
+**Where it stands.** 2,771,734 views at December 5, 2026, 14:20 WAT. The line needs 46,900 views a day, squarely between the full exact pace of 51,169 a day and the last six hours at 42,396 a day.
+
+**Resolution rule.** Deadline December 12, 2026, 23:59 WAT. The first recorded point for video Cvf3teLCfNc in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 3,100,000, NO when below.
+
+## Market N7 · Fight Story, the huge fight
+
+**Question.** Will the Fight Story video "Naoya Inoue vs Bam Rodriguez: Two UNDEFEATED Monsters on a Collision Course!" reach 2,050,000 views by December 12, 2026?
+
+**Where it stands.** 1,915,300 views at December 5, 2026, 13:20 WAT. The line needs 19,200 views a day, the full exact pace is 20,103 a day and the last six hours run at 18,423 a day, the tightest doubt on the slate.
+
+**Resolution rule.** Deadline December 12, 2026, 23:59 WAT. The first recorded point for video RlqruunWVgs in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 2,050,000, NO when below.
+
+## Market N8 · Actual Space, the scale of the universe
+
+**Question.** Will the Actual Space video "The true Scale of the Universe – How Big is the Universe? | Space Documentary 2026" reach 1,405,000 views by December 13, 2026?
+
+**Where it stands.** 1,343,862 views at December 5, 2026, 14:20 WAT. The line needs 7,600 views a day, against a full exact pace of 8,470 a day and a last six hours pace of 7,618 a day.
+
+**Resolution rule.** Deadline December 13, 2026, 23:59 WAT. The first recorded point for video 7odTB3nlN6U in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 1,405,000, NO when below.
+
+## Market N9 · TheAIGRID, what the insiders expect
+
+**Question.** Will TheAIGRID video "What AI Insiders Actually Expect In 2027" reach 500,000 views by December 14, 2026?
+
+**Where it stands.** 417,859 views at December 5, 2026, 14:20 WAT, on 80 exact counted points reaching back to December 1, 2026. The line needs 9,100 views a day, a step above the recent pace of 8,843 a day and well under the full window pace of 16,820 a day.
+
+**Resolution rule.** Deadline December 14, 2026, 23:59 WAT. The first recorded point for video buOTDWCIoQg in data-engine/data/video-history.jsonl at or after the deadline decides. YES when its views are at or above 500,000, NO when below.
+
+## On chain record, stage three (created December 5, 2026, Devnet, pm-AMM)
+
+All nine markets were created through the pm-AMM program with a 50 mUSDC seed at an even price, by the authority wallet EXDE3fm4AX82LroHYWD3Byr5LM9vdZDqPdhbAsaaGpXo, in the ruling's exact creation order, and each was read back from the chain after creation (exact name, our authority, unresolved, price 50 percent, end time at its deadline).
+
+* N1 · ETk7G1ZkViyywyfLAvPAnNbVZnaaPzUR3HgeEQjPqoar · create 2Zzrsn8i1Zv3AX8tUF2xR3rqhwSXmgKWRwzw1rT2z4vaHT9AFsYgzLnkU9hha1XDFUGMamoc3baytp83jKYaP6JM
+* N2 · BNMUY59bFVVrVF3wc3rmq58oSbNNuHf1rqEcFopzN4g5 · create 4wH4BeRRaEtQBTq61peCLDzbMCiNgn3FLTHVbKLmiookg7vn9ZLut9VhQnakxnW9KKKRjgo5JrTACjrPVMxnR5GT
+* N3 · GADQSAEiQXe5DAyKGs9PqdBUHp2ZtsAxAEaLNJiwX9SF · create 2voFVfpSAG12nGTFmW3GQWvC7bQvJimQbhEbCQvv2Muz8Cpe5EGByGeLCgqqh6ZuJzRyfQzfR4uqd6GHaJ4CJpGB
+* N4 · J7gC1SDxoMf5vgfn41QZLeymT2AGLvuxyii3JfGa1tx5 · create 2fqDNwHpL9J1cgCLjCP4nAavtiqFiBQR1nYHHbvXxywQJapSpnu2Cci8dFZz1BtdUKyhhPBQ8m91UGNoXnxJAvGK
+* N5 · Asu1zhggqwiu9ihszKgC6n4QzF8m6umeXXQK8f2W5xuP · create 4Wg4rHbycPcSJdu749MhjEaKSHTXZZrX79RaJdXAVWRFHuGi8RQbTppbJ9kCbg3YkwzXcpWc6rNnmKazHjmwrDnS
+* N6 · 3AokcFyQQB55VBUoDSgFq3NPfuTPYtPVQ6hFoqqYePVn · create 2PieeVv61A8ebRNi8L3ZivZ6QiGRuQNKPtvNzKMbWbw6TGxCFHALUxw2TRFDg8cB6AuoAYkYEhaD2CHArRB9DMvH
+* N7 · E6r26i8dDS7qykWjaVQ6DKQreFcAsvtUiffCVj6CbBHR · create adv2dkuL9MsraKesXURdwjqFMztFh6tPXck49Ew92dM8YCiXQpGuSE1iZDm1ccmRcNYmQXFLTzHi9tCLBXPAiWk
+* N8 · 8Xo8dmwgJ4S8N9bdzXwJ78rFQ61NYrGNt6naZeGDYeF1 · create fSRzhkiw5azKEB1HDPJbAPUGopgx44YriAUEtcDd3VDjXSgiGZedN8nAnsiG3xbofvtrzX9S6d1wivQFMdf9qvX
+* N9 · 21tdCTVZ7EAA7LCAm2N1aWHyt4JWm7q1Xb5xWd6o62dT · create 23s59z3G2sPvjH1QNV217kpT71VEDBUbmrSE9Ai8rzp47UDWNrTfhH8W9Q6UGiDFYxou7E1EZ3VEJ2wcGAUbXHQV
+
+**Bench trade proof.** One real bench trade on the new N1 market through the same road the site panel uses (quote by simulation, send, read the position back): 5 mUSDC bought 9.512099 YES, exactly the quoted amount to the last unit, signature 2V2ovyRcXTTUiz5moL2dvS9KvG6p6LvtR3kWqd5bEQH7ijRbxANBr8Mm8KVad9Bnzf4jg2WRrvZ6vzmCE5qxiHeE. The full record stands in hackathon/client/proof-stage3-bench-trade-2026-12-05-result.json.

@@ -3,33 +3,57 @@ import { notFound } from "next/navigation";
 import data from "../../../data/channels.json";
 import predictData from "../../../data/predict.json";
 import SiteHead, { SiteFoot } from "../../../components/SiteHead";
-import InteractiveChart from "../../../components/InteractiveChart";
-import CurveChart from "../../../components/CurveChart";
 import ChannelAvatar from "../../../components/ChannelAvatar";
 import StarToggle from "../../../components/StarToggle";
 import SignupForm from "../../../components/SignupForm";
 import BackLink from "../../../components/BackLink";
-import HealthMark from "../../../components/HealthMark";
-import Sparkline from "../../../components/Sparkline";
+import FreshLine from "../../../components/FreshLine";
+import HealthZoneGauge from "../../../components/HealthZoneGauge";
+import ChannelGains from "../../../components/ChannelGains";
+import W4Fold from "../../../components/W4Fold";
+import WordTrunc from "../../../components/WordTrunc";
 import { HeroThumb } from "../../../components/HeroMarket";
 import { allFormats, allStyleBaskets, formatDisplayName } from "../../../lib/formats";
 import { channelMarketState } from "../../../lib/marketState";
+import "../../leap-w4.css";
 
-// One preview page per tracked channel, built from the same daily
-// data as the index. A preview shows how this channel's coin would
-// work on the standard ViewMint curve. The coin has not launched,
-// so the curve progress reads zero and nothing here can be bought.
+// The channel page, rebuilt in Visual Rebuild Wave 4 and
+// reordered in the channel page wave (Dec 6, 2026, the
+// founder's phone walk of 19:09 to 19:10):
 //
-// The channel's own content leads this page (Bami's ruling,
-// Dec 4, 2026, reversing the Dec 3 action row placement):
-// the top video and the data sections come first, and the
-// two site actions stand down. "Try the test coin" is a
-// quiet text link inside the coin area, beside the
-// unlaunched coin line, and the claim line rests at the
-// foot of the page, above the closing note. No full width
-// green slab stands on this page; the filled green voice is
-// reserved for genuine trade and connect actions.
-// Arrangement only; no words, data or behaviour change.
+//   - Identity first: avatar and name at Section head
+//     scale, the freshness line under the name, the
+//     channel's marks under that. Then the coin and trade
+//     block (the market standing, the unborn coin's quiet
+//     panel, the lock fold).
+//   - THE VIDEOS LEAD THE BODY. The channel's top three
+//     videos stand as compact rows (thumbnail, one line
+//     title yielding at a word edge, views, the 24h gain
+//     when counted, the play button in its protected
+//     column at the row's right), and the rest wait under
+//     a See more videos expander. The latest upload, when
+//     one is counted, leads the rows; when none is
+//     counted the top video leads — there is no empty
+//     latest slot and no pointer text (fault 58 dies).
+//   - The gains stand in ONE compact block under the
+//     videos: three stat tiles and the speed coloured
+//     chart. The full screen Top video gains panel of
+//     windows, cells and counting prose is dead.
+//   - The health block (the stat band, the gauge, the one
+//     plain meaning line) stands above Formats this
+//     channel runs, and the page's foot clears the tab
+//     bar by the bar's height plus 24px.
+//   - Every figure is named; a figure and its unit never
+//     part, and no line ever crosses its card's edge. A
+//     missing picture is the designed initials art, never
+//     a blank circle (ChannelAvatar, standing).
+//
+// The back door names its true destination: this page is
+// reached from the homepage board, and its fallback door
+// reads "Back to the board", the house's standing words for
+// that surface (the homepage's own "See the board" door).
+// The old "Back to all markets" label on a channel page was
+// a lie about where the door goes (free roam, Dec 6).
 
 export function generateStaticParams() {
   return (data.channels || []).map((c) => ({ id: c.channelId }));
@@ -45,9 +69,6 @@ export function generateMetadata({ params }) {
     c.movement && c.movement.gain24h !== null && c.movement.gain24h !== undefined
       ? ` Top video up ${new Intl.NumberFormat("en-US").format(c.movement.gain24h)} views in 24 hours.`
       : "";
-  // A subscriber count the engine failed to read is stored as
-  // zero; it is unknown, not zero, and neither it nor the health
-  // it feeds may be stated anywhere, this description included.
   const subsKnown = typeof c.subscribers === "number" && c.subscribers > 0;
   const healthPart =
     subsKnown && typeof c.health === "number" ? ` Health ${c.health.toFixed(2)}.` : "";
@@ -67,13 +88,6 @@ export function generateMetadata({ params }) {
 const fmt = (n) =>
   n === null || n === undefined ? "…" : new Intl.NumberFormat("en-US").format(n);
 
-const fmtDay = (tsSeconds) =>
-  new Date(tsSeconds * 1000).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-
 const fmtDateLong = (isoDate) => {
   if (!isoDate) return "";
   const d = new Date(`${isoDate}T00:00:00Z`);
@@ -91,22 +105,57 @@ const fmtMove = (n) =>
     ? "Not counted yet"
     : `${n >= 0 ? "+" : "−"}${new Intl.NumberFormat("en-US").format(Math.abs(n))}`;
 
-// Missing data is quiet (Redesign Plan v2, R6): an uncounted
-// figure renders small and muted, in the same treatment the
-// board rows carry, never in the type size of a real figure.
-function moveCell(n) {
-  if (n === null || n === undefined) {
-    return <span className="stat-unknown">Not counted yet</span>;
-  }
-  return fmtMove(n);
-}
-
 function badgeClass(label) {
   const l = label.toLowerCase();
   if (l.includes("breakout")) return "badge breakout";
   if (l.includes("fading")) return "badge fading";
   if (l.includes("spike")) return "badge spike";
   return "badge";
+}
+
+function healthWord(health) {
+  if (health < 0.5) return "Weak";
+  if (health < 1) return "Fair";
+  if (health < 3) return "Strong";
+  return "Flying";
+}
+
+// One compact video row: thumbnail, the title on one line
+// yielding at a word edge, the views, the 24h gain when one
+// is counted, and the play button in its protected column
+// at the row's right — the text column reserves that
+// column, so nothing ever runs under the button. The whole
+// row opens the video on YouTube.
+function VideoRow({ v, channelName }) {
+  return (
+    <a
+      className="vm-card w4-vidrow"
+      href={`https://youtube.com/watch?v=${v.id}`}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <span className="w4-vidrow-thumb">
+        <HeroThumb videoId={v.id} name={channelName} />
+      </span>
+      <span className="w4-vidrow-main">
+        {v.tag && <span className="vm-micro w4-fig-label">{v.tag}</span>}
+        <WordTrunc className="w4-vidrow-title" text={v.title} />
+        <span className="w4-vidrow-facts">
+          <span className="w4-nowrap">{fmt(v.views)} views</span>
+          {v.gain24h !== null && v.gain24h !== undefined && (
+            <span className="w4-vidrow-gain w4-nowrap">
+              {fmtMove(v.gain24h)} in 24h
+            </span>
+          )}
+        </span>
+      </span>
+      <span className="w4-vidplay" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#fff" strokeWidth="1.7" strokeLinejoin="round">
+          <path d="M9.4 6.9v10.2c0 .7.8 1.1 1.4.8l7.8-5.1c.6-.4.6-1.2 0-1.6l-7.8-5.1c-.6-.4-1.4.1-1.4.8Z" />
+        </svg>
+      </span>
+    </a>
+  );
 }
 
 export default function ChannelPreviewPage({ params }) {
@@ -125,13 +174,6 @@ export default function ChannelPreviewPage({ params }) {
     formatSlugByName[f.label] = f.slug;
   }
 
-  // This channel's proven market state (Bami's ruling, Dec 4,
-  // 2026): the strip under the header states it plainly, so a
-  // visitor who lands here from the movers is never at a dead
-  // end. A live market points at Predict, a basket membership
-  // points at the basket's page, and a channel with neither
-  // carries the honest no market strip with the watch and the
-  // breakout alert signup.
   const mstate = channelMarketState(
     c,
     predictData,
@@ -140,383 +182,278 @@ export default function ChannelPreviewPage({ params }) {
     Math.floor(Date.now() / 1000)
   );
 
-  // Top video gains (Bami's screenshot, Dec 4, 2026): a gain
-  // window carries a figure only when a real baseline check
-  // stands near that window's edge, and a null in the movement
-  // record already means no baseline stands there. Counted
-  // windows lead the panel as boxes; windows without a baseline
-  // never render as empty boxes. They fold into one line that
-  // states the span the page truly holds, read from the same
-  // check series the chart in the panel draws. When every
-  // window is counted the panel renders as it always has.
   const mv = c.movement || {};
-  const gainCells = [
-    { label: "Gained in 1 hour", value: mv.gain1h, render: (n) => moveCell(n) },
-    { label: "Gained in 4 hours", value: mv.gain4h, render: (n) => moveCell(n) },
-    { label: "Gained in 24 hours", value: mv.gain24h, render: (n) => moveCell(n) },
-    { label: "Gained in 7 days", value: mv.gain7d, render: (n) => moveCell(n) },
-    { label: "Gained in 30 days", value: mv.gain30d, render: (n) => moveCell(n) },
-    { label: "Speed at the last check", value: mv.speed, render: (n) => `${fmt(n)} per hour` },
-    { label: "Fastest it grew in a day", value: mv.peakSpeed24h, render: (n) => `${fmt(n)} views an hour` },
-  ];
-  const countedCells = gainCells.filter(
-    (g) => g.value !== null && g.value !== undefined
-  );
   const gainSeries = c.topVideoSeries || [];
-  const gainSpanLine = (() => {
-    if (countedCells.length === gainCells.length) return null;
-    const tail = "The other windows fill in as the checks build up.";
-    if (gainSeries.length >= 2) {
-      const first = gainSeries[0];
-      const last = gainSeries[gainSeries.length - 1];
-      const secs = Math.max(0, last.t - first.t);
-      let span;
-      if (secs < 5400) {
-        const mins = Math.max(1, Math.round(secs / 60));
-        span = `about ${mins} minute${mins === 1 ? "" : "s"}`;
-      } else if (secs < 172800) {
-        const hrs = Math.round(secs / 3600);
-        span = `about ${hrs} hour${hrs === 1 ? "" : "s"}`;
-      } else {
-        const days = Math.round(secs / 86400);
-        span = `${days} days`;
-      }
-      return `We have counted this video for ${span} so far, and it is ${fmtMove(last.v - first.v)} views since the first check. ${tail}`;
-    }
-    if (gainSeries.length === 1) {
-      return `Counting started on ${fmtDay(gainSeries[0].t)}, so the gain windows are still empty. ${tail}`;
-    }
-    return `The checks on this video are only just beginning, so the gain windows are still empty. ${tail}`;
-  })();
+
+  // The videos block's rows: the latest upload first when
+  // one is counted (it is the channel's newest counted
+  // video), then the channel's counted videos strongest
+  // first. The top video's row carries the 24h gain, the
+  // one per video gain the engine honestly holds. When no
+  // latest upload is counted the top video simply leads —
+  // no empty slot, no pointer text (fault 58).
+  const videoRows = [];
+  if (c.newUpload) {
+    videoRows.push({
+      id: c.newUpload.videoId,
+      title: c.newUpload.title,
+      views: c.newUpload.views,
+      tag: "Latest video",
+      gain24h: null,
+    });
+  }
+  for (const v of c.videos || []) {
+    if (c.newUpload && v.id === c.newUpload.videoId) continue;
+    const isTop = c.topVideo && v.id === c.topVideo.id;
+    videoRows.push({
+      id: v.id,
+      title: v.title,
+      views: v.views,
+      tag: isTop ? "Top video" : null,
+      gain24h: isTop ? mv.gain24h : null,
+    });
+  }
+  if (videoRows.length === 0 && c.topVideo) {
+    videoRows.push({
+      id: c.topVideo.id,
+      title: c.topVideo.title,
+      views: c.topVideo.views,
+      tag: "Top video",
+      gain24h: mv.gain24h,
+    });
+  }
+  const leadVideos = videoRows.slice(0, 3);
+  const restVideos = videoRows.slice(3);
+
+  const per100 = healthKnown
+    ? Math.round(c.health * 100).toLocaleString("en-US")
+    : null;
 
   return (
-    <main className="wrap">
+    <main className="wrap w4">
       <SiteHead active="index" />
 
-      <BackLink href="/" label="Back to the index" />
+      <BackLink href="/" label="Back to the board" />
 
-      <div className="panel" style={{ marginTop: 10 }}>
-      <div style={{ display: "flex", alignItems: "center", gap: 14 }}>
-        <ChannelAvatar src={c.avatarUrl} name={c.name} size={64} />
-        <div style={{ minWidth: 0, flex: "1 1 auto" }}>
-          <h1 className="section-title chan-name">
-            {c.name}
-          </h1>
-          <div className="chan-quiet-line">
-            {subsKnown ? `${fmt(c.subscribers)} subscribers` : "Subscribers not counted yet"}
-            {typeof c.rank === "number" && <> · Rank #{c.rank} on the index</>}
+      {/* The hero: one anatomy for every channel. Avatar and
+          name at Section head scale, freshness under the name,
+          the channel's marks under that, nothing else. */}
+      <section className="vm-hero w4-hero">
+        <div className="w4-hero-row">
+          <ChannelAvatar src={c.avatarUrl} name={c.name} size={56} />
+          <div className="w4-hero-main">
+            <h1 className="vm-sectionhead w4-hero-name">{c.name}</h1>
           </div>
-          <div className="row-meta" style={{ marginTop: 7 }}>
-            {c.ticker && <span className="ticker-chip big">${c.ticker}</span>}
-            <span className="cat-chip">{c.category || "Channel"}</span>
-            {c.flags && c.flags.length > 0 && (
-              <span className="badges">
-                {c.flags.map((f) => (
-                  <span className={badgeClass(f)} key={f}>
-                    {f}
-                  </span>
-                ))}
-              </span>
-            )}
-          </div>
+          <span className="w4-hero-star">
+            <StarToggle channelId={c.channelId} name={c.name} size={22} label="Watchlist" />
+          </span>
         </div>
-        <span className="chan-star" style={{ flex: "none" }}>
-          <StarToggle channelId={c.channelId} name={c.name} size={22} label="Watchlist" />
-        </span>
-      </div>
-      </div>
+        <div className="w4-hero-fresh">
+          <FreshLine iso={data.lastChecked}>Latest count</FreshLine>
+        </div>
+        <div className="w4-hero-chips">
+          {c.ticker && <span className="ticker-chip big">${c.ticker}</span>}
+          <span className="cat-chip">{c.category || "Channel"}</span>
+          {typeof c.rank === "number" && (
+            <span className="cat-chip">Rank #{c.rank} on the index</span>
+          )}
+          {c.flags && c.flags.length > 0 && (
+            <span className="badges">
+              {c.flags.map((f) => (
+                <span className={badgeClass(f)} key={f}>
+                  {f}
+                </span>
+              ))}
+            </span>
+          )}
+        </div>
+      </section>
 
+      {/* The channel's market standing, in the coin position:
+          the coin and trade block stands right after the
+          identity, before the videos (channel page wave). */}
       {mstate.state === "market" ? (
-        <div className="panel section state-strip">
-          <p className="state-strip-line">
+        <div className="vm-quiet w4-state">
+          <p className="w4-state-line">
             <span className="live-dot" aria-hidden="true" />{" "}
             <strong>Market live on Predict</strong>
           </p>
-          <p className="state-strip-sub">
+          <p className="vm-small w4-state-sub">
             A market on this channel is open on Predict now.
           </p>
           <p style={{ margin: 0 }}>
-            <Link
-              href={`/predict#market-${mstate.market.id}`}
-              className="beat-quiet-action"
-            >
+            <Link href={`/predict#market-${mstate.market.id}`} className="beat-quiet-action">
               See the market
             </Link>
           </p>
         </div>
       ) : mstate.state === "basket" ? (
-        <div className="panel section state-strip">
-          <p className="state-strip-line">
-            <strong>In the {mstate.format.name} basket</strong>
+        <div className="vm-quiet w4-state">
+          <p className="w4-state-line">
+            <strong>In the {mstate.format.name} group</strong>
           </p>
-          <p className="state-strip-sub">
+          <p className="vm-small w4-state-sub">
             {mstate.market
-              ? `This channel stands in the ${mstate.format.name} basket, and a basket market is live on Predict now.`
-              : `This channel stands in the ${mstate.format.name} basket, the basket with a coin of its own.`}
+              ? `This channel stands in the ${mstate.format.name} group, and that group has a market live on Predict now.`
+              : `This channel stands in the ${mstate.format.name} group, the group with a coin of its own.`}
           </p>
           <p style={{ margin: 0 }}>
-            <Link
-              href={`/format/${mstate.format.slug}`}
-              className="beat-quiet-action"
-            >
-              See the basket
+            <Link href={`/format/${mstate.format.slug}`} className="beat-quiet-action">
+              See the group
             </Link>
           </p>
         </div>
       ) : (
-        <div className="panel section state-strip">
-          <h2 className="panel-title">No market yet</h2>
-          <p style={{ margin: "0 0 12px", fontSize: 15 }}>
-            No market runs on this channel yet. The channel is on
-            the watch: we count its videos every hour.
+        <div className="vm-quiet w4-state">
+          <h2 className="vm-cardtitle" style={{ margin: "0 0 6px" }}>No market yet</h2>
+          <p className="vm-small" style={{ margin: "0 0 8px", color: "var(--ink-quiet)" }}>
+            No market runs on this channel yet. Breakout alerts
+            carry watched channels that start moving fast.
           </p>
-          <div style={{ marginBottom: 14 }}>
-            <StarToggle
-              channelId={c.channelId}
-              name={c.name}
-              size={20}
-              label="Watch this channel"
-            />
+          <div style={{ marginBottom: 10 }}>
+            <StarToggle channelId={c.channelId} name={c.name} size={20} label="Watch this channel" />
           </div>
-          <p style={{ color: "var(--muted)", fontSize: 14, margin: "0 0 10px" }}>
-            Breakout alerts carry the watched channels that start
-            moving fast. Hear it first:
-          </p>
           <SignupForm source="channel" compact />
         </div>
       )}
 
-      <div className="panel section">
-        <h2 className="panel-title">Health score</h2>
-        <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>
-          <HealthMark health={c.health} known={healthKnown} variant="hero" />
-          {c.healthSeries && c.healthSeries.length >= 3 && (
-            <div style={{ flex: "1 1 220px", maxWidth: 320, minWidth: 180 }}>
-              <Sparkline
-                values={c.healthSeries}
-                width={320}
-                height={64}
-                label={`Health at each daily check, oldest on the left, newest on the right. Latest health ${typeof c.health === "number" ? c.health.toFixed(2) : "not counted yet"}.`}
-              />
-              <p className="chart-label" style={{ margin: "4px 0 0" }}>
-                Health at each daily check
-              </p>
-            </div>
-          )}
-        </div>
+      {/* The unborn coin's quiet panel: one line and the test
+          coin door, no fold, no hypothetical price picture
+          (pass B4; spec 2.4). */}
+      <div className="vm-quiet w4-quiet-coin">
+        <p className="vm-small w4-quiet-line">
+          This channel's coin has not launched yet. Practice on
+          the test coin meanwhile.
+        </p>
+        <Link href="/test" className="beat-quiet-action">
+          Try the test coin
+        </Link>
       </div>
 
-      {c.topVideo && (
-        <a
-          className="hero-banner chan-top-frame"
-          href={`https://youtube.com/watch?v=${c.topVideo.id}`}
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <HeroThumb videoId={c.topVideo.id} name={c.name} />
-          <span className="hero-cap">
-            <span className="hero-cap-title">{c.topVideo.title}</span>
-            <span className="hero-cap-views">{fmt(c.topVideo.views)} views · Watch on YouTube ↗</span>
-          </span>
-        </a>
-      )}
-
-
-      <div className="stat-grid section stat-grid-two" style={{ gridTemplateColumns: "repeat(2, 1fr)" }}>
-        <div className="stat-box">
-          <div className="k">Avg views</div>
-          <div className="v">{fmt(c.avgViews)}</div>
-          <div className="s">Across the latest videos</div>
+      <W4Fold
+        name="The lock, in full"
+        summary="10 in every 100 held 6 months, then freed monthly"
+      >
+        <div className="w4-fold-rows">
+          <div className="w4-fold-row"><span>Fee inside every trade</span><b className="num">2%</b></div>
+          <div className="w4-fold-row"><span>Paid to the creator</span><b className="num">1% of every trade</b></div>
+          <div className="w4-fold-row"><span>Paid to ViewMint</span><b className="num">1% of every trade</b></div>
+          <div className="w4-fold-row"><span>Creator token allocation</span><b>The creator gets 10 out of every 100 coins</b></div>
+          <div className="w4-fold-row"><span>Creator lock</span><b>The creator's coins stay locked for 6 months, then come out a little each month for a year</b></div>
+          <div className="w4-fold-row"><span>Total supply</span><b>There are 1,000,000,000 coins in all</b></div>
+          <div className="w4-fold-row"><span>Sold on the curve</span><b>8 out of 10 are for sale</b></div>
+          <div className="w4-fold-row"><span>Graduation</span><b>When 85 SOL is collected, the coin grows up</b></div>
+          <div className="w4-fold-row"><span>Early buyer guard</span><b>In the first 15 minutes, no one person can buy more than 1 out of every 100 coins. Selling is never limited.</b></div>
         </div>
-        <div className="stat-box">
-          <div className="k">Median</div>
-          <div className="v">{fmt(c.medianViews)}</div>
-          <div className="s">What a typical latest video pulls</div>
-        </div>
-        {c.shorts && c.shorts.count > 0 && (
-          <div className="stat-box">
-            <div className="k">Shorts</div>
-            <div className="v">{fmt(c.shorts.count)}</div>
-            <div className="s">
-              {typeof c.shorts.avgViews === "number"
-                ? `Average ${fmt(c.shorts.avgViews)} views across the latest Shorts`
-                : "Shorts views still measuring"}
-            </div>
-          </div>
-        )}
-        <div className="stat-box">
-          <div className="k">Top recent video</div>
-          <div className="v">{fmt(c.topRecentVideoViews)}</div>
-          <div className="s">Views on its biggest new video</div>
-        </div>
-      </div>
+        <p style={{ marginTop: 10 }}>
+          The creator is paid at the moment of each trade. Views
+          never set the price.
+        </p>
+      </W4Fold>
 
-      <div className="panel section">
-        <h2 className="panel-title">Top video gains</h2>
-        {countedCells.length > 0 && (
-          <div className="stat-grid" style={{ marginTop: 0 }}>
-            {countedCells.map((g) => (
-              <div className="stat-box" key={g.label}>
-                <div className="k">{g.label}</div>
-                <div className="v">{g.render(g.value)}</div>
+      {/* Videos lead the body (channel page wave, Dec 6,
+          2026): the top three as compact rows, the rest
+          under See more videos. */}
+      {videoRows.length > 0 && (
+        <section className="w4-videos">
+          <h2 className="vm-sectionhead">Videos</h2>
+
+          {leadVideos.map((v) => (
+            <VideoRow key={v.id} v={v} channelName={c.name} />
+          ))}
+
+          {restVideos.length > 0 && (
+            <details className="w4-more">
+              <summary className="w4-more-head">
+                <span className="w4-more-name">See more videos</span>
+                <span className="w4-more-count">
+                  {restVideos.length} more
+                </span>
+                <span className="w4-fold-chevron" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M6 9l6 6 6-6" />
+                  </svg>
+                </span>
+              </summary>
+              <div className="w4-more-body">
+                {restVideos.map((v) => (
+                  <VideoRow key={v.id} v={v} channelName={c.name} />
+                ))}
               </div>
-            ))}
-          </div>
-        )}
-        {/* A counted figure under zero is never left naked
-            (Bami's "-3?", Dec 5, 2026): the number stays true
-            and this line names the cause in plain words.
-            YouTube's own served count ticks down by a few views
-            between checks when it clears plays it does not
-            trust; the engine proved that on this very panel's
-            history before this line was written. */}
-        {countedCells.some(
-          (g) => typeof g.value === "number" && g.value < 0
-        ) && (
-          <p style={{ color: "var(--muted)", fontSize: 14, margin: "12px 0 0" }}>
-            YouTube sometimes takes back a few views when it clears
-            out plays it does not trust. That is why a gain or a
-            speed can read a little under zero here. Every figure
-            is the true count YouTube gave at the check.
-          </p>
-        )}
-        {gainSpanLine && (
-          <p
-            style={{
-              color: "var(--muted)",
-              fontSize: 14,
-              margin: countedCells.length > 0 ? "12px 0 0" : 0,
-            }}
-          >
-            {gainSpanLine}
-          </p>
-        )}
-        <div style={{ marginTop: 16 }}>
-          <div className="chart-label">
-            We count this video's views at every check
-          </div>
-          {(() => {
-            const s = c.topVideoSeries || [];
-            if (s.length === 0) return null;
-            const first = s[0];
-            const last = s[s.length - 1];
-            return (
-              <div className="chart-head">
-                <div className="chart-head-cell">
-                  <span className="chart-head-k">Latest count</span>
-                  <span className="chart-head-v num">{fmt(last.v)}</span>
-                </div>
-                <div className="chart-head-cell">
-                  <span className="chart-head-k">Change since first check</span>
-                  <span className="chart-head-v num">{fmtMove(last.v - first.v)}</span>
-                </div>
-                <div className="chart-head-cell">
-                  <span className="chart-head-k">Checks recorded</span>
-                  <span className="chart-head-v num">{s.length}</span>
-                </div>
-              </div>
-            );
-          })()}
-          <InteractiveChart points={c.topVideoSeries || []} format="views" height={320} />
-          {(c.topVideoSeries || []).length >= 2 && (
-            <p className="chart-caption">
-              This chart counts the top video's total views at every
-              check, from {fmtDay(c.topVideoSeries[0].t)} to{" "}
-              {fmtDay(c.topVideoSeries[c.topVideoSeries.length - 1].t)}.
-              The bars under the line are the views gained between one
-              check and the next.
-            </p>
+            </details>
           )}
-        </div>
-      </div>
 
-      {c.newUpload && (
-        <div className="panel section">
-          <h2 className="panel-title">New upload watch</h2>
-          <div className="new-upload-body">
+          <p className="vm-small" style={{ margin: "12px 0 0" }}>
             <a
-              className="new-upload-thumb"
-              href={`https://youtube.com/watch?v=${c.newUpload.videoId}`}
+              href={`https://youtube.com/channel/${c.channelId}`}
               target="_blank"
               rel="noopener noreferrer"
             >
-              <HeroThumb videoId={c.newUpload.videoId} name={c.name} />
+              Watch on YouTube ↗
             </a>
-            <div className="new-upload-main">
-              <p style={{ margin: "0 0 12px", fontSize: 15 }}>
-                <a
-                  href={`https://youtube.com/watch?v=${c.newUpload.videoId}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {c.newUpload.title} ↗
-                </a>
-              </p>
-              <div className="stat-grid" style={{ marginTop: 0 }}>
-                <div className="stat-box">
-                  <div className="k">Views so far</div>
-                  <div className="v">{fmt(c.newUpload.views)}</div>
-                </div>
-                <div className="stat-box">
-                  <div className="k">Gained since first check</div>
-                  <div className="v">{fmtMove(c.newUpload.gainSinceFirst)}</div>
-                </div>
-                <div className="stat-box">
-                  <div className="k">Speed at the last check</div>
-                  <div className="v">
-                    {c.newUpload.speed === null || c.newUpload.speed === undefined
-                      ? <span className="stat-unknown">Not counted yet</span>
-                      : `${fmt(c.newUpload.speed)} per hour`}
-                  </div>
-                </div>
-              </div>
-              {((typeof c.newUpload.gainSinceFirst === "number" &&
-                c.newUpload.gainSinceFirst < 0) ||
-                (typeof c.newUpload.speed === "number" &&
-                  c.newUpload.speed < 0)) && (
-                <p style={{ color: "var(--muted)", fontSize: 14, margin: "12px 0 0" }}>
-                  YouTube sometimes takes back a few views when it
-                  clears out plays it does not trust. That is why a
-                  gain or a speed can read a little under zero here.
-                  Every figure is the true count YouTube gave at the
-                  check.
-                </p>
-              )}
-              <p style={{ color: "var(--muted)", fontSize: 14, margin: "12px 0 0" }}>
-                Inside its first two days, so the engine checks it every
-                hour.
-              </p>
-            </div>
-          </div>
-        </div>
+          </p>
+        </section>
       )}
 
-      <div className="panel section">
-        <h2 className="panel-title">On YouTube</h2>
-        <p style={{ margin: 0, fontSize: 15 }}>
-          <a
-            href={`https://youtube.com/channel/${c.channelId}`}
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Watch on YouTube ↗
-          </a>
-        </p>
+      {/* The gains block: three tiles and the chart, compact. */}
+      <section className="vm-card w4-panel">
+        <ChannelGains
+          movement={mv}
+          series={gainSeries}
+          topVideoViews={c.topVideo ? c.topVideo.views : null}
+        />
+      </section>
+
+      {/* The health block (Index wave, Dec 6, 2026; the
+          founder's settling): the opened channel page
+          carries the health score WITH its band word and
+          one plain line of meaning under the gauge. The
+          band words never appear on the board rows. In the
+          channel page wave the whole block moved here,
+          above Formats this channel runs. */}
+      <section className="w4-statband" aria-label="Channel numbers">
+        <div className="w4-band-cell">
+          <span className="vm-micro w4-fig-label">Health</span>
+          {healthKnown ? (
+            <span className="w4-band-figure">
+              <span className="vm-wow-panel num">{c.health.toFixed(2)}</span>
+              <span className="w4-band-word">{healthWord(c.health)}</span>
+            </span>
+          ) : (
+            <span className="w4-notcounted">Not counted yet</span>
+          )}
+        </div>
+        <div className="w4-band-cell">
+          <span className="vm-micro w4-fig-label">A typical video pulls</span>
+          <span className="vm-wow-panel num w4-band-bright">{fmt(c.medianViews)}</span>
+        </div>
+        <div className="w4-band-cell">
+          <span className="vm-micro w4-fig-label">People following</span>
+          {subsKnown ? (
+            <span className="vm-wow-panel num">{fmt(c.subscribers)}</span>
+          ) : (
+            <span className="w4-notcounted">Not counted yet</span>
+          )}
+        </div>
+      </section>
+
+      <div className="w4-gauge-wrap">
+        <HealthZoneGauge health={c.health} known={healthKnown} />
+        {healthKnown && per100 !== null && (
+          <p className="vm-small w4-health-meaning">
+            For every 100 subscribers, this channel's latest videos
+            pull about {per100} views.
+          </p>
+        )}
       </div>
 
       {c.formats && c.formats.length > 0 && (
-        <div className="panel section">
-          <h2 className="panel-title">Formats this channel runs</h2>
+        <section className="vm-card w4-panel">
+          <h2 className="vm-sectionhead" style={{ margin: "0 0 12px" }}>Formats this channel runs</h2>
           {c.formats.map((f) => (
-            <div className="stat-row" key={f.name}>
-              <span className="k">
-                <Link
-                  href={
-                    formatSlugByName[f.name]
-                      ? `/format/${formatSlugByName[f.name]}`
-                      : "/formats"
-                  }
-                >
+            <div className="w4-format-row" key={f.name}>
+              <span className="w4-format-name">
+                <Link href={formatSlugByName[f.name] ? `/format/${formatSlugByName[f.name]}` : "/formats"}>
                   {formatDisplayName(f.name)}
                 </Link>{" "}
                 {f.stage && (
@@ -525,107 +462,21 @@ export default function ChannelPreviewPage({ params }) {
                   </span>
                 )}
               </span>
-              <span className="v">
-                {fmt(f.channelCount)} channels · {fmt(f.combinedViews)}{" "}
-                combined views
+              <span className="vm-small w4-format-fig">
+                <span className="w4-nowrap">{fmt(f.channelCount)} channels</span>
+                {" · "}
+                <span className="w4-nowrap">{fmt(f.combinedViews)} combined views</span>
               </span>
             </div>
           ))}
-          <p style={{ color: "var(--muted)", fontSize: 14, margin: "12px 0 0" }}>
+          <p className="vm-small" style={{ color: "var(--ink-quiet)", margin: "12px 0 0" }}>
             A format is one video idea that lots of channels use.
           </p>
-        </div>
+        </section>
       )}
 
-      <div className="panel section">
-        <h2 className="panel-title">How the price moves</h2>
-        <p style={{ color: "var(--muted)", fontSize: 15, margin: "0 0 14px" }}>
-          Coin not launched yet. This is what its price line would
-          look like.
-        </p>
-        <p style={{ margin: "0 0 14px" }}>
-          <Link href="/test" className="beat-quiet-action">
-            Try the test coin
-          </Link>
-        </p>
-        <CurveChart realSol={0} price={0} markerText="Launch point" />
-        <div style={{ marginTop: 16 }}>
-          <div className="bigbar">
-            <div className="bigbar-fill" style={{ width: "0%" }} />
-          </div>
-          <div className="bar-caption">
-            <span>0 of 85 SOL saved so far</span>
-            <span>0%</span>
-          </div>
-        </div>
-      </div>
-
-      <div className="grid two section">
-        <div className="panel" style={{ margin: 0 }}>
-          <h2 className="panel-title">How the creator earns</h2>
-          <div className="stat-row">
-            <span className="k">Fee inside every trade</span>
-            <span className="v">2%</span>
-          </div>
-          <div className="stat-row">
-            <span className="k">Paid to the creator</span>
-            <span className="v">1% of every trade</span>
-          </div>
-          <div className="stat-row">
-            <span className="k">Paid to ViewMint</span>
-            <span className="v">1% of every trade</span>
-          </div>
-          <div className="stat-row">
-            <span className="k">Creator token allocation</span>
-            <span className="v">The creator gets 10 out of every 100 coins</span>
-          </div>
-          <div className="stat-row">
-            <span className="k">Creator lock</span>
-            <span className="v">
-              The creator's coins stay locked for 6 months, then come
-              out a little each month for a year
-            </span>
-          </div>
-          <p style={{ color: "var(--muted)", fontSize: 14, margin: "12px 0 0" }}>
-            The creator is paid at the moment of each trade. Views
-            never set the price.
-          </p>
-        </div>
-
-        <div className="panel" style={{ margin: 0 }}>
-          <h2 className="panel-title">Early buyer guard</h2>
-          <div className="guard">
-            <div className="guard-title">
-              <span className="live-dot" />
-              1% max buy guard · First 15 minutes
-            </div>
-            <p>
-              In the first 15 minutes, no one person can buy more
-              than 1 out of every 100 coins. Selling is never
-              limited.
-            </p>
-          </div>
-          <div className="stat-row" style={{ marginTop: 10 }}>
-            <span className="k">Total supply</span>
-            <span className="v">There are 1,000,000,000 coins in all</span>
-          </div>
-          <div className="stat-row">
-            <span className="k">Sold on the curve</span>
-            <span className="v">8 out of 10 are for sale</span>
-          </div>
-          <div className="stat-row">
-            <span className="k">Graduation</span>
-            <span className="v">When 85 SOL is collected, the coin grows up</span>
-          </div>
-        </div>
-      </div>
-
-
       <p style={{ margin: "26px 0 0" }}>
-        <Link
-          href={`/claim?channel=${c.channelId}`}
-          className="beat-quiet-action"
-        >
+        <Link href={`/claim?channel=${c.channelId}`} className="beat-quiet-action">
           Is this your channel? Claim this page
         </Link>
       </p>

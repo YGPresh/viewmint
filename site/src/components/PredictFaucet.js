@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useConnection, useWallet } from "@solana/wallet-adapter-react";
 import { PublicKey } from "@solana/web3.js";
 import { getAssociatedTokenAddressSync } from "@solana/spl-token";
@@ -9,44 +9,46 @@ import { MUSDC_MINT } from "../config/predict";
 import { signalMusdcBalance } from "../lib/useMusdcBalance";
 import { useWalletSession } from "../lib/walletSession";
 
-// The one click tester money slot on /predict. The promise is
-// the 1,000 test mUSDC: it comes from the pm-AMM mock USDC
-// faucet, the same POST the hackathon client tooling makes
-// (body { wallet: <address> }). The faucet's own answer says
-// what it sent: the mUSDC, and a small test SOL drip beside it
-// when its SOL reserve stands. That SOL is not decoration: a
-// wallet that has never received anything has no account on
-// the chain at all, and no trade can pay its fee until the
-// SOL lands.
+// The free test money button process (founder's crown, Dec 6,
+// 2026; built Dec 7, 2026). What stands on the page is ONE
+// button, "Try with free test money", and no paragraph: the
+// teaching moved inside the card the button opens. One tap
+// opens ONE card over the page, every time, for every visitor,
+// and the card opens on the visitor's own state: a wallet that
+// already claimed sees its balance and that it already claimed,
+// a fresh wallet sees the short honest ask. The card's button
+// reads Confirm; on Confirm the claim runs and the SAME card
+// shows the result, naming exactly what landed, never more.
+// States change in place inside the one card; it is a button
+// process, never a walk through screens. It stands at the head
+// of the markets on the board and inside a trade panel whose
+// wallet cannot trade yet.
+//
+// The claim roads stand exactly as proven. The promise is the
+// 1,000 test mUSDC: it comes from the pm-AMM mock USDC faucet,
+// the same POST the hackathon client tooling makes (body
+// { wallet: <address> }). The faucet's own answer says what it
+// sent: the mUSDC, and a small test SOL drip beside it when its
+// SOL reserve stands. That SOL is not decoration: a wallet that
+// has never received anything has no account on the chain at
+// all, and no trade can pay its fee until the SOL lands.
 //
 // The faucet serves one wallet per window. A wallet it has
 // already served is refused inside the window with its own
-// words ("already used the faucet"), and that refusal used to
-// be read here as a plain rate limit, telling a wallet that
-// already held its 1,000 test USDC that the test USDC could
-// not be sent. The slot now reads the wallet's purse from the
-// chain beside the faucet's answer and words its result from
-// both truths: an already served wallet that holds its test
-// USDC is told it holds it, and when the one missing piece is
-// the little test SOL for the chain fee, the slot first asks
-// the house drip (/api/sol-drip, the route that serves
-// exactly that missing leg) and otherwise names the two roads
-// that bring test SOL: the free test SOL page, and the
-// faucet's next serving when its window opens. The page's old
-// RPC airdrop leg stays gone: the cluster's RPC faucet is
-// closed (it answers 410, gone), so that leg only ever failed
-// in silence.
+// words ("already used the faucet"). The card words its result
+// from the faucet's answer and the wallet's purse read from
+// the chain: an already served wallet that holds its test USDC
+// is told it holds it, and when the one missing piece is the
+// little test SOL for the chain fee, the house drip
+// (/api/sol-drip, the route that serves exactly that missing
+// leg) is asked first, and otherwise the free test SOL page is
+// named. The page's old RPC airdrop leg stays gone: the
+// cluster's RPC faucet is closed (it answers 410, gone), so
+// that leg only ever failed in silence.
 //
-// With no wallet connected the slot follows the standing rule and
-// shows the shared Connect Wallet to Trade action, never a dead
-// button of its own.
-//
-// Redesign Wave 3 (Plan v2, Movement 4 and 5): the panel this
-// slot used to wear — its title and its paragraph of copy — is
-// gone. What remains is the one action itself, named "Try with
-// free test money", plus the status line the action earns when
-// it is used. It stands at the head of the markets on the
-// board and inside a trade panel whose wallet cannot trade yet.
+// With no wallet connected the slot follows the standing rule
+// and shows the shared Connect Wallet to Trade action, never a
+// dead button of its own.
 
 const FAUCET_URL = "https://pm-amm-devnet.vercel.app/api/faucet";
 const DEVNET_FAUCET = "https://faucet.solana.com";
@@ -67,16 +69,21 @@ export default function PredictFaucet() {
   // Connect action stands only when no address stands at all.
   const session = useWalletSession();
   const address = publicKey ? publicKey.toBase58() : session.address;
+
+  const [open, setOpen] = useState(false);
+  // The card's one face at a time: "ask" (a fresh wallet),
+  // "claimed" (the wallet already holds its test money), or
+  // "result" (exactly what the last claim landed). While a
+  // claim runs, busy holds the current face with its Confirm
+  // disabled and reading Sending.
+  const [view, setView] = useState("ask");
+  const [result, setResult] = useState(null);
   const [busy, setBusy] = useState(false);
-  const [msg, setMsg] = useState("");
-  // The button confesses its own state: while the request is in
-  // flight it says Sending with animated dots, and when a send
-  // lands it holds a Sent state with a check for a few
-  // seconds before returning to idle. No countdown anywhere:
-  // sends are event driven, not clock driven.
-  const [sent, setSent] = useState(false);
   const [dots, setDots] = useState(0);
-  const sentTimer = useRef(null);
+  // The wallet's purse, read when the address stands, so the
+  // card opens on the wallet's own state with no wait inside
+  // it. Undefined while unread; null when the read failed.
+  const [purse, setPurse] = useState(undefined);
 
   useEffect(() => {
     if (!busy) {
@@ -87,12 +94,16 @@ export default function PredictFaucet() {
     return () => clearInterval(t);
   }, [busy]);
 
-  useEffect(
-    () => () => {
-      if (sentTimer.current) clearTimeout(sentTimer.current);
-    },
-    []
-  );
+  // Escape closes the card, the same door the filter sheet
+  // keeps (ruling 7).
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape" && !busy) setOpen(false);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open, busy]);
 
   // The wallet's purse, read from the chain: its test USDC and
   // its test SOL. Null when the read itself fails, so a failed
@@ -118,6 +129,26 @@ export default function PredictFaucet() {
     }
   }
 
+  // Read the purse as the wallet stands, and keep it fresh for
+  // the card's state aware open.
+  useEffect(() => {
+    let live = true;
+    if (!address) {
+      setPurse(undefined);
+      return undefined;
+    }
+    setPurse(undefined);
+    readPurse().then((p) => {
+      if (live) setPurse(p);
+    });
+    return () => {
+      live = false;
+    };
+    // readPurse closes over this render's connection and
+    // address; the address is the trigger that matters.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [address]);
+
   // The house drip: the site's own route for the one state the
   // sponsor faucet cannot serve inside its window, a wallet
   // holding test USDC whose test SOL leg is missing. True only
@@ -139,9 +170,6 @@ export default function PredictFaucet() {
   }
 
   function markSent() {
-    setSent(true);
-    if (sentTimer.current) clearTimeout(sentTimer.current);
-    sentTimer.current = setTimeout(() => setSent(false), 4000);
     // The purse displays (header and trade panels) re-read at
     // once, and once more a few seconds on, when the send has
     // landed on the chain.
@@ -164,12 +192,72 @@ export default function PredictFaucet() {
     return m ? Number(m[1]) : null;
   }
 
-  async function onGet() {
-    if (!address) return;
+  const hasUsdc = purse != null && purse.musdc > 0;
+  const hasSol = purse != null && purse.sol >= FEE_SOL_MIN;
+
+  function openCard() {
+    setResult(null);
+    // A wallet already holding its test USDC opens on its own
+    // claimed state; anything else opens on the ask. A purse
+    // that could not be read opens on the ask too: the claim
+    // flow reads the truth from the faucet's own answer.
+    setView(hasUsdc ? "claimed" : "ask");
+    setOpen(true);
+  }
+
+  function finish(next) {
+    setResult(next);
+    setView("result");
+    setBusy(false);
+  }
+
+  // The claimed face's Confirm: the wallet holds its test USDC
+  // and the one missing piece is the little test SOL. Re-read
+  // the purse first (the SOL may have landed since the card
+  // opened), then ask the house drip for the leg.
+  async function claimMissingSol() {
     setBusy(true);
-    setSent(false);
-    if (sentTimer.current) clearTimeout(sentTimer.current);
-    setMsg("Asking for your free test money…");
+    const fresh = await readPurse();
+    if (fresh) setPurse(fresh);
+    if (fresh && fresh.sol >= FEE_SOL_MIN) {
+      setBusy(false);
+      return;
+    }
+    const held = (fresh && fresh.musdc) || (purse && purse.musdc) || 0;
+    const dripped = await tryHouseDrip();
+    if (dripped) {
+      markSent();
+      const after = await readPurse();
+      if (after) setPurse(after);
+      finish({
+        kind: "sent",
+        title: "Sent",
+        lines: [
+          "A little test SOL for the chain fee.",
+          `Your ${held.toLocaleString("en-US")} test USDC was already in this wallet. You can trade in a few seconds.`,
+        ],
+      });
+    } else {
+      finish({
+        kind: "info",
+        title: "One piece missing",
+        lines: [
+          `This wallet already holds ${held.toLocaleString("en-US")} test USDC.`,
+          "The missing piece is a little test SOL for the chain fee, and this wallet holds none yet.",
+          "The free test SOL page sends test SOL to any wallet.",
+        ],
+        link: { href: DEVNET_FAUCET, label: "faucet.solana.com" },
+      });
+    }
+  }
+
+  async function onConfirm() {
+    if (!address || busy) return;
+    if (view === "claimed") {
+      claimMissingSol();
+      return;
+    }
+    setBusy(true);
     let status = 0;
     let body = {};
     let res = null;
@@ -187,50 +275,70 @@ export default function PredictFaucet() {
     }
 
     if (!reached) {
-      setMsg(
-        "The free test money could not be reached from this browser, so nothing was sent. Check your connection and tap again."
-      );
-      setBusy(false);
+      finish({
+        kind: "none",
+        title: "Nothing sent",
+        lines: [
+          "The free test money could not be reached from this browser, so nothing was sent.",
+          "Check your connection and try again.",
+        ],
+      });
       return;
     }
 
     if (res.ok) {
       // The faucet's answer names its own SOL drip: a number
       // when the drip rode along, and a skip note when its
-      // reserve held the SOL back. The slot words its result
+      // reserve held the SOL back. The card words its result
       // from that answer, never from a guess.
       const solDrip = body && typeof body.sol === "number" ? body.sol : 0;
       const amount =
         body && typeof body.amount === "number" ? body.amount : 1000;
-      const musdcNote = `${amount.toLocaleString("en-US")} test USDC is on its way to your wallet${
-        solDrip
-          ? `, and a small test SOL drip of ${solDrip} SOL came with it`
-          : ""
-      }.`;
+      const amountText = amount.toLocaleString("en-US");
       if (solDrip) {
-        setMsg(`Done. ${musdcNote} You can trade on any market here.`);
+        markSent();
+        const fresh = await readPurse();
+        if (fresh) setPurse(fresh);
+        finish({
+          kind: "sent",
+          title: "Sent",
+          lines: [`${amountText} test USDC and test SOL for fees.`],
+        });
       } else {
         // The mUSDC landed but the SOL drip was skipped: the
         // wallet can hold test USDC and still be unable to
         // trade, because a trade's chain fee is paid in test
         // SOL. Give the house drip a moment to read the landed
         // purse and serve the missing leg; if it cannot, say
-        // exactly what is missing and name the page that
-        // sends test SOL.
+        // exactly what is missing and name the page that sends
+        // test SOL.
         await new Promise((r) => setTimeout(r, 3000));
         const dripped = await tryHouseDrip();
+        markSent();
+        const fresh = await readPurse();
+        if (fresh) setPurse(fresh);
         if (dripped) {
-          setMsg(
-            `Done. ${musdcNote} The faucet skipped its test SOL drip, so the house drip just sent the missing piece: a little test SOL for the chain fee. You can trade in a few seconds.`
-          );
+          finish({
+            kind: "sent",
+            title: "Sent",
+            lines: [
+              `${amountText} test USDC and test SOL for fees.`,
+              "The chain fee piece came from the house drip this time.",
+            ],
+          });
         } else {
-          setMsg(
-            `${musdcNote} The test SOL drip was skipped this time, and a trade needs a little test SOL for the chain fee. The free test SOL page will send you some: ${DEVNET_FAUCET}`
-          );
+          finish({
+            kind: "sent",
+            title: "Sent",
+            lines: [
+              `${amountText} test USDC.`,
+              "The test SOL did not land this time. A trade pays its chain fee in test SOL.",
+              "The free test SOL page sends it.",
+            ],
+            link: { href: DEVNET_FAUCET, label: "faucet.solana.com" },
+          });
         }
       }
-      markSent();
-      setBusy(false);
       return;
     }
 
@@ -242,83 +350,283 @@ export default function PredictFaucet() {
       // The faucet already served this wallet inside its
       // window, so nothing about this refusal is a missing
       // test USDC send. Read the purse and say the true state.
-      const purse = await readPurse();
-      if (purse && purse.musdc > 0 && purse.sol >= FEE_SOL_MIN) {
-        setMsg(
-          `This wallet already holds its free test money: ${purse.musdc.toLocaleString("en-US")} test USDC, and test SOL for the chain fee beside it, so it can trade now. The faucet serves one wallet at a time${
-            wait ? ` and opens to this wallet again in about ${wait} minutes` : ""
-          }.`
-        );
-        setBusy(false);
+      const p = await readPurse();
+      if (p) setPurse(p);
+      if (p && p.musdc > 0 && p.sol >= FEE_SOL_MIN) {
+        finish({
+          kind: "info",
+          title: "Already claimed",
+          lines: [
+            `This wallet already holds its free test money: ${p.musdc.toLocaleString("en-US")} test USDC, and test SOL for the chain fee beside it, so it can trade now.`,
+            ...(wait
+              ? [
+                  `The free test money opens to this wallet again in about ${wait} minutes.`,
+                ]
+              : []),
+          ],
+        });
         return;
       }
-      if (purse && purse.musdc > 0) {
+      if (p && p.musdc > 0) {
         // The state from Dec 4, 2026: the test USDC stands in
         // the wallet and the only missing piece is the little
         // test SOL for the chain fee. Ask the house drip for
-        // that leg first; if it cannot serve, name the two
-        // roads that bring test SOL, in plain words.
+        // that leg first; if it cannot serve, name the road
+        // that brings test SOL, in plain words.
         const dripped = await tryHouseDrip();
         if (dripped) {
-          setMsg(
-            `Done. Your wallet already held its ${purse.musdc.toLocaleString("en-US")} test USDC, and the one missing piece, a little test SOL for the chain fee, is on its way from the house drip. You can trade in a few seconds.`
-          );
           markSent();
+          const after = await readPurse();
+          if (after) setPurse(after);
+          finish({
+            kind: "sent",
+            title: "Sent",
+            lines: [
+              "A little test SOL for the chain fee.",
+              `Your ${p.musdc.toLocaleString("en-US")} test USDC was already in this wallet. You can trade in a few seconds.`,
+            ],
+          });
         } else {
-          setMsg(
-            `Your wallet already holds its ${purse.musdc.toLocaleString("en-US")} test USDC, so the test USDC is not the missing piece. The missing piece is a little test SOL for the chain fee, and this wallet holds none yet. The free test SOL page sends test SOL to any wallet: ${DEVNET_FAUCET} . Or tap here again${
-              wait ? ` in about ${wait} minutes` : " shortly"
-            }, when the faucet's next serving brings the test SOL with it.`
-          );
+          finish({
+            kind: "info",
+            title: "One piece missing",
+            lines: [
+              `This wallet already holds ${p.musdc.toLocaleString("en-US")} test USDC.`,
+              "The missing piece is a little test SOL for the chain fee, and this wallet holds none yet.",
+              "The free test SOL page sends test SOL to any wallet.",
+            ],
+            link: { href: DEVNET_FAUCET, label: "faucet.solana.com" },
+          });
         }
-        setBusy(false);
         return;
       }
       // The purse read found no test USDC (or could not read):
       // keep the faucet's own truth, that this wallet was
       // already served, with its wait when it named one.
-      setMsg(
-        `The faucet already served this wallet${wait ? `, and its next serving opens in about ${wait} minutes` : " a short while ago"}. If your test USDC is not showing yet, give the chain a few seconds and check your wallet again.`
-      );
-      setBusy(false);
+      finish({
+        kind: "info",
+        title: "Already claimed",
+        lines: [
+          "Free test money already went to this wallet.",
+          "If your test USDC is not showing yet, give the chain a few seconds and check your wallet again.",
+          ...(wait
+            ? [`Its next serving opens in about ${wait} minutes.`]
+            : []),
+        ],
+      });
       return;
     }
 
     if (status === 429) {
-      setMsg(
-        `The free test money is rate limited right now, so nothing was sent this minute.${
+      finish({
+        kind: "none",
+        title: "Nothing sent",
+        lines: [
+          "The free test money is rate limited right now, so nothing was sent this minute.",
           wait
-            ? ` Give it about ${wait} minutes and tap again.`
-            : " Give it a short while and tap again."
-        }`
-      );
+            ? `Give it about ${wait} minutes and tap again.`
+            : "Give it a short while and tap again.",
+        ],
+      });
     } else {
-      setMsg(
-        `The free test money could not send this time (${errText || "unknown error"}). Tap again in a moment.`
-      );
+      finish({
+        kind: "none",
+        title: "Nothing sent",
+        lines: [
+          "The free test money could not send this time.",
+          "Tap again in a moment.",
+        ],
+      });
     }
-    setBusy(false);
   }
+
+  if (!address) return <TradeConnect />;
 
   return (
     <div className="predict-faucet">
-      {address ? (
-        <button
-          type="button"
-          className="action tester-action"
-          onClick={onGet}
-          disabled={busy}
+      <button
+        type="button"
+        className="action tester-action"
+        onClick={openCard}
+      >
+        Try with free test money
+      </button>
+
+      {open && (
+        <div
+          className="claim-card-backdrop"
+          role="presentation"
+          onClick={() => {
+            if (!busy) setOpen(false);
+          }}
         >
-          {busy
-            ? `Sending${".".repeat(dots)}`
-            : sent
-              ? "✓ Sent"
-              : "Try with free test money"}
-        </button>
-      ) : (
-        <TradeConnect />
+          <div
+            className="claim-card"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Free test money"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {view === "result" && result ? (
+              <>
+                {result.kind === "sent" && (
+                  <span className="claim-card-check" aria-hidden="true">
+                    <svg
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="none"
+                    >
+                      <path
+                        d="M5 12.5l4.5 4.5L19 7.5"
+                        stroke="currentColor"
+                        strokeWidth="2.6"
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                      />
+                    </svg>
+                  </span>
+                )}
+                <h3 className="claim-card-title">{result.title}</h3>
+                {result.lines.map((line, i) => (
+                  <p className="claim-card-line" key={i}>
+                    {line}
+                  </p>
+                ))}
+                {result.link && (
+                  <p className="claim-card-line">
+                    <a
+                      href={result.link.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {result.link.label}
+                    </a>
+                  </p>
+                )}
+                {result.kind === "none" ? (
+                  <>
+                    <button
+                      type="button"
+                      className="action claim-card-confirm"
+                      onClick={() => {
+                        setResult(null);
+                        setView(hasUsdc ? "claimed" : "ask");
+                      }}
+                    >
+                      Try again
+                    </button>
+                    <button
+                      type="button"
+                      className="claim-card-quiet"
+                      onClick={() => setOpen(false)}
+                    >
+                      Done
+                    </button>
+                  </>
+                ) : (
+                  <button
+                    type="button"
+                    className="action claim-card-confirm"
+                    onClick={() => setOpen(false)}
+                  >
+                    Done
+                  </button>
+                )}
+              </>
+            ) : view === "claimed" ? (
+              <>
+                <h3 className="claim-card-title">Free test money</h3>
+                <p className="claim-card-line">
+                  This wallet already claimed its free test money.
+                </p>
+                <p className="claim-card-line">
+                  It holds{" "}
+                  <strong>
+                    {purse.musdc.toLocaleString("en-US")} test USDC
+                  </strong>
+                  {hasSol ? " and test SOL for the chain fee." : "."}
+                </p>
+                {!hasSol && (
+                  <p className="claim-card-line">
+                    The one piece still missing is{" "}
+                    <strong>a little test SOL</strong> for the chain
+                    fee.
+                  </p>
+                )}
+                {hasSol ? (
+                  <button
+                    type="button"
+                    className="action claim-card-confirm"
+                    onClick={() => setOpen(false)}
+                  >
+                    Done
+                  </button>
+                ) : (
+                  <>
+                    <button
+                      type="button"
+                      className="action claim-card-confirm"
+                      onClick={onConfirm}
+                      disabled={busy}
+                    >
+                      {busy
+                        ? `Sending${".".repeat(dots)}`
+                        : "Confirm"}
+                    </button>
+                    <button
+                      type="button"
+                      className="claim-card-quiet"
+                      onClick={() => setOpen(false)}
+                      disabled={busy}
+                    >
+                      Not now
+                    </button>
+                  </>
+                )}
+              </>
+            ) : (
+              <>
+                <h3 className="claim-card-title">Free test money</h3>
+                <p className="claim-card-line">
+                  One tap asks for two things:
+                </p>
+                <p className="claim-card-line">
+                  <strong>1,000 test USDC</strong> for trading
+                </p>
+                <p className="claim-card-line">
+                  <strong>A little test SOL</strong> for the chain fee
+                </p>
+                <p className="claim-card-line">
+                  Either part can land without the other.
+                </p>
+                <p className="claim-card-line">
+                  If the service is busy, neither may land.
+                </p>
+                <p className="claim-card-line">
+                  This card will say exactly what arrived.
+                </p>
+                <button
+                  type="button"
+                  className="action claim-card-confirm"
+                  onClick={onConfirm}
+                  disabled={busy}
+                >
+                  {busy ? `Sending${".".repeat(dots)}` : "Confirm"}
+                </button>
+                <button
+                  type="button"
+                  className="claim-card-quiet"
+                  onClick={() => setOpen(false)}
+                  disabled={busy}
+                >
+                  Not now
+                </button>
+              </>
+            )}
+          </div>
+        </div>
       )}
-      {msg && <p className="status tester-status">{msg}</p>}
     </div>
   );
 }

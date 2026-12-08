@@ -11,6 +11,11 @@ import { useTermsConsent } from "../lib/termsConsent";
 // here, and a wallet whose first agreement happens here is not
 // asked again at the trade surfaces. A wallet that has not
 // agreed yet still meets the tick here first.
+// The terms links carry no target="_blank" (Wave B, Dec 5,
+// 2026): phone in app browsers give a blank target tap no
+// window to open and swallow it, the house finding recorded
+// in SiteHead.js, so the Terms open in place like the
+// Telegram link does.
 
 export function useCreatorTermsAccepted(walletAddress) {
   return useTermsConsent(walletAddress);
@@ -22,7 +27,7 @@ export default function CreatorTermsTick({ accepted, onChange }) {
       <p className="terms-tick settled">
         <span>
           You have accepted the{" "}
-          <Link href="/terms" target="_blank">
+          <Link href="/terms">
             ViewMint Creator Terms (Part B)
           </Link>{" "}
           with this wallet.
@@ -39,7 +44,7 @@ export default function CreatorTermsTick({ accepted, onChange }) {
       />
       <span>
         I have read and accept the{" "}
-        <Link href="/terms" target="_blank">
+        <Link href="/terms">
           ViewMint Creator Terms (Part B)
         </Link>
         : claiming links my wallet to the page as creator of record,

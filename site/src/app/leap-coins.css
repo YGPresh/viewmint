@@ -1,0 +1,556 @@
+/* ============================================================
+   VISUAL REBUILD WAVE 3 (Dec 6, 2026) — Test trading, the coin
+   panels (TestTrade, FormatTrade) and the Coins surfaces.
+   Design pass B6, the panel stack (Tear Down 4.3), the folds
+   below the panels (Spec 2.7), the first trade card set
+   (Spec 3.6) and the chart doctrine (Spec 5.4). Loaded by the
+   test, coins and format pages only; every class is scoped
+   under .leap-coins. Tokens, sizes and radii are the design
+   sheet's — nothing new is invented here.
+   ============================================================ */
+
+/* ---------- The panel stack (Tear Down 4.3) ---------- */
+
+.leap-coins .coin-panel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.leap-coins .coin-figure-label {
+  display: block;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  margin-bottom: 4px;
+}
+
+.leap-coins .coin-price-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.leap-coins .coin-price-main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* The disc at modest head size (Density Pass, Dec 6): 64px beside the name and goal line. */
+.leap-coins .coin-id {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 16px;
+}
+.leap-coins .coin-id .coin-visual {
+  width: 64px;
+  height: 64px;
+}
+.leap-coins .coin-goal-read {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.leap-coins .coin-goal-pct {
+  color: var(--seed-bright);
+}
+
+/* The coin panels' amount field at a normal input height,
+   and the small muted lines under the primary button (Dec 7,
+   2026, the founder's coin panel squeeze). */
+.leap-coins .amount {
+  height: 46px;
+  padding: 10px 13px;
+}
+
+.leap-coins .coin-under-line {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--ink-quiet);
+}
+
+/* ---------- Side chips and the one primary button (6.4) ----
+   The chips choose the side and wear the quiet chip dress;
+   the button completes the trade and is the panel's only
+   seed fill. The two are never dressed alike. */
+
+.leap-coins .coin-side-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.leap-coins .coin-side-chip {
+  flex: 1 1 0;
+  min-height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: var(--tint-chip);
+  color: var(--ink-quiet);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background var(--dur-press, 180ms) var(--ease-fade, ease),
+    color var(--dur-press, 180ms) var(--ease-fade, ease);
+}
+
+.leap-coins .coin-side-chip.on {
+  background: var(--seed);
+  color: var(--seed-ink);
+}
+
+.leap-coins .coin-side-chip:disabled {
+  cursor: default;
+  opacity: 0.75;
+}
+
+/* One line since Dec 7, 2026 (the founder's coin panel
+   squeeze): the action and its amount ride side by side,
+   the coin's name already heads the page. */
+.leap-coins .coin-action {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 52px;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 16px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.leap-coins .coin-action:disabled {
+  background: var(--tint-quiet);
+  color: var(--ink-faint);
+  cursor: default;
+}
+
+.leap-coins .coin-action-side {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.leap-coins .coin-action-amount {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.leap-coins .coin-action .amount-dim {
+  opacity: 0.7;
+}
+
+.leap-coins .coin-receive-figure {
+  color: var(--ink);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.leap-coins .coin-receive-figure .amount-dim {
+  color: var(--ink-quiet);
+  opacity: 0.75;
+}
+
+.leap-coins .coin-balance-line {
+  margin: 0;
+  color: var(--ink-quiet);
+}
+
+.leap-coins .coin-balance-line b {
+  color: var(--ink);
+}
+
+/* The waiting dress (sheet B6): the signed out panel keeps
+   its full shape — the field and chips stand, quieted, and
+   the connect door stands where the primary button stands. */
+.leap-coins .coin-waiting .amount:disabled {
+  opacity: 0.65;
+}
+
+.leap-coins .coin-waiting .connect-panel {
+  margin: 0;
+}
+
+/* ---------- The chart (Spec 5.4) ----------
+   A fixed honest height, never a tall black box. Fewer than
+   three points render as the stat form, never a line. */
+
+.leap-coins .coin-chart-block {
+  margin-top: 16px;
+}
+
+.leap-coins .coin-chart-k {
+  display: block;
+  color: var(--ink-quiet);
+  margin-bottom: 8px;
+}
+
+.leap-coins .coin-chart-stat {
+  min-height: 120px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.leap-coins .coin-chart-stat-line {
+  margin: 0;
+  color: var(--ink-quiet);
+}
+
+.leap-coins .test-chart {
+  height: 180px;
+}
+
+/* ---------- Folds below the panels (Spec 2.7, Part 1) ---- */
+
+.leap-coins .coin-below {
+  margin-top: 20px;
+}
+
+.leap-coins .coin-folds {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
+}
+
+.leap-coins .vm-fold {
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.leap-coins .vm-fold-head {
+  min-height: 56px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 10px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.leap-coins .vm-fold-head::-webkit-details-marker {
+  display: none;
+}
+
+.leap-coins .fold-name {
+  color: var(--ink);
+}
+
+.leap-coins .fold-summary {
+  color: var(--ink-quiet);
+}
+
+.leap-coins .vm-fold-body {
+  padding: 0 20px 16px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.leap-coins .vm-fold-body p {
+  margin: 0 0 8px;
+}
+
+.leap-coins .vm-fold-body p:last-child {
+  margin-bottom: 0;
+}
+
+.leap-coins .vm-fold[open ] .vm-fold-body {
+  animation: vm-fade var(--dur-card, 320ms) var(--ease-fade, ease);
+}
+
+.leap-coins .coin-empty {
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  padding: 16px 20px;
+}
+
+.leap-coins .coin-empty p {
+  margin: 0;
+  color: var(--ink-quiet);
+}
+
+/* ---------- Coins page dead boxes (finding 41) ----------
+   The cover hugs its art instead of standing as a tall
+   striped panel, and the stat cards even out: one grid, one
+   height rhythm, no empty area under a number. */
+
+.leap-coins .coin-lead-cover svg,
+.leap-coins .format-banner svg {
+  height: 112px;
+}
+
+.leap-coins .coin-lead-cover,
+.leap-coins .format-banner {
+  border-radius: 20px;
+}
+
+.leap-coins .stat-grid {
+  align-items: stretch;
+}
+
+.leap-coins .stat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.leap-coins .stat-box .v {
+  margin-top: auto;
+}
+
+/* The contributors pool line wraps cleanly: the row's value
+   may take its own line whole, never a ragged mid-word wrap
+   against its label. */
+.leap-coins .coin-pool-row {
+  flex-wrap: wrap;
+  row-gap: 2px;
+}
+
+.leap-coins .coin-pool-row .v {
+  overflow-wrap: break-word;
+  min-width: 0;
+}
+
+.leap-coins .coin-pill-note {
+  margin: 10px 0 0;
+  color: var(--ink-quiet);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leap-coins .vm-fold[open ] .vm-fold-body {
+    animation: none;
+  }
+}
+
+/* The format page's second icon box (finding 41): the head
+   icon no longer stands alone in a tall box of its own —
+   it sits beside the title it belongs to, at its own size. */
+.leap-coins .format-head {
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+}
+
+/* ============================================================
+   REBUILD WAVE 1 · THE RECEIPT FIGURE (Dec 6, 2026): a
+   figure and its unit never part — the receive figure
+   stands on one line, whole, never with its unit stranded
+   on a line of its own.
+   ============================================================ */
+.leap-coins .coin-receive-figure {
+  white-space: nowrap;
+}
+
+/* ============================================================
+   REBUILD WAVE 2 (Dec 6, 2026) — the coin page order: the
+   chart stands under the identity and price, and the stats
+   ride as one compact row of small tiles, no giant empty
+   tiles, the combined views figure sitting in its tile
+   without dead space.
+   ============================================================ */
+
+.leap-coins .coin-stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin: 14px 0 16px;
+}
+
+.leap-coins .coin-stat-tile {
+  background: var(--tint-stat);
+  border-radius: 14px;
+  padding: 10px 10px 9px;
+  min-width: 0;
+}
+
+.leap-coins .coin-stat-tile .k {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  /* Index wave task 6 (Dec 6, 2026): tile labels never
+     clip — the nowrap ellipsis cut them mid word
+     (CHANNE…, COMBIN…, VIEWS P…). Labels wrap whole. */
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.3;
+}
+
+.leap-coins .coin-stat-tile .v {
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.25;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
+.leap-coins .coin-stat-tile .coin-stat-name {
+  font-size: 10.5px;
+  /* Task 6: the name in the tile wraps whole, never an
+     ellipsis mid word (Docum…). */
+  white-space: normal;
+  overflow: visible;
+  line-height: 1.3;
+}
+
+/* The facts at the coin page's head trim their padding:
+   three facts, read in one pass, no ceremony. */
+.leap-coins .coin-facts .stat-box {
+  padding: 12px 14px;
+}
+
+/* The standalone chart block the coin page mounts above
+   its stats row keeps a small air under the facts. */
+.leap-coins .coin-lead .coin-below {
+  margin-top: 2px;
+}
+
+/* The full scale step down (Dec 7, 2026, the founder's
+   sharpening on items 5 and 8): the whole panel steps down
+   together, toggle, field, receive figure and button, so
+   nothing inside the panel is the loudest thing on the page
+   except the trade action itself, and the panel completes
+   well under one phone screen. */
+.leap-coins .coin-trade-panel,
+.leap-coins .trade-panel.coin-trade {
+  padding: 14px;
+}
+
+.leap-coins .coin-panel-stack {
+  gap: 9px;
+}
+
+.leap-coins .coin-side-chip {
+  min-height: 38px;
+  font-size: 14px;
+}
+
+.leap-coins .amount {
+  height: 42px;
+  padding: 9px 12px;
+  font-size: 16px;
+}
+
+.leap-coins .coin-panel-stack .vm-wow-panel {
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.leap-coins .coin-panel-stack .coin-receive-figure {
+  font-size: 17px;
+}
+
+.leap-coins .coin-action {
+  min-height: 46px;
+  padding: 6px 12px;
+}
+
+.leap-coins .coin-action-side {
+  font-size: 15px;
+}
+
+.leap-coins .coin-action-amount {
+  font-size: 13.5px;
+}
+
+.leap-coins .preset {
+  padding: 5px 10px;
+  font-size: 13px;
+}
+
+
+/* The coin facts lane (Dec 7, 2026, items 16 and 21): one
+   row of three equal segments at one height, figures
+   stepped down, labels one short line each. The growth
+   hairline rides inside the third segment with its
+   percent. No segment wraps or takes full width. */
+.leap-coins .coin-facts-lane {
+  display: flex;
+  gap: 8px;
+  margin: 12px 0 4px;
+}
+
+.leap-coins .coin-fact-seg {
+  flex: 1 1 0;
+  min-width: 0;
+  background: var(--tint-card);
+  border-radius: 12px;
+  padding: 8px 10px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.leap-coins .coin-fact-seg .k {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.leap-coins .coin-fact-seg .v {
+  font-size: 15px;
+  font-weight: 800;
+  margin-top: 2px;
+  white-space: nowrap;
+}
+
+.leap-coins .coin-fact-sub {
+  font-size: 11px;
+  color: var(--ink-quiet);
+  white-space: nowrap;
+}
+
+.leap-coins .coin-lane-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 5px;
+}
+
+.leap-coins .coin-lane-track {
+  flex: 1;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(148, 184, 220, 0.16);
+  overflow: hidden;
+  display: block;
+}
+
+.leap-coins .coin-lane-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #059669, var(--accent-bright));
+  transition: width 0.6s ease;
+}
+
+.leap-coins .coin-lane-pct {
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--accent-bright);
+}

@@ -404,6 +404,19 @@ def update_first_seen(first_seen, channels, now_ts):
 
 
 def load_speed_points():
+    # Passes marked rounded in data/rounded-passes.json (Wave C,
+    # 2026-12-05) are skipped: the raw history is never rewritten,
+    # and a rounded reading is not an exact count, so it never
+    # enters the speed maths here either.
+    skip_ts = set()
+    sidecar = DATA / "rounded-passes.json"
+    if sidecar.exists():
+        try:
+            skip_ts = {p["ts"] for p in
+                       json.loads(sidecar.read_text()).get("passes", [])
+                       if p.get("ts") is not None}
+        except Exception:
+            skip_ts = set()
     by_video = {}
     for name in ("video-history.jsonl", "birth-history.jsonl"):
         path = DATA / name
@@ -416,6 +429,8 @@ def load_speed_points():
             try:
                 r = json.loads(line)
             except json.JSONDecodeError:
+                continue
+            if r.get("ts") in skip_ts:
                 continue
             by_video.setdefault(r["video_id"], []).append(r)
     for pts in by_video.values():
@@ -1008,7 +1023,20 @@ def format_groups(channels, channel_rows):
 
 def merge_baskets(groups, channel_rows):
     """Named baskets live in data/format-baskets.json (curated by
-    hand, drafted from real group output). Each basket points at one
+    hand, drafted from real group output). That file is the living
+    source for basket definitions: name, recipe, the group keys a
+    basket is built from, and extra_channel_ids, the individual
+    channels added by hand on top of those groups. It is NOT a
+    member list and never was: a basket's members are computed
+    here, from its groups plus its extra channels, and the true
+    member list of every basket is the one published in
+    data/formats-latest.json. The field was renamed from
+    channel_ids to extra_channel_ids on 2026-12-05 (Wave C),
+    after a sweep read the empty extra list of Documentary Story
+    as an empty basket: a rebuild reads the groups through the
+    keys, so the true groups publish, never emptied ones. The old
+    name is still read as a fallback so no older copy of the file
+    can silently drop its extra channels. Each basket points at one
     or more group keys and may add explicit channels; its live
     numbers are computed here from the groups and channel rows."""
     path = DATA / "format-baskets.json"
@@ -1058,7 +1086,8 @@ def merge_baskets(groups, channel_rows):
                             m["videos"].append(v)
                             have.add(v.get("id"))
                     m["videos"].sort(key=lambda v: -(v.get("views") or 0))
-        for cid in b.get("channel_ids", []):
+        for cid in b.get("extra_channel_ids",
+                         b.get("channel_ids", [])):
             if cid in seen:
                 continue
             row = row_by_id.get(cid)
@@ -1150,6 +1179,18 @@ def style_baskets(channels, channel_rows):
     behind it. A basket below the bar still stands in the
     data with its needs named, never rounded up."""
     row_by_id = {r["channel_id"]: r for r in channel_rows}
+    # Style basket coin records live in data/style-baskets.json,
+    # the curated source beside format-baskets.json: a style
+    # basket's coin stands there once it exists on chain, and
+    # every stage rebuild carries it into formats-latest.json.
+    style_defs = {}
+    style_path = DATA / "style-baskets.json"
+    if style_path.exists():
+        try:
+            for d in json.loads(style_path.read_text()):
+                style_defs[d["id"]] = d
+        except json.JSONDecodeError:
+            style_defs = {}
     desc_by_channel = {}
     audit_path = DATA / "category-audit-2026-12-01.json"
     if audit_path.exists():
@@ -1252,6 +1293,8 @@ def style_baskets(channels, channel_rows):
             "climbers": climbers,
             "sparkers": sparkers,
             "niches": niches,
+            "coin": (style_defs.get(
+                re.sub(r"[^a-z0-9]+", "-", label).strip("-")) or {}).get("coin"),
             "evidence": sorted(evidence,
                                key=lambda e: e["channel"] or ""),
         })

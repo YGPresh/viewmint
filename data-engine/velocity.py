@@ -40,15 +40,37 @@ MAJOR_SPEED = 50_000  # views per hour
 MAJOR_GAIN = 50_000   # views gained since the previous check
 
 
+def rounded_pass_ts():
+    """Timestamps of collector passes marked rounded in
+    data/rounded-passes.json (Wave C, 2026-12-05). The raw history
+    is append only and is never rewritten, so a poisoned pass stays
+    in the file; this sidecar is how every reader knows to skip
+    it. A missing or unreadable sidecar means no marked passes."""
+    path = DATA / "rounded-passes.json"
+    if not path.exists():
+        return set()
+    try:
+        data = json.loads(path.read_text())
+    except Exception:
+        return set()
+    return {p["ts"] for p in data.get("passes", []) if p.get("ts") is not None}
+
+
 def load_points():
     by_video = {}
     if not HISTORY.exists():
         return by_video
+    skip_ts = rounded_pass_ts()
     for line in HISTORY.read_text().splitlines():
         line = line.strip()
         if not line:
             continue
         r = json.loads(line)
+        if r.get("ts") in skip_ts:
+            # A reading from a marked rounded pass is not an exact
+            # count and never enters the speed maths, whichever
+            # side of the running highest it stands on.
+            continue
         by_video.setdefault(r["video_id"], []).append(r)
     for pts in by_video.values():
         pts.sort(key=lambda r: r["ts"])

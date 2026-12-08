@@ -3,6 +3,8 @@ import SiteHead, { SiteFoot } from "../../components/SiteHead";
 import BackLink from "../../components/BackLink";
 import ChannelAvatar from "../../components/ChannelAvatar";
 import HealthMark from "../../components/HealthMark";
+import W5bFold from "../../components/W5bFold";
+import "../leap-w5b.css";
 
 // Rising now: the discovery layer (launch wave, Dec 4, 2026).
 // These are channels the engine has caught and measured — radar
@@ -16,7 +18,7 @@ import HealthMark from "../../components/HealthMark";
 export const metadata = {
   title: "Rising now · ViewMint",
   description:
-    "Channels the ViewMint engine is watching: measured, verified, not yet on the board.",
+    "Channels we are counting that have not joined the main list yet, with their health score in plain band words.",
   openGraph: {
     title: "Rising now · ViewMint",
     description:
@@ -60,7 +62,7 @@ function Stat({ label, value }) {
 export default function RisingPage() {
   const rising = data.rising || [];
   return (
-    <main className="wrap">
+    <main className="wrap w5b rising">
       <SiteHead active="index" />
 
       <BackLink href="/" label="Back to the index" />
@@ -68,18 +70,17 @@ export default function RisingPage() {
       <section className="section-lg" style={{ marginTop: 10 }}>
         <h1 className="t-title section-head">Rising now</h1>
         <p className="section-sub">
-          Channels the engine is watching. Measured, not yet on the
-          board.
+          Channels on the way up that have not joined the main
+          list yet.
         </p>
-        <p className="health-gloss-note">
-          1.0 is where videos outpull subscribers
-        </p>
+        {/* Rebuild Wave 1 (Dec 6, 2026): the "How to read the
+            number" recipe fold is gone — the health recipe's
+            one home is How It Works. */}
 
         {rising.length === 0 ? (
           <p className="empty-note">
-            Nothing is sitting in the watch layer right now. The
-            engine sweeps daily, and what it catches lands here
-            first.
+            Nothing is sitting in the watch layer right now. New
+            catches land here first.
           </p>
         ) : (
           <div className="member-rows">
@@ -132,9 +133,7 @@ export default function RisingPage() {
         )}
 
         <p className="note">
-          These numbers are public. A channel joins the board when
-          its count is verified and its videos outpull its
-          subscribers.
+          These numbers are public.
         </p>
       </section>
 

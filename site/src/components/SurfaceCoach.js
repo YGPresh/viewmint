@@ -17,21 +17,21 @@ const SETS = {
   coins: [
     {
       title: "Coins, measured first",
-      body: "Every coin on this page belongs to a real channel or a real format, measured by the engine before it stands here. The coin trading today stands at the top.",
+      body: "Every coin on this page belongs to a real channel or a real format, with its real numbers standing behind it. The coin trading today stands at the top.",
     },
     {
       title: "The price line",
       body: "A coin's price moves as people buy and sell it on the price line. Buy when you believe the channel will grow, sell when you think it has peaked.",
     },
     {
-      title: "Test chain, test money",
-      body: "Everything here runs on the test chain with test money, so you can trade freely and learn the feel before any real money exists.",
+      title: "Test network, test money",
+      body: "Everything here runs on the test network with test money, so you can trade freely and learn the feel before any real money exists.",
     },
   ],
   "test-trading": [
     {
       title: "The live test coin",
-      body: "This coin trades for real on the test chain. Every number on this page is read from the chain itself, never written by us.",
+      body: "This coin trades for real on the test network. Every number on this page is read from the chain itself, never written by us.",
     },
     {
       title: "How the price moves",
@@ -48,18 +48,18 @@ const SETS = {
       body: "Every trade on a channel's coin pays its creator. If this is your channel, this page is where you prove it and open your claim.",
     },
     {
-      title: "Proof, two ways",
-      body: "Link your YouTube channel, or add the one line code we give you to your channel's About text. Either proof works.",
+      title: "Proof, one of three",
+      body: "Place the short code we give you in your channel description, sign a statement with your wallet, or record the claim and let our review team check your proof by hand. One is enough.",
     },
     {
       title: "Then it is automatic",
-      body: "Once the claim stands, the fees from every trade on your coin gather in your claim pool, ready for you to collect.",
+      body: "Once your claim is granted, your share of every trade goes to your wallet at the moment of the trade. Nothing waits anywhere for you to collect it.",
     },
   ],
   formats: [
     {
       title: "Formats, measured",
-      body: "A format is a repeatable video shape that many channels run. The engine measures every channel running one before the format stands here.",
+      body: "A format is a repeatable video shape that many channels run. Every channel running one stands here with its real numbers counted.",
     },
     {
       title: "Open a format",
@@ -77,6 +77,13 @@ export default function SurfaceCoach({ surface }) {
   const [mounted, setMounted] = useState(false);
   const [show, setShow] = useState(false);
   const [step, setStep] = useState(0);
+  // The guide opens as a slim bar (Dec 5, 2026, visual
+  // upgrade round): the full card used to land over the
+  // page's own first screen on Formats, Claim and Test
+  // trading alike, covering the very content it came to
+  // explain. It now arrives as one line naming itself,
+  // and the full card opens only on the visitor's tap.
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -96,6 +103,29 @@ export default function SurfaceCoach({ surface }) {
   function finish() {
     markCoachSeen(`surface:${surface}`);
     setShow(false);
+  }
+
+  if (!expanded) {
+    return (
+      <div className="vm-coach vm-coach-bar" role="dialog" aria-label={`First visit guide: ${card.title}`}>
+        <button
+          type="button"
+          className="vm-coach-bar-main"
+          onClick={() => setExpanded(true)}
+        >
+          <span className="vm-coach-kicker">First visit guide</span>
+          <span className="vm-coach-bar-title">{card.title} · Show me</span>
+        </button>
+        <button
+          type="button"
+          className="vm-coach-x"
+          aria-label="Close the guide"
+          onClick={finish}
+        >
+          ×
+        </button>
+      </div>
+    );
   }
 
   return (

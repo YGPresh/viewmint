@@ -1,9 +1,88 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { useWallet } from "@solana/wallet-adapter-react";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { useConnection, useWallet } from "@solana/wallet-adapter-react";
+import { LAMPORTS_PER_SOL } from "@solana/web3.js";
 import { useConnectAction } from "../lib/useConnectAction";
 import { useWalletSession } from "../lib/walletSession";
+import { useMusdcBalance, fmtTestUsdc } from "../lib/useMusdcBalance";
+
+// The visitor's SOL balance, read the way the trade panels
+// read it (connection.getBalance for the session's read key),
+// so the address menu can carry the balance inside it
+// (finding 56, Dec 6, 2026). Null until the first read lands
+// and cleared the moment the wallet changes, so one wallet's
+// money never stands over another wallet's name — the same
+// discipline lib/useMusdcBalance keeps for the purse.
+function useSolBalance() {
+  const { connection } = useConnection();
+  const { readKey } = useWalletSession();
+  const [sol, setSol] = useState(null);
+  const prevKeyRef = useRef(null);
+
+  useEffect(() => {
+    const k = readKey ? readKey.toBase58() : null;
+    if (prevKeyRef.current !== k) {
+      prevKeyRef.current = k;
+      setSol(null);
+    }
+  }, [readKey]);
+
+  const refresh = useCallback(async () => {
+    if (!readKey) {
+      setSol(null);
+      return;
+    }
+    try {
+      setSol((await connection.getBalance(readKey)) / LAMPORTS_PER_SOL);
+    } catch {
+      // A failed read leaves the last known figure standing.
+    }
+  }, [connection, readKey]);
+
+  useEffect(() => {
+    refresh();
+  }, [refresh]);
+
+  useEffect(() => {
+    if (!readKey) return;
+    const t = setInterval(refresh, 30000);
+    return () => clearInterval(t);
+  }, [refresh, readKey]);
+
+  return sol;
+}
+
+function fmtSol(n) {
+  return n.toLocaleString("en-US", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 4,
+  });
+}
+
+// The balance lines inside the address menu (finding 56):
+// test USDC from the house purse hook, test SOL from the
+// read above. Each line renders only once its read has
+// landed — a balance is never guessed.
+function MenuBalances() {
+  const { balance } = useMusdcBalance();
+  const sol = useSolBalance();
+  if (balance === null && sol === null) return null;
+  return (
+    <span className="wallet-menu-balances">
+      {balance !== null && (
+        <span className="wallet-menu-balance num">
+          Balance · {fmtTestUsdc(balance)} test USDC
+        </span>
+      )}
+      {sol !== null && (
+        <span className="wallet-menu-balance num">
+          {fmtSol(sol)} test SOL
+        </span>
+      )}
+    </span>
+  );
+}
 
 // The one wallet connection for the whole site, living in the
 // header. Connection state is global (the providers sit in the
@@ -63,6 +142,7 @@ export default function HeaderWallet() {
           {open && (
             <span className="wallet-menu" role="menu">
               <span className="wallet-menu-addr num">{addr}</span>
+              <MenuBalances />
               <span className="wallet-menu-note">
                 Remembered on this device. Your balances and
                 positions read from the chain; your wallet app
@@ -124,6 +204,7 @@ export default function HeaderWallet() {
       {open && (
         <span className="wallet-menu" role="menu">
           <span className="wallet-menu-addr num">{addr}</span>
+          <MenuBalances />
           <button
             type="button"
             className="wallet-menu-item"

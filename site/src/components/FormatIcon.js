@@ -369,7 +369,7 @@ export default function FormatIcon({ slug, name, label, kind, stage, size = 52 }
       aria-label={`${name} format icon`}
       style={{ flex: "none", borderRadius: Math.max(10, Math.round(size * 0.22)), display: "block" }}
     >
-      <rect x="1" y="1" width="62" height="62" rx="14" fill="#141c26" />
+      <rect x="1" y="1" width="62" height="62" rx="14" fill="#152420" />
       <circle cx="50" cy="10" r="27" fill={accent} opacity="0.15" />
       <rect
         x="1"
@@ -387,7 +387,7 @@ export default function FormatIcon({ slug, name, label, kind, stage, size = 52 }
         cy="54.5"
         r="3.4"
         fill={STAGE_DOT[stage] || "#3d5069"}
-        stroke="#141c26"
+        stroke="#152420"
         strokeWidth="1.6"
       />
     </svg>

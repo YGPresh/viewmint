@@ -151,7 +151,7 @@ function isTransportError(e) {
 function friendlyError(e) {
   const raw = (e && e.message ? e.message : String(e || "")).trim();
   if (isRateLimit(e)) {
-    return "The test chain is busy right now. Wait a few seconds and tap again.";
+    return "The test network is busy right now. Wait a few seconds and tap again.";
   }
   if (/invalid arguments/i.test(raw)) {
     return "That trade could not be put together. Nothing was sent, so try again in a moment.";
@@ -159,8 +159,24 @@ function friendlyError(e) {
   if (/reject|declined|cancel/i.test(raw)) {
     return "The wallet declined the request, so nothing was sent.";
   }
+  if (/walletnotready|not installed|no wallet/i.test(raw)) {
+    return "No wallet was found in this browser. Install a Solana wallet like Phantom, then come back and connect.";
+  }
+  if (/walletnotconnected|wallet not connected|not connected/i.test(raw)) {
+    return "Connect your wallet first, then try again.";
+  }
   if (/insufficient|not enough/i.test(raw)) {
     return "There is not enough test money for that trade. Claim free test USDC first, and keep a little test SOL for fees.";
+  }
+  if (
+    e &&
+    (e.name === "SendTransactionError" ||
+      e.transactionMessage ||
+      Array.isArray(e.logs))
+  ) {
+    // The chain itself answered with a failure: the trade was
+    // sent and refused, and no money moved.
+    return "It failed on the test network, and your money did not move.";
   }
   if (/blockhash not found|blockhashnotfound|blockheight exceeded/i.test(raw)) {
     // The chain window class, named before the market ended
@@ -178,7 +194,7 @@ function friendlyError(e) {
     // quote; this line is the belt for any road that still
     // reaches the error, in plain words instead of the raw
     // chain name.
-    return "Your wallet has no test SOL yet, so the chain cannot take its fee. Get free test money first: it brings a little test SOL with it.";
+    return "Your wallet has no test SOL yet, so the chain cannot take its fee. Get free test money first: it may bring a little test SOL with it, and if that part does not land, the free test money line will say what to do next.";
   }
   if (/expired/i.test(raw) && !/blockheight/i.test(raw)) {
     return "This market has ended, so trading is closed. Resolution comes from the data engine's recorded check at the deadline.";
@@ -193,7 +209,9 @@ function friendlyError(e) {
     // panel.
     return "The connection dropped while your trade was being prepared, before anything reached your wallet. Nothing was sent, so check the connection and tap Buy again.";
   }
-  return "Something went wrong on the test chain. Nothing was sent, so try again in a moment.";
+  // The honest fallback (Dec 7, 2026, the founder's error
+  // line ruling): never invent a cause.
+  return "Something went wrong on our side. Your money did not move. Try again.";
 }
 
 // The return landing's failure words, one per true class of
@@ -219,7 +237,7 @@ function returnFailureCopy(cls, verb, wasRebuilt) {
           " again and approve in the wallet promptly: a fresh window is fetched at the tap.";
   }
   if (cls === "ratelimit") {
-    return "The test chain is busy right now and did not take the signed trade. Nothing was sent. Wait a few seconds and tap " + act + " again.";
+    return "The test network is busy right now and did not take the signed trade. Nothing was sent. Wait a few seconds and tap " + act + " again.";
   }
   if (cls === "simulation") {
     return "The chain refused the signed trade in its final check before broadcast, so nothing was sent and nothing was charged. Tap " + act + " again; if it refuses twice, the market's own state has changed and the panel will show it.";
@@ -229,7 +247,7 @@ function returnFailureCopy(cls, verb, wasRebuilt) {
   }
   // transport and unknown: the broadcast's answer was lost, so
   // this panel cannot honestly say nothing landed.
-  return "The connection to the test chain dropped while the signed trade was being sent, so this panel cannot confirm whether it landed. Nothing more will be charged from here. Check the transaction receipt before tapping again, so the trade is never doubled.";
+  return "The connection to the test network dropped while the signed trade was being sent, so this panel cannot confirm whether it landed. Nothing more will be charged from here. Check the transaction receipt before tapping again, so the trade is never doubled.";
 }
 
 // Plain amount formatting for the payout preview: whole numbers
@@ -239,7 +257,7 @@ function fmtAmt(n) {
   return Number.isInteger(r) ? String(r) : r.toFixed(1);
 }
 
-export default function PredictTrade({ market, hero = false }) {
+export default function PredictTrade({ market, hero = false, inCard = false, detail = false }) {
   const { connection } = useConnection();
   const wallet = useWallet();
   const { publicKey, signTransaction } = wallet;
@@ -299,6 +317,13 @@ export default function PredictTrade({ market, hero = false }) {
   // payer. null until the first read lands.
   const [walletState, setWalletState] = useState(null);
   const [amount, setAmount] = useState("10");
+  // The last true amount (A8 rule 3, Wave 2 item 12): while the
+  // field holds no amount that can be computed, the buttons
+  // keep this figure, dimmed, and never flash an estimate.
+  const lastAmountRef = useRef("10");
+  useEffect(() => {
+    if (parseFloat(amount) > 0) lastAmountRef.current = amount;
+  }, [amount]);
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
   const [statusKind, setStatusKind] = useState("");
@@ -942,6 +967,32 @@ export default function PredictTrade({ market, hero = false }) {
   }
 
   const ended = chain && chain.endTs * 1000 <= Date.now();
+  // Crossed markets close (Rebuild Wave 2, Dec 6, 2026; the
+  // founder's ruling settling gate item 6): the moment the
+  // counted figure the page already carries passes the
+  // market's target, this panel stops taking picks — the
+  // boxes stop being buttons, the connect door and the
+  // funding gates step aside, and the amount field and Buy
+  // buttons never render. Settlement still happens on the
+  // count at the deadline, and a resolved market's claim
+  // road below is untouched by this state.
+  // The line this panel reads against (Dec 7, 2026): an
+  // upload market with no threshold is a one post market
+  // by its own question, so its line is one post — the
+  // same reading the board's sorts and crossed state use.
+  // Without it a decided one post market (L8) kept taking
+  // picks against a call that had already landed.
+  const line =
+    typeof market.threshold === "number"
+      ? market.threshold
+      : market.kind === "upload"
+        ? 1
+        : null;
+  const crossed =
+    line !== null &&
+    typeof market.currentViews === "number" &&
+    market.currentViews >= line;
+  const tradingOpen = !chain?.resolved && !ended && !crossed;
   const winner =
     chain && chain.resolved
       ? chain.winningSide === 1 || chain.winningSide === "yes"
@@ -961,7 +1012,7 @@ export default function PredictTrade({ market, hero = false }) {
   // the session store rather than from this render's state.
   async function swapIxSet(client, direction, amountIn, minOut, key = traderKey) {
     const m = await client.fetchMarket(marketPk);
-    if (!m) throw new Error("Market not found on the test chain.");
+    if (!m) throw new Error("Market not found on the test network.");
     const authority = m.authority;
     const ixs = [
       ataIx(key, key, client.yesMint(marketPk)),
@@ -1168,9 +1219,9 @@ export default function PredictTrade({ market, hero = false }) {
     let latest = null;
     for (let attempt = 0; attempt <= pauses.length; attempt++) {
       if (attempt > 0) {
-        setStatus("The test chain is busy right now. Trying your trade again…");
+        setStatus("The test network is busy right now. Trying your trade again…");
         await sleep(pauses[attempt - 1]);
-        setStatus("Quoting your trade on the test chain…");
+        setStatus("Quoting your trade on the test network…");
       }
       setStep(0);
       try {
@@ -1438,8 +1489,8 @@ export default function PredictTrade({ market, hero = false }) {
         setStatusKind("err");
         setStatus(
           !acct
-            ? "Your wallet has no test money yet, so there is nothing to trade with. Get free test money first: it takes a few seconds, and it brings a little test SOL for the chain fee with it."
-            : "Your wallet has no test USDC yet, so there is nothing to trade with. Get free test money first: it takes a few seconds, and it brings a little test SOL for the chain fee with it."
+            ? "Your wallet has no test money yet, so there is nothing to trade with. Get free test money first: it takes a few seconds, and it may bring a little test SOL for the chain fee with it. If that part does not land, the free test money line will say what to do next."
+            : "Your wallet has no test USDC yet, so there is nothing to trade with. Get free test money first: it takes a few seconds, and it may bring a little test SOL for the chain fee with it. If that part does not land, the free test money line will say what to do next."
         );
         return;
       }
@@ -1466,7 +1517,7 @@ export default function PredictTrade({ market, hero = false }) {
     setReceiptSig("");
     if (stepTimer.current) clearTimeout(stepTimer.current);
     setStep(0);
-    setStatus("Quoting your trade on the test chain…");
+    setStatus("Quoting your trade on the test network…");
     // Wave 7: a buy tap raises the coach event. PredictCoach
     // decides whether its wallet approval card is still owed
     // (first buy tap ever) and shows it beside the trade; the
@@ -1539,56 +1590,94 @@ export default function PredictTrade({ market, hero = false }) {
         setReceiptSig(e.sentSignature);
         setStatusKind("ok");
         setStatus(
-          `Trade sent. It is still confirming on the test chain. Transaction ${e.sentSignature}`
+          `Trade sent. It is still confirming on the test network. Transaction ${e.sentSignature}`
         );
         setLastTrade(direction === "usdcToYes" ? "yes" : "no");
-        recordFill({
-          wallet: effectiveAddress,
-          marketId: market.id,
-          side: direction === "usdcToYes" ? "yes" : "no",
-          amountIn: human,
-          amountOut: null,
-          priceYes:
-            chain && typeof chain.price === "number" ? chain.price : null,
-          signature: e.sentSignature,
-        });
+        // The hardened record (Dec 7, 2026, item 18): this
+        // road used to record at send time with the shares
+        // out unknown, a record that could never state the
+        // put-in and might never have confirmed. Now the
+        // fill is written from the confirmed transaction
+        // itself: the road waits for the confirmation,
+        // reads the shares that truly arrived out of the
+        // transaction's own balances, and records that. If
+        // the confirmation cannot be read, nothing records
+        // here and the Positions backfill rebuilds the fill
+        // from the chain on the next visit.
+        (async () => {
+          try {
+            let confirmed = false;
+            for (let i = 0; i < 30 && !confirmed; i++) {
+              const st = await connection.getSignatureStatus(
+                e.sentSignature
+              );
+              const v = st && st.value;
+              if (v && v.err) return;
+              if (
+                v &&
+                (v.confirmationStatus === "confirmed" ||
+                  v.confirmationStatus === "finalized")
+              ) {
+                confirmed = true;
+              } else {
+                await new Promise((r) => setTimeout(r, 1500));
+              }
+            }
+            if (!confirmed) return;
+            const tx = await connection.getParsedTransaction(
+              e.sentSignature,
+              { maxSupportedTransactionVersion: 0 }
+            );
+            if (!tx || !tx.meta) return;
+            const outMint = (
+              direction === "usdcToYes"
+                ? readClient.yesMint(marketPk)
+                : readClient.noMint(marketPk)
+            ).toBase58();
+            let before = 0;
+            let after = 0;
+            for (const b of tx.meta.preTokenBalances || []) {
+              if (b.owner === effectiveAddress && b.mint === outMint) {
+                before = b.uiTokenAmount.uiAmount || 0;
+              }
+            }
+            for (const b of tx.meta.postTokenBalances || []) {
+              if (b.owner === effectiveAddress && b.mint === outMint) {
+                after = b.uiTokenAmount.uiAmount || 0;
+              }
+            }
+            const received = after - before;
+            if (!(received > 0)) return;
+            recordFill({
+              wallet: effectiveAddress,
+              marketId: market.id,
+              side: direction === "usdcToYes" ? "yes" : "no",
+              amountIn: human,
+              amountOut: Math.round(received * 1e6) / 1e6,
+              priceYes:
+                chain && typeof chain.price === "number" ? chain.price : null,
+              signature: e.sentSignature,
+            });
+          } catch {
+            // The backfill on the Positions page rebuilds
+            // any fill this road could not record.
+          }
+        })();
         finishSteps();
         await refresh();
         signalMusdcBalance();
       } else {
-        // The step the trade reached stays lit, and the raw
-        // error's own short message rides in the status line
-        // as a Details suffix, so a failure names its own
-        // cause instead of wearing the generic sentence alone
-        // (the Dec 3, 2026 failure was indistinguishable from
-        // four other causes in a screenshot because the panel
-        // discarded exactly this). The error is logged too.
+        // The step the trade reached stays lit, and the
+        // failure shows as the one plain sentence for its
+        // true class (Dec 7, 2026, the founder's error line
+        // ruling): no raw wallet, chain or browser error
+        // text ever reaches the visitor, so the old Details
+        // suffix that carried the raw message is gone. The
+        // error is still logged for the house.
         console.error("Predict trade failed:", e);
         const friendly = friendlyError(e);
-        let detail = ((e && (e.details || e.message)) || "")
-          .trim()
-          .slice(0, 160);
-        // A raw browser fetch failure names no step and
-        // reads like the chain's own verdict ("Load failed"
-        // on WebKit, "Failed to fetch" on Chrome). When it
-        // is the whole detail, the friendly sentence above
-        // already names the true step, so the raw wording is
-        // dropped; when it rides inside a longer detail, it
-        // is translated into the same plain words.
-        if (/^(load failed|failed to fetch|fetch failed)$/i.test(detail)) {
-          detail = "";
-        } else if (/load failed|failed to fetch/i.test(detail)) {
-          detail = detail
-            .replace(/load failed/gi, "the connection dropped")
-            .replace(/failed to fetch/gi, "the connection dropped");
-        }
         setStatusKind("err");
-        setStatus(
-          `Trade did not go through. ${friendly}` +
-            (detail && !friendly.includes(detail)
-              ? ` Details: ${detail}`
-              : "")
-        );
+        setStatus(`Trade did not go through. ${friendly}`);
       }
     } finally {
       stopPrep();
@@ -1675,7 +1764,7 @@ export default function PredictTrade({ market, hero = false }) {
   }
 
   return (
-    <div className="predict-trade" ref={rootRef}>
+    <div className="predict-trade vm-money" ref={rootRef}>
       <TradeResultPop result={popResult} onClose={() => setPopResult(null)} />
       <WalletHandoffCard
         open={!!handoffCard}
@@ -1692,26 +1781,116 @@ export default function PredictTrade({ market, hero = false }) {
           stands at the panel's head and pins there (the
           sticky rule lives in leap-predict.css), so while
           any part of the panel is on screen the amount and
-          the Buy buttons always carry the name and the
-          question of the market they belong to. It renders
-          in every panel state, loading and unread included:
-          the identity comes from the market itself, never
-          from the chain read. */}
-      <div className="trade-mkt-head">
-        <span className="trade-mkt-name">{tradeShortName(market)}</span>
-        <span className="trade-mkt-q">{tradeShortQuestion(market)}</span>
-      </div>
+          the Buy buttons always carry the name of the market
+          they belong to. It renders in every panel state,
+          loading and unread included: the identity comes
+          from the market itself, never from the chain read.
+          The card merge (Dec 5, 2026, the founder's second
+          phone exercise the same day): the panel's only home
+          is inside a market card, and that card asks the
+          question itself, in full, a short scroll above the
+          panel — so inside a card the head carries the name
+          alone and the question stands exactly once on the
+          card. The name strip keeps its pinning job: a
+          trader deep in the panel still sees whose market
+          the amount and the Buy buttons belong to. */}
       {chain === undefined ? (
         <p className="status">
           <span className="live-dot pulse" aria-hidden="true" />
         </p>
       ) : chain === null ? (
         <p className="status err">
-          This market could not be read from the test chain just now.
+          This market could not be read from the test network just now.
         </p>
       ) : (
         <>
           <div className={`predict-price${flash ? ` flash-${flash}` : ""}`}>
+            {/* The price family's name, carried once at the
+                panel's head (Tear Down Pass, Part 4.2): PRICE
+                NOW. On the opened market (detail) this head is
+                the pair's only name and the pair itself exists
+                only as the panel's Buy buttons below — the
+                boxes and their probability bar are cut from
+                the opened view at the root, so one view can
+                never wear two price pairs again (Part 1.3).
+                On the board's cards the boxes stand under
+                this same name. */}
+            {/* Index wave task 3 (Dec 6, 2026; the founder's
+                panel ruling and tile anatomy): on the opened
+                market the price head, the status, the balance
+                and the holdings stop stacking as prose in one
+                long column and stand as compact stat tiles —
+                since the founder's compression (Dec 7, 2026)
+                one row of four, the coin page's standing
+                treatment, the holdings tile reading on one
+                line in compact form with its worth figure
+                kept. Every tile the same anatomy: the
+                label on top, a hairline margin line under
+                the label, the value under the line. No tile
+                label carries "your" or "you": the balance
+                tile's label is "USDC" with the bare amount
+                under the line, the holdings tile's label is
+                "Holdings" with its numbers only under the
+                line. The board's cards keep their boxes under
+                the PRICE NOW head below, untouched. */}
+            {detail ? (
+              <div className="trade-tiles">
+                <div className="trade-tile">
+                  <span className="tt-k">Price now</span>
+                  <span className="tt-v num">
+                    Yes {Math.round(chain.price * 100)}% · No{" "}
+                    {Math.round((1 - chain.price) * 100)}%
+                  </span>
+                </div>
+                <div className="trade-tile">
+                  <span className="tt-k">Status</span>
+                  <span className="tt-v">
+                    {chain.resolved
+                      ? `Settled ${winner}`
+                      : ended
+                        ? "Ended"
+                        : crossed
+                          ? "Target reached"
+                          : "Open"}
+                  </span>
+                </div>
+                {traderKey && walletState && (
+                  <div className="trade-tile">
+                    <span className="tt-k">USDC</span>
+                    <span className="tt-v num">
+                      {balances.musdc.toLocaleString("en-US")}
+                    </span>
+                  </div>
+                )}
+                {!(traderKey && walletState === null) && (
+                  <div className="trade-tile">
+                    <span className="tt-k">Holdings</span>
+                    <span className="tt-v num hold">
+                      {!traderKey || (balances.yes === 0 && balances.no === 0)
+                        ? "0 YES · 0 NO"
+                        : balances.yes > 0 && balances.no > 0
+                          ? `${balances.yes.toFixed(2)} YES · ${balances.no.toFixed(2)} NO · ${(
+                              balances.yes * chain.price +
+                              balances.no * (1 - chain.price)
+                            ).toFixed(2)} USDC`
+                          : balances.yes > 0
+                            ? `${balances.yes.toFixed(2)} YES · ${(
+                                balances.yes * chain.price +
+                                balances.no * (1 - chain.price)
+                              ).toFixed(2)} USDC`
+                            : `${balances.no.toFixed(2)} NO · ${(
+                                balances.yes * chain.price +
+                                balances.no * (1 - chain.price)
+                              ).toFixed(2)} USDC`}
+                    </span>
+                  </div>
+                )}
+              </div>
+            ) : (
+              <>
+            <span className="vm-micro mkt-figure-label price-now-label">
+              Price now
+            </span>
             {/* R1 (Redesign Wave 3): the Yes and No boxes are
                 equal width at every split, so a percentage
                 always prints whole inside its box, from 1/99
@@ -1736,10 +1915,11 @@ export default function PredictTrade({ market, hero = false }) {
                 );
                 // While trading stands open the boxes are real
                 // buttons and a tap acts (see onBox); once the
-                // market has ended or settled they go back to
-                // plain display, beside the status line that
-                // says so, and promise nothing.
-                return !chain.resolved && !ended ? (
+                // market has ended, settled, or crossed its
+                // target they go back to plain display, beside
+                // the status line that says so, and promise
+                // nothing.
+                return tradingOpen ? (
                   <button
                     key={side}
                     type="button"
@@ -1770,20 +1950,84 @@ export default function PredictTrade({ market, hero = false }) {
                 style={{ width: `${(1 - chain.price) * 100}%` }}
               />
             </div>
-            <p className="leap-status">
-              <span>
-                <b>{chain.resolved ? `Settled ${winner}` : ended ? "Ended" : "Open"}</b>
-                On the test chain
-              </span>
-            </p>
+            {hero ? (
+              <p className="vm-small price-pair-line">
+                Yes and No always add to 100, because they are
+                two halves of one call.
+              </p>
+            ) : (
+              <p className="vm-small price-pair-line">
+                The percent on each side is the chance this market
+                gives that side of being right.
+              </p>
+            )}
+              </>
+            )}
+            {/* The status paragraph stands on the board's
+                cards only: on the opened market the word
+                lives in the Status tile above (task 3). */}
+            {!detail && (
+              <p className="leap-status">
+                <span>
+                  <b>{chain.resolved ? `Settled ${winner}` : ended ? "Ended" : crossed ? "Target reached" : "Open"}</b>
+                  On the test network
+                </span>
+              </p>
+            )}
+            {/* The crossed state's plain sentence (Rebuild
+                Wave 2, Dec 6, 2026; the founder's crossed
+                markets close ruling replaces the old stays
+                open paragraph whole): the target has been
+                reached, this market is closed for new picks,
+                and winners collect after the deadline count
+                is recorded. The trade controls below never
+                render in this state (tradingOpen), so this
+                line is the whole of the panel's offer. */}
+            {detail && crossed && !chain.resolved && !ended && (
+                <p className="vm-small trade-crossed">
+                  {market.kind === "basket"
+                    ? "These videos have passed their combined target. "
+                    : market.kind === "video"
+                      ? "This video has passed its target. "
+                      : "This market has passed its target. "}
+                  This market is closed for new picks. Winners collect
+                  after the count at the deadline,{" "}
+                  {(market.deadlineText || "").replace(/, \d{4}$/, "")},
+                  is recorded.
+                </p>
+              )}
           </div>
 
-          {traderKey && (
-            <p className="status">
-              You hold <b>{balances.yes.toFixed(2)} YES</b> and{" "}
-              <b>{balances.no.toFixed(2)} NO</b> on this market.
-            </p>
-          )}
+          {/* The balance and the standing line (Index wave
+              task 3, Dec 6, 2026): on the opened market both
+              live in the stat tiles at the panel's head now —
+              the USDC tile under the balance paragraph's exact
+              old condition (a true read only, never a guessed
+              zero), the Holdings tile under the standing
+              line's exact old condition. The prose paragraphs
+              stand on the board's cards only. */}
+          {!detail &&
+            (traderKey && walletState === null ? null : (
+              <p className="status vm-small trade-standing">
+                {!traderKey || (balances.yes === 0 && balances.no === 0) ? (
+                  "You hold nothing in this market yet."
+                ) : (
+                  <>
+                    You hold <b>{balances.yes.toFixed(2)} YES</b> and{" "}
+                    <b>{balances.no.toFixed(2)} NO</b> on this market, worth
+                    about{" "}
+                    <b>
+                      {(
+                        balances.yes * chain.price +
+                        balances.no * (1 - chain.price)
+                      ).toFixed(2)}{" "}
+                      test USDC
+                    </b>{" "}
+                    at the prices above.
+                  </>
+                )}
+              </p>
+            ))}
 
           {/* Fix Wave 6: the connect prompt stands on the
               hero card only (and in the guide strip below the
@@ -1791,7 +2035,12 @@ export default function PredictTrade({ market, hero = false }) {
               same two lines ten times down the page; those
               cards now carry their prices and status alone
               until a wallet connects. */}
-          {!chain.resolved && !ended && !traderKey && hero && (
+          {/* Density pass (Dec 6, 2026): the featured card
+              that carried this slot on the list is gone, so
+              the opened market's panel carries the connect
+              door itself — a signed out visitor meets it
+              inside the decision block, not nowhere. */}
+          {tradingOpen && !traderKey && (hero || detail) && (
             <div className="connect-slot">
               <TradeConnect />
               <p className="status">
@@ -1801,7 +2050,7 @@ export default function PredictTrade({ market, hero = false }) {
             </div>
           )}
 
-          {!chain.resolved && !ended && traderKey && gateState === "lacksSol" && (
+          {tradingOpen && traderKey && gateState === "lacksSol" && (
             <div className="predict-gate">
               <p className="status">
                 You hold {balances.musdc.toLocaleString("en-US")} test
@@ -1815,7 +2064,7 @@ export default function PredictTrade({ market, hero = false }) {
             </div>
           )}
 
-          {!chain.resolved && !ended && traderKey && gateState === "lacksUsdc" && (
+          {tradingOpen && traderKey && gateState === "lacksUsdc" && (
             <div className="predict-gate">
               <p className="status">
                 Your wallet holds test SOL for the chain fee, but no
@@ -1826,7 +2075,7 @@ export default function PredictTrade({ market, hero = false }) {
             </div>
           )}
 
-          {!chain.resolved && !ended && traderKey && gateState === "empty" && (
+          {tradingOpen && traderKey && gateState === "empty" && (
             <div className="predict-gate">
               <p className="status">
                 Your wallet has no test money yet, so there is
@@ -1838,7 +2087,7 @@ export default function PredictTrade({ market, hero = false }) {
             </div>
           )}
 
-          {!chain.resolved && !ended && traderKey && !purseEmpty && (
+          {tradingOpen && traderKey && !purseEmpty && (
             <>
               <label className="field" htmlFor={`amt-${market.id}`}>
                 Amount of test USDC to trade
@@ -1864,15 +2113,37 @@ export default function PredictTrade({ market, hero = false }) {
                 value={amount}
                 onChange={(e) => changeAmount(e.target.value)}
               />
-              <TermsTick accepted={accepted} onChange={setAccepted} />
-              {preview && preview.yes !== null && (
+              {/* The accepted terms panel dies once accepted
+                  (Dec 7, 2026, the founder's compression):
+                  on the opened market an accepted wallet
+                  renders nothing here, a full panel saved on
+                  every visit; the unaccepted state keeps its
+                  panel and its accept action exactly. */}
+              {(!detail || !accepted) && (
+                <TermsTick accepted={accepted} onChange={setAccepted} />
+              )}
+              {/* YOU RECEIVE (Part 4.2): the received figure
+                  carries its name above it on the opened
+                  view, once, over the preview lines that
+                  state what the amount buys on each side. */}
+              {detail && preview && (preview.yes !== null || preview.no !== null) && (
+                <p className="status receive-line">
+                  You receive about{" "}
+                  <b>
+                    {fmtAmt(picked === "no" ? preview.no : preview.yes)}{" "}
+                    {picked === "no" ? "NO" : "YES"}
+                  </b>
+                  {" · "}pays the same in test USDC if that side wins
+                </p>
+              )}
+              {!detail && preview && preview.yes !== null && (
                 <p className="status">
                   {fmtAmt(preview.amount)} test USDC buys about{" "}
                   {fmtAmt(preview.yes)} YES. If YES wins, it pays about{" "}
                   {fmtAmt(preview.yes)} test USDC.
                 </p>
               )}
-              {preview && preview.no !== null && (
+              {!detail && preview && preview.no !== null && (
                 <p className="status">
                   {fmtAmt(preview.amount)} test USDC buys about{" "}
                   {fmtAmt(preview.no)} NO. If NO wins, it pays about{" "}
@@ -1880,31 +2151,67 @@ export default function PredictTrade({ market, hero = false }) {
                 </p>
               )}
               <div className="predict-actions" ref={actionsRef}>
+                {/* The pair's buttons, rebuilt (top priority
+                    fault fix, Dec 6, 2026): the one line label
+                    — side, amount and percent in a row — ran
+                    off both edges of the connected panel at
+                    phone width and collided in the middle. Each
+                    button now stands on two lines: the side on
+                    line one, the amount on line two, both whole
+                    at Button size at every amount length; the
+                    percent stands named at the panel's PRICE
+                    NOW head (the opened view) or in the boxes
+                    under it (the board's cards). The money
+                    doctrine stands: the label carries its side
+                    and its amount, and both buttons stay
+                    equal. */}
                 <button
-                  className={`action btn-primary${picked === "yes" ? " picked" : ""}`}
+                  className={`action yes btn-primary trade-action${picked === "yes" ? " picked" : ""}`}
                   onClick={() => onTrade("usdcToYes")}
                   disabled={!traderKey || busy || !accepted}
                 >
-                  {busy && workingAction === "yes" ? "Working…" : "Buy Yes"}
-                  {chain && (
-                    <span className="buy-price">
-                      {(chain.price * 100).toFixed(0)}%
-                    </span>
+                  {busy && workingAction === "yes" ? (
+                    "Working…"
+                  ) : (
+                    <>
+                      <span className="trade-action-side">Buy Yes</span>
+                      <span className="trade-action-amount num">
+                        <span className={parseFloat(amount) > 0 ? undefined : "amount-dim"}>
+                          {parseFloat(amount) > 0 ? amount : lastAmountRef.current}
+                        </span>{" "}
+                        test USDC
+                      </span>
+                    </>
                   )}
                 </button>
                 <button
-                  className={`action no btn-secondary${picked === "no" ? " picked" : ""}`}
+                  className={`action no btn-secondary trade-action${picked === "no" ? " picked" : ""}`}
                   onClick={() => onTrade("usdcToNo")}
                   disabled={!traderKey || busy || !accepted}
                 >
-                  {busy && workingAction === "no" ? "Working…" : "Buy No"}
-                  {chain && (
-                    <span className="buy-price">
-                      {((1 - chain.price) * 100).toFixed(0)}%
-                    </span>
+                  {busy && workingAction === "no" ? (
+                    "Working…"
+                  ) : (
+                    <>
+                      <span className="trade-action-side">Buy No</span>
+                      <span className="trade-action-amount num">
+                        <span className={parseFloat(amount) > 0 ? undefined : "amount-dim"}>
+                          {parseFloat(amount) > 0 ? amount : lastAmountRef.current}
+                        </span>{" "}
+                        test USDC
+                      </span>
+                    </>
                   )}
                 </button>
               </div>
+              {/* The fee line under the buttons (Dec 7, 2026,
+                  the founder's compression): out of the
+                  middle of the trade block, in the panel's
+                  smaller muted style, its words exactly as
+                  they stood. */}
+              <p className="fee-line">
+                Fee: 2 percent on each trade: 1 percent to the market creator, 1 percent to the protocol. ViewMint takes no part.
+              </p>
             </>
           )}
 
@@ -2015,14 +2322,8 @@ export default function PredictTrade({ market, hero = false }) {
             </div>
           )}
 
+          {!detail && (
           <div className="format-members mkt-foot-links">
-            <a
-              href={`https://pm-amm-devnet.vercel.app/market/${market.onChain.marketId}`}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open in the market app
-            </a>
             <a
               href={`https://solscan.io/account/${market.onChain.marketPda}?cluster=devnet`}
               target="_blank"
@@ -2031,6 +2332,7 @@ export default function PredictTrade({ market, hero = false }) {
               Market on Solscan
             </a>
           </div>
+          )}
         </>
       )}
     </div>

@@ -22,6 +22,7 @@ import {
 } from "../config/testCoin";
 import InteractiveChart from "./InteractiveChart";
 import { useWalletSession } from "../lib/walletSession";
+import { recordCoinFill } from "../lib/coinLedger";
 import {
   handTransactionToPhantom,
   takePhantomSignResult,
@@ -30,8 +31,10 @@ import {
   takeSignRetryIntent,
 } from "../lib/phantomLink";
 import { coachSeen, markCoachSeen } from "../lib/coachMarks";
-import TermsTick, { useTermsAccepted } from "./TermsTick";
+import { useTermsAccepted } from "./TermsTick";
 import GrowFill from "./GrowFill";
+import CoinBelow from "./CoinBelow";
+import CoinFold from "./CoinFold";
 
 const TOKEN_UNIT = 10 ** TOKEN_DECIMALS;
 const GRADUATION_SOL = 85;
@@ -210,6 +213,38 @@ function fmtTokensCompact(n) {
   }).format(n);
 }
 
+// A raw GMT timestamp never reaches the page (free roam,
+// Dec 6, 2026): a launch date stands in plain words.
+function plainDate(sec) {
+  if (!sec) return "";
+  return new Date(sec * 1000).toLocaleDateString([], {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+}
+
+// What an amount buys, worked out from the coin's live curve
+// state with the program's own maths (2 percent fee inside,
+// constant product, a sell capped by the real pot). This is
+// the received figure's rendering only: the trade itself is
+// still built and simulated exactly as before.
+function estimateBuyTokens(coin, sol) {
+  const net = sol * 0.98;
+  const k = coin.vSol * coin.vTok;
+  const newVTok = k / (coin.vSol + net);
+  return Math.max(coin.vTok - newVTok, 0);
+}
+
+function estimateSellSol(coin, tokens) {
+  const k = coin.vSol * coin.vTok;
+  const newVTok = coin.vTok + tokens;
+  let gross = coin.vSol - k / newVTok;
+  if (gross > coin.realSol) gross = coin.realSol;
+  return Math.max(gross * 0.98, 0);
+}
+
 function fmtClock(totalSeconds) {
   const s = Math.max(0, Math.floor(totalSeconds));
   const m = Math.floor(s / 60);
@@ -231,15 +266,21 @@ function fmtTradeTime(t) {
   });
 }
 
-// The coin's face, drawn from its own numbers in the cover
-// language (see FormatCover): a deep panel disc, the fine
-// diagonal grain, an emerald ring — and the ring's lit arc is
-// the coin's graduation progress, the share of the 85 SOL goal
-// collected so far, read from the same chain state the panel
-// below prints. Pure SVG, drawn at render, nothing to load.
+// The coin's face, drawn from its own numbers (Dec 5, 2026,
+// visual upgrade round, the board's vote on the coin
+// picture): the old face carried its graduation progress as
+// a lit arc on a ring, a figure a stranger had to be taught
+// to read, over a hatched ground. The seats voted 6 to 2 to
+// 1 for the rising fill: the emerald now rises up the disc
+// from its foot, and the height of the rise IS the share of
+// the 85 SOL goal collected so far, the same chain state the
+// panel below prints as a number. A stranger reads a rising
+// coin in one look, no legend. The V stands in the house's
+// light colour, readable on the deep ground and on the fill
+// alike. Pure SVG, drawn at render, nothing to load.
 function CoinVisual({ pct }) {
-  const C = 2 * Math.PI * 15.5;
   const lit = Math.max(0, Math.min(pct || 0, 100));
+  const fillH = (44 * lit) / 100;
   return (
     <svg
       className="coin-visual"
@@ -247,33 +288,34 @@ function CoinVisual({ pct }) {
       width="48"
       height="48"
       role="img"
-      aria-label="ViewMint test coin"
+      aria-label={`ViewMint test coin, ${lit.toFixed(1)} percent of the way to graduation`}
     >
       <defs>
         <clipPath id="coinvisual-clip">
           <circle cx="24" cy="24" r="22" />
         </clipPath>
+        <linearGradient id="coinvisual-fill" x1="0" y1="1" x2="0" y2="0">
+          <stop offset="0" stopColor="#059669" />
+          <stop offset="1" stopColor="#34d399" />
+        </linearGradient>
       </defs>
-      <circle cx="24" cy="24" r="22" fill="#10161e" stroke="#1e293b" />
-      <g clipPath="url(#coinvisual-clip)" stroke="#1e293b" strokeWidth="1" opacity="0.55">
-        <path d="M-6 30 L30 -6" />
-        <path d="M-6 42 L42 -6" />
-        <path d="M6 54 L54 6" />
-        <path d="M18 54 L54 18" />
+      <circle cx="24" cy="24" r="22" fill="#082e24" stroke="rgba(16, 90, 70, 0.5)" />
+      <g clipPath="url(#coinvisual-clip)">
+        {fillH > 0 && (
+          <>
+            <rect
+              x="2"
+              y={46 - fillH}
+              width="44"
+              height={fillH}
+              fill="url(#coinvisual-fill)"
+            />
+            <rect x="2" y={46 - fillH} width="44" height="1.6" fill="#a7f3d0" opacity="0.85" />
+          </>
+        )}
       </g>
-      <circle cx="24" cy="24" r="15.5" fill="none" stroke="#1e293b" strokeWidth="2.5" />
-      <circle
-        cx="24"
-        cy="24"
-        r="15.5"
-        fill="none"
-        stroke="#10b981"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        strokeDasharray={`${((lit / 100) * C).toFixed(2)} ${C.toFixed(2)}`}
-        transform="rotate(-90 24 24)"
-      />
-      <text x="24" y="29.5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#34d399">
+      <circle cx="24" cy="24" r="19.5" fill="none" stroke="rgba(16, 90, 70, 0.5)" strokeWidth="1" opacity="0.8" />
+      <text x="24" y="29.5" textAnchor="middle" fontSize="13" fontWeight="800" fill="#f2f6f3">
         V
       </text>
     </svg>
@@ -328,10 +370,10 @@ async function readWithRetry(fn) {
 // Devnet hint whenever the failure smells like a network mismatch
 // (Phantom shows a blocked request warning in that case). No raw
 // error text, code or JSON ever reaches the page.
-function friendlyTradeError(e) {
+function friendlyTradeError(e, leg) {
   const raw = (e && e.message ? e.message : String(e || "")).trim();
   if (isRateLimit(e)) {
-    return "The test chain is busy right now. Wait a few seconds and tap again.";
+    return "The test network is busy right now. Wait a few seconds and tap again.";
   }
   if (/invalid arguments/i.test(raw)) {
     return "That trade could not be put together. Nothing was sent, so try again in a moment.";
@@ -342,10 +384,36 @@ function friendlyTradeError(e) {
   if (/reject|declined|cancel/i.test(raw)) {
     return "The wallet declined the request, so nothing was sent.";
   }
-  if (/insufficient|not enough/i.test(raw)) {
-    return "There is not enough test SOL for that trade. Use the Get Free Test SOL button first.";
+  if (/reject|declined|cancel/i.test(raw)) {
+    return "The wallet declined the request, so nothing was sent.";
   }
-  return "Something went wrong on the test chain. Nothing was sent, so try again in a moment.";
+  if (/walletnotready|not installed|no wallet/i.test(raw)) {
+    return "No wallet was found in this browser. Install a Solana wallet like Phantom, then come back and connect.";
+  }
+  if (/walletnotconnected|wallet not connected|not connected/i.test(raw)) {
+    return "Connect your wallet first, then try again.";
+  }
+  if (/insufficient|not enough/i.test(raw)) {
+    // The short leg is named (Dec 7, 2026): a sell that
+    // cannot cover names the coin, a buy names the SOL.
+    return leg === "coin"
+      ? "There is not enough of this coin in your wallet to sell that much."
+      : "There is not enough test SOL for that trade. Use the Get Free Test SOL button first.";
+  }
+  if (/failed to fetch|fetch failed|load failed|network|timeout|timed out|socket|econn|bad gateway|gateway timeout|service unavailable|\b502\b|\b503\b|\b504\b/i.test(raw)) {
+    return "No connection to the test network right now. Check your network and try again. Nothing was sent.";
+  }
+  if (
+    e &&
+    (e.name === "SendTransactionError" ||
+      e.transactionMessage ||
+      Array.isArray(e.logs))
+  ) {
+    return "It failed on the test network, and your money did not move.";
+  }
+  // The honest fallback (Dec 7, 2026, the founder's error
+  // line ruling): never invent a cause.
+  return "Something went wrong on our side. Your money did not move. Try again.";
 }
 
 export default function TestTrade() {
@@ -400,6 +468,10 @@ export default function TestTrade() {
   const [myTokens, setMyTokens] = useState(0);
   const [mySol, setMySol] = useState(null);
   const [buyAmount, setBuyAmount] = useState("0.5");
+  // One panel, one side at a time (Tear Down Pass 6.4): the
+  // chips at the panel head choose the side, the one primary
+  // button at its foot completes it.
+  const [side, setSide] = useState("buy");
   const [sellAmount, setSellAmount] = useState("");
   const [busy, setBusy] = useState(false);
   const [status, setStatus] = useState("");
@@ -489,7 +561,8 @@ export default function TestTrade() {
   }
   const [fees, setFees] = useState(null); // { creator, house } in SOL, from chain history
   const [trades, setTrades] = useState([]); // replayed trades, oldest first
-  const [historyReady, setHistoryReady] = useState(false);
+  const [historySettled, setHistorySettled] = useState(false);
+  const [historyComplete, setHistoryComplete] = useState(true);
   const [tf, setTf] = useState("all");
   const [faucetBusy, setFaucetBusy] = useState(false);
   const [faucetMsg, setFaucetMsg] = useState("");
@@ -511,9 +584,18 @@ export default function TestTrade() {
 
   // Fill an amount field with a share of a live balance (25, 50, 75
   // or 100 percent), trimmed so the field stays clean and editable.
+  // The full share holds back the network fee reserve (Dec 5, 2026,
+  // design upgrade round, Finance guard): filling the whole SOL
+  // balance left nothing behind to pay the network fee, so the
+  // trade the preset set up could not land. Part shares stay exact
+  // shares of the balance. The sell road never passes through
+  // here: it fills through fillShareTokens below, and its full
+  // share stays whole, as Finance ruled.
+  const FEE_RESERVE_SOL = 0.005;
   function fillShare(balance, share, setter) {
     if (balance === null || balance === undefined || balance <= 0) return;
-    const v = balance * share;
+    let v = balance * share;
+    if (share >= 1) v = Math.max(v - FEE_RESERVE_SOL, 0);
     setter(String(parseFloat(v.toFixed(6))));
   }
 
@@ -549,8 +631,8 @@ export default function TestTrade() {
     } catch (e) {
       setLoadError(
         isRateLimit(e)
-          ? "The test chain is busy right now. Wait a few seconds and try again."
-          : "The test chain is busy just now. Nothing is wrong on your side. Try again in a moment."
+          ? "The test network is busy right now. Wait a few seconds and try again."
+          : "The test network is busy just now. Nothing is wrong on your side. Try again in a moment."
       );
       return null;
     }
@@ -566,6 +648,7 @@ export default function TestTrade() {
   // maths, which gives the price after each trade for the chart and
   // the rows for the recent trades table.
   const loadHistory = useCallback(async () => {
+    let historyComplete = true;
     try {
       // The signature read pages until the coin's whole history
       // is in: each page takes the largest chunk the endpoint
@@ -592,53 +675,86 @@ export default function TestTrade() {
       }
       let creatorLamports = 0;
       let houseLamports = 0;
-      const perTx = []; // newest first, trades grouped per transaction
-      for (const s of sigs) {
-        if (s.err) continue;
-        const tx = await connection.getParsedTransaction(s.signature, {
-          maxSupportedTransactionVersion: 0,
-        });
-        if (!tx || !tx.meta || tx.meta.err) continue;
-        const keys = tx.transaction.message.accountKeys.map((k) =>
-          k.pubkey.toBase58()
+      // The parsed transaction fetches run in parallel
+      // batches of eight (Wave 3, Dec 6, 2026): the old read
+      // walked the coin's whole history one transaction at a
+      // time, and on a busy endpoint that walk outlasted any
+      // visitor's patience, so the chart's history gate never
+      // opened and the panel stood on its reading line
+      // forever. Batches keep the order; only the waiting
+      // changes.
+      const good = sigs.filter((sg) => !sg.err);
+      const perTxByIndex = new Array(good.length).fill(null);
+      const BATCH = 8;
+      for (let i = 0; i < good.length; i += BATCH) {
+        const slice = good.slice(i, i + BATCH);
+        // The same two stories cure as CoinBelow (Dec 7,
+        // 2026, item 17): a failed parsed transaction fetch
+        // retries before it drops, and any fetch still
+        // missing after the retries marks the history
+        // incomplete, so the chart waits honestly instead
+        // of drawing the sparse slice as the coin's story.
+        const txs = await Promise.all(
+          slice.map(async (sg) => {
+            for (let attempt = 0; attempt < 3; attempt++) {
+              try {
+                return await connection.getParsedTransaction(sg.signature, {
+                  maxSupportedTransactionVersion: 0,
+                });
+              } catch (e) {
+                await new Promise((r) => setTimeout(r, 600 * (attempt + 1)));
+              }
+            }
+            return null;
+          })
         );
-        const ci = keys.indexOf(COIN_CREATOR);
-        const hi = keys.indexOf(COIN_HOUSE);
-        if (ci >= 0) {
-          const d = tx.meta.postBalances[ci] - tx.meta.preBalances[ci];
-          if (d > 0) creatorLamports += d;
-        }
-        if (hi >= 0) {
-          const d = tx.meta.postBalances[hi] - tx.meta.preBalances[hi];
-          if (d > 0) houseLamports += d;
-        }
-        const time = s.blockTime || tx.blockTime || 0;
-        const txTrades = [];
-        for (const ix of tx.transaction.message.instructions) {
-          if (!ix.programId || ix.programId.toBase58() !== PROGRAM_ID) {
-            continue;
+        txs.forEach((tx) => {
+          if (!tx) historyComplete = false;
+        });
+        txs.forEach((tx, j) => {
+          if (!tx || !tx.meta || tx.meta.err) return;
+          const keys = tx.transaction.message.accountKeys.map((k) =>
+            k.pubkey.toBase58()
+          );
+          const ci = keys.indexOf(COIN_CREATOR);
+          const hi = keys.indexOf(COIN_HOUSE);
+          if (ci >= 0) {
+            const d = tx.meta.postBalances[ci] - tx.meta.preBalances[ci];
+            if (d > 0) creatorLamports += d;
           }
-          if (!ix.data || !ix.accounts || ix.accounts.length === 0) {
-            continue;
+          if (hi >= 0) {
+            const d = tx.meta.postBalances[hi] - tx.meta.preBalances[hi];
+            if (d > 0) houseLamports += d;
           }
-          const raw = b58decode(ix.data);
-          if (!raw || raw.length < 9) continue;
-          const tag = raw[0];
-          if (tag !== 1 && tag !== 2) continue;
-          const amount = new DataView(
-            raw.buffer,
-            raw.byteOffset,
-            raw.byteLength
-          ).getBigUint64(1, true);
-          txTrades.push({
-            time,
-            wallet: ix.accounts[0].toBase58(),
-            side: tag === 1 ? "buy" : "sell",
-            amount,
-          });
-        }
-        if (txTrades.length > 0) perTx.push(txTrades);
+          const time = good[i + j].blockTime || tx.blockTime || 0;
+          const txTrades = [];
+          for (const ix of tx.transaction.message.instructions) {
+            if (!ix.programId || ix.programId.toBase58() !== PROGRAM_ID) {
+              continue;
+            }
+            if (!ix.data || !ix.accounts || ix.accounts.length === 0) {
+              continue;
+            }
+            const raw = b58decode(ix.data);
+            if (!raw || raw.length < 9) continue;
+            const tag = raw[0];
+            if (tag !== 1 && tag !== 2) continue;
+            const amount = new DataView(
+              raw.buffer,
+              raw.byteOffset,
+              raw.byteLength
+            ).getBigUint64(1, true);
+            txTrades.push({
+              time,
+              wallet: ix.accounts[0].toBase58(),
+              side: tag === 1 ? "buy" : "sell",
+              amount,
+            });
+          }
+          if (txTrades.length > 0) perTxByIndex[i + j] = txTrades;
+        });
       }
+      const perTx = perTxByIndex.filter(Boolean);
       setFees({
         creator: creatorLamports / LAMPORTS_PER_SOL,
         house: houseLamports / LAMPORTS_PER_SOL,
@@ -647,14 +763,14 @@ export default function TestTrade() {
       setTrades(replayTrades(chronological));
     } catch (e) {
       // The counters and the chart simply stay unloaded if the read fails.
+      historyComplete = false;
     } finally {
-      // Settled either way: from here the chart may draw. Until
-      // this moment the panel holds the line back entirely,
-      // because the empty history fallback (launch point to
-      // current price) draws as one straight climb and reads
-      // as a price story that never happened (Bami caught the
-      // two styles side by side, 2026-12-04).
-      setHistoryReady(true);
+      setHistoryComplete(historyComplete);
+      setHistorySettled(true);
+      // Settled either way. The chart below renders from
+      // whatever points truly stand: three or more points
+      // draw the line, fewer render the chart doctrine's stat
+      // form — never a reading state (Wave 3, Dec 6, 2026).
     }
   }, [connection, coinPda]);
 
@@ -795,6 +911,14 @@ export default function TestTrade() {
     return () => clearInterval(t);
   }, [refresh, loadHistory]);
 
+  // Auto-refresh on return: refetch on focus / visibility return.
+  useEffect(() => {
+    const onReturn = () => { if (document.visibilityState !== "hidden") { refresh(); } };
+    window.addEventListener("focus", onReturn);
+    document.addEventListener("visibilitychange", onReturn);
+    return () => { window.removeEventListener("focus", onReturn); document.removeEventListener("visibilitychange", onReturn); };
+  }, [refresh]);
+
   // The big price flashes once when a poll or a trade moves it:
   // house green on a rise, a muted red on a fall, then back to rest.
   useEffect(() => {
@@ -836,7 +960,7 @@ export default function TestTrade() {
     let latest = null;
     for (let attempt = 0; attempt <= pauses.length; attempt++) {
       if (attempt > 0) {
-        setStatus("The test chain is busy right now. Trying your trade again…");
+        setStatus("The test network is busy right now. Trying your trade again…");
         await sleep(pauses[attempt - 1]);
         setStatus(sendingStatus);
       }
@@ -909,7 +1033,7 @@ export default function TestTrade() {
     const pauses = [1500, 3000];
     for (let attempt = 0; attempt <= pauses.length; attempt++) {
       if (attempt > 0) {
-        setStatus("The test chain is busy right now. Trying your trade again…");
+        setStatus("The test network is busy right now. Trying your trade again…");
         await sleep(pauses[attempt - 1]);
         setStatus(sendingStatus);
       }
@@ -978,7 +1102,7 @@ export default function TestTrade() {
     setWorkingAction("buy");
     setBusy(true);
     setStatusKind("");
-    setStatus("Sending your buy to the test chain…");
+    setStatus("Sending your buy to the test network…");
     try {
       const lamports = BigInt(Math.round(sol * LAMPORTS_PER_SOL));
       const ix = new TransactionInstruction({
@@ -994,15 +1118,29 @@ export default function TestTrade() {
         data: ixData(1, lamports),
       });
       if (!publicKey) {
-        await sendViaLink(ix, "Sending your buy to the test chain…", {
+        await sendViaLink(ix, "Sending your buy to the test network…", {
           side: "buy",
           amountSol: sol,
         });
         return;
       }
-      const sig = await sendAndWait(ix, "Sending your buy to the test chain…");
+      const sig = await sendAndWait(ix, "Sending your buy to the test network…");
       setStatusKind("ok");
       setStatus(`Buy done. Transaction ${sig}`);
+      // The coin fill ledger (Dec 7, 2026, item 18): the
+      // confirmed buy records at its confirmation, so the
+      // Positions page can state what was put in. The
+      // wallet app road and any missed record are rebuilt
+      // by the Positions chain backfill.
+      recordCoinFill({
+        wallet: effectiveAddress,
+        coinPda: coinPda.toBase58(),
+        side: "buy",
+        amountIn: sol,
+        amountOut: null,
+        signature: sig,
+      });
+      setPopResult({ ok: true, verb: "Buy", signature: sig });
       await refresh();
       await loadHistory();
     } catch (e) {
@@ -1011,7 +1149,7 @@ export default function TestTrade() {
         // tell the visitor to tap again and risk a second trade.
         setStatusKind("ok");
         setStatus(
-          `Trade sent. It is still confirming on the test chain. Transaction ${e.sentSignature}`
+          `Trade sent. It is still confirming on the test network. Transaction ${e.sentSignature}`
         );
         await refresh();
         await loadHistory();
@@ -1052,7 +1190,7 @@ export default function TestTrade() {
     setWorkingAction("sell");
     setBusy(true);
     setStatusKind("");
-    setStatus("Sending your sell to the test chain…");
+    setStatus("Sending your sell to the test network…");
     try {
       const baseUnits = BigInt(Math.round(tokens * TOKEN_UNIT));
       const ix = new TransactionInstruction({
@@ -1067,15 +1205,24 @@ export default function TestTrade() {
         data: ixData(2, baseUnits),
       });
       if (!publicKey) {
-        await sendViaLink(ix, "Sending your sell to the test chain…", {
+        await sendViaLink(ix, "Sending your sell to the test network…", {
           side: "sell",
           amountTokens: tokens,
         });
         return;
       }
-      const sig = await sendAndWait(ix, "Sending your sell to the test chain…");
+      const sig = await sendAndWait(ix, "Sending your sell to the test network…");
       setStatusKind("ok");
       setStatus(`Sell done. Transaction ${sig}`);
+      recordCoinFill({
+        wallet: effectiveAddress,
+        coinPda: coinPda.toBase58(),
+        side: "sell",
+        amountIn: tokens,
+        amountOut: null,
+        signature: sig,
+      });
+      setPopResult({ ok: true, verb: "Sell", signature: sig });
       await refresh();
       await loadHistory();
     } catch (e) {
@@ -1084,13 +1231,13 @@ export default function TestTrade() {
         // tell the visitor to tap again and risk a second trade.
         setStatusKind("ok");
         setStatus(
-          `Trade sent. It is still confirming on the test chain. Transaction ${e.sentSignature}`
+          `Trade sent. It is still confirming on the test network. Transaction ${e.sentSignature}`
         );
         await refresh();
         await loadHistory();
       } else {
         setStatusKind("err");
-        setStatus(`Sell did not go through. ${friendlyTradeError(e)}`);
+        setStatus(`Sell did not go through. ${friendlyTradeError(e, "coin")}`);
       }
     } finally {
       stopPrep();
@@ -1099,7 +1246,7 @@ export default function TestTrade() {
     }
   }
 
-  // Free practice money. The tap first asks the test chain
+  // Free practice money. The tap first asks the test network
   // for a 2 SOL airdrop through the page's own connection.
   // That is the only in house drop left: the public Devnet
   // endpoint's own faucet is closed on this cluster (it
@@ -1129,7 +1276,7 @@ export default function TestTrade() {
     }
     setFaucetBusy(true);
     setFaucetLink(false);
-    setFaucetMsg("Asking the test chain for 2 free test SOL…");
+    setFaucetMsg("Asking the test network for 2 free test SOL…");
     let landed = false;
     try {
       const sig = await connection.requestAirdrop(
@@ -1151,7 +1298,7 @@ export default function TestTrade() {
         // Only the copy shortcut is lost; the link still stands.
       }
       setFaucetMsg(
-        "The test chain's own drop did not land. The free test money now comes from Solana's faucet page: your wallet address is copied, so open the page, paste your address, and the test SOL lands in this wallet."
+        "The test network's own drop did not land. The free test money now comes from Solana's free test SOL page: your wallet address is copied, so open the page, paste your address, and the test SOL lands in this wallet."
       );
       setFaucetLink(true);
     }
@@ -1222,6 +1369,37 @@ export default function TestTrade() {
     };
   }, [shownPoints]);
 
+  // The received figure (money doctrine, Tear Down 4.3): it
+  // recomputes in the same instant as the amount, from the
+  // curve maths above. While the field holds no amount that
+  // can be computed, it holds its last true value, dimmed
+  // (A8 rule 3) — never an estimate flashed for one beat.
+  const buyIn = parseFloat(buyAmount);
+  const sellIn = parseAmountText(sellAmount);
+  const receiveText = !coin
+    ? null
+    : side === "buy"
+      ? buyIn > 0
+        ? `${fmtTokens(estimateBuyTokens(coin, buyIn))} tokens`
+        : null
+      : sellIn > 0
+        ? `${fmtSol(estimateSellSol(coin, sellIn))} test SOL`
+        : null;
+  // The held receipt belongs to its side: a buy receipt
+  // (tokens) must never stand on the sell panel, whose
+  // receipt is test SOL (head phone roam, Dec 6, 2026).
+  const lastReceiveRef = useRef({ side: "", text: "" });
+  useEffect(() => {
+    if (receiveText) lastReceiveRef.current = { side, text: receiveText };
+  }, [receiveText, side]);
+  const lastAmountRef = useRef({ buy: "0.5", sell: "" });
+  useEffect(() => {
+    if (buyIn > 0) lastAmountRef.current.buy = buyAmount;
+  }, [buyAmount, buyIn]);
+  useEffect(() => {
+    if (sellIn > 0) lastAmountRef.current.sell = sellAmount;
+  }, [sellAmount, sellIn]);
+
   return (
     <div>
       <TradeResultPop result={popResult} onClose={() => setPopResult(null)} />
@@ -1247,7 +1425,7 @@ export default function TestTrade() {
             {readStuck ? (
               <div>
                 <p style={{ fontSize: 16, margin: "6px 0" }}>
-                  The test chain is taking a long time to answer.
+                  The test network is taking a long time to answer.
                 </p>
                 <p
                   style={{
@@ -1273,7 +1451,7 @@ export default function TestTrade() {
             ) : (
               <p className="status">
                 <span className="live-dot pulse" aria-hidden="true" />{" "}
-                Reading the coin from the test chain…
+                Loading the live coin price. This takes a few seconds.
               </p>
             )}
           </div>
@@ -1283,7 +1461,7 @@ export default function TestTrade() {
               The test coin
             </h2>
             <p style={{ fontSize: 16, margin: "6px 0" }}>
-              The test coin is not on the test chain yet.
+              The test coin is not on the test network yet.
             </p>
             <p style={{ color: "var(--muted)", fontSize: 15, margin: 0 }}>
               The program is written and proven, and it goes onto the test
@@ -1305,6 +1483,15 @@ export default function TestTrade() {
                   Demo creator coin · Price in test mode
                 </div>
               </div>
+              <div className="coin-goal-read">
+                <span className="vm-micro coin-figure-label">Of the goal</span>
+                <span className="vm-wow-row coin-goal-pct num">
+                  {graduationPct.toFixed(1)}%
+                </span>
+                <span className="vm-small" style={{ color: "var(--ink-quiet)" }}>
+                  {fmtSol(coin.realSol)} of 85 test SOL collected
+                </span>
+              </div>
             </div>
             <div className="chart-head">
               <h2 className="channel-name" style={{ fontSize: 16 }}>
@@ -1325,6 +1512,9 @@ export default function TestTrade() {
               </div>
             </div>
             <div className="live-price-row">
+              <span className="vm-micro coin-figure-label" style={{ flexBasis: "100%" }}>
+                Price now
+              </span>
               <span className="live-dot pulse" aria-hidden="true" />
               <span className={`big-price num ${priceFlash}`}>
                 {fmtSol(coin.price * 1000000)}
@@ -1347,251 +1537,315 @@ export default function TestTrade() {
                 </span>
               )}
             </div>
-            {historyReady ? (
+            {shownPoints.length >= 3 ? (
               <InteractiveChart
                 points={shownPoints.map((p) => ({ t: p.t, v: p.price * 1000000 }))}
                 markers={chartMarkers}
                 format="price"
                 hideTimeframes
+                height={180}
               />
             ) : (
-              <div
-                style={{
-                  height: 260,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  color: "var(--muted)",
-                  fontSize: 14.5,
-                }}
-              >
-                Reading the price line…
+              <div className="coin-chart-stat">
+                <span className="vm-wow-panel num">
+                  {fmtSol(coin.price * 1000000)} test SOL
+                </span>
+                <p className="vm-small coin-chart-stat-line">
+                  Price per 1,000,000 tokens. Counting began{" "}
+                  {coin.launchTime
+                    ? plainDate(coin.launchTime)
+                    : "on the test network"}
+                  . The price line stands here once three trades
+                  have landed.
+                </p>
               </div>
             )}
-            <p className="chart-caption">
-              The line is the price after each trade, in test SOL per
-              1M tokens. Green dots are buys, red dots are sells.
-            </p>
-            <div className="stat-row">
-              <span className="k">Status</span>
-              <span className="v">
-                {coin.graduated
-                  ? "Grown up to the open market"
-                  : "Trading on the price line"}
-              </span>
-            </div>
           </div>
         )}
       </div>
 
-      {/* Fix Wave 6: the wallet app button is the page's first
-          action. The connect panel stands here, above the
-          wallet card; the faucet (Get Free Test SOL) sits in
-          the card below it. */}
-      {!session.address && (
-        <div className="connect-panel">
-          <TradeConnect
-            label={
-              isMobile
-                ? "Open in your wallet app to trade"
-                : "Connect Wallet to Trade"
-            }
-          />
-          <p className="status">
-            Practice money only. The buy and sell boxes open here
-            once you connect.
-          </p>
-        </div>
+      {clusterOk === false && (
+        <p className="status err">Warning: this page is not reaching the Solana Devnet chain right now, so trades cannot go through.</p>
       )}
-
-      <div className="card">
-        <div className="wallet-box">
-          <div>
-            <h2 className="channel-name" style={{ marginBottom: 4 }}>
-              Your test wallet
-            </h2>
-            <div
-              style={{ color: "var(--muted)", fontSize: 14 }}
-              title={session.address || undefined}
-            >
-              {session.address
-                ? shortWallet(session.address)
-                : "Connect your test wallet first."}
-            </div>
-            {readKey && mySol !== null && (
-              <div style={{ color: "var(--muted)", fontSize: 14, marginTop: 4 }}>
-                Balance: <b style={{ color: "var(--text)" }}>{fmtSol(mySol)} test SOL</b>
-                {"  "}· Your test tokens:{" "}
-                <b style={{ color: "var(--text)" }}>{fmtTokens(myTokens)}</b>
-              </div>
-            )}
-          </div>
-          <div className="wallet-actions">
-            <button
-              className="ghost"
-              onClick={onGetSol}
-              disabled={faucetBusy}
-            >
-              {faucetBusy ? "Working…" : "Get Free Test SOL"}
-            </button>
-          </div>
-        </div>
-        {clusterOk === false && (
-          <p className="status err">
-            Warning: this page is not reaching the Solana Devnet chain right
-            now, so trades cannot go through.
-          </p>
-        )}
-        {/* No standing Devnet instruction stands in this panel
-            (Peace's walk, Dec 5, 2026): the founder ruled twice
-            that the set Phantom to the test network instruction
-            lives only on the wallet handoff card at the trade
-            moment, and the card carries its short form. The
-            amber wall that stood here for every connected
-            visitor is down, and nothing replaces it. */}
-        {faucetMsg && <p className="status">{faucetMsg}</p>}
-        {faucetLink && (
-          <p className="status">
-            <a
-              href="https://faucet.solana.com"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Open the free test money page
-            </a>
-          </p>
-        )}
-      </div>
-
-      <p className="calm-line">
-        Views show how fast a channel grows. Only buying and selling
-        set the price.
-      </p>
-
-      {uiConnected && (
-        <div style={{ margin: "0 0 14px" }}>
-          <TermsTick accepted={accepted} onChange={setAccepted} />
-          {!accepted && (
-            <p className="status">Tick the terms box to open the trade buttons.</p>
-          )}
-        </div>
-      )}
-
       {prepNote && (
         <p className="status" style={{ margin: "0 0 14px" }}>
           {prepNote}
         </p>
       )}
 
-      {uiConnected && (
-      <div className="grid two">
-        <div className="card trade-panel">
-          <h2 className="channel-name" style={{ marginBottom: 12 }}>
-            Buy test tokens
-          </h2>
-          <label className="field" htmlFor="buy-amount">
-            Amount of test SOL to spend
-          </label>
-          <div className="preset-row" role="group" aria-label="Quick amounts">
-            {["0.1", "0.5", "1"].map((v) => (
-              <button
-                key={v}
-                type="button"
-                className={buyAmount === v ? "preset active" : "preset"}
-                onClick={() => changeBuyAmount(v)}
-              >
-                {v} SOL
-              </button>
-            ))}
-          </div>
-          <div className="preset-row" role="group" aria-label="Share of your test SOL balance">
-            {[
-              { label: "25%", share: 0.25 },
-              { label: "50%", share: 0.5 },
-              { label: "75%", share: 0.75 },
-              { label: "Max", share: 1 },
-            ].map((p) => (
-              <button
-                key={p.label}
-                type="button"
-                className="preset"
-                disabled={!uiConnected || mySol === null || mySol <= 0}
-                onClick={() => fillShare(mySol, p.share, changeBuyAmount)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-          <input
-            id="buy-amount"
-            className="amount"
-            type="number"
-            min="0"
-            step="0.1"
-            value={buyAmount}
-            onChange={(e) => changeBuyAmount(e.target.value)}
-          />
-          <button
-            className="action"
-            onClick={onBuy}
-            disabled={!uiConnected || !coin || busy || !accepted}
-          >
-            {busy && workingAction === "buy" ? "Working…" : "Buy"}
-          </button>
-          {!coin && (
-            <p className="status">Buying opens when the test coin is on the test chain.</p>
+      {/* One coin panel (Wave 3, Dec 6, 2026): two side chips
+          at its head choose the side, one primary button at
+          its foot completes the trade carrying side and
+          amount (Tear Down 6.4). Signed out, the panel keeps
+          its full shape in waiting dress — price above, coin
+          face, amount field standing quiet, and the button
+          standing as a connect door (sheet B6) — never absent
+          boxes. */}
+      <div
+        className={`card trade-panel vm-money coin-trade${uiConnected ? "" : " coin-waiting"}`}
+        style={{ marginBottom: 16 }}
+      >
+        <div className="coin-panel-stack">
+          {/* The chart's caption and the status row fold into
+              the panel head as one small line (Dec 7, 2026,
+              the founder's Test trading squeeze): the loose
+              card above the panel dies, and the page reads
+              identity, goal and price, chart, trade panel. */}
+          {coin && (
+            <p className="coin-under-line">
+              Price after each trade · green dots buys, red dots sells ·{" "}
+              {coin.graduated
+                ? "Grown up to the open market"
+                : "Trading on the price line"}
+            </p>
           )}
-        </div>
-
-        <div className="card trade-panel">
-          <h2 className="channel-name" style={{ marginBottom: 12 }}>
-            Sell test tokens
-          </h2>
-          <label className="field" htmlFor="sell-amount">
-            Amount of tokens to sell
-          </label>
-          <div className="preset-row" role="group" aria-label="Share of your token balance">
-            {[
-              { label: "25%", share: 0.25 },
-              { label: "50%", share: 0.5 },
-              { label: "75%", share: 0.75 },
-              { label: "Max", share: 1 },
-            ].map((p) => (
+          {uiConnected && mySol !== null && mySol <= 0 ? (
+            <>
+              {/* The panel's second connected state (finding
+                  56, Dec 6, 2026): connected with an empty
+                  purse, the panel swaps whole to its funding
+                  shape — the named figures standing, no trade
+                  controls, and one primary button that funds.
+                  No SOL means no trade can pay its own fee, so
+                  there is nothing else honest to offer here. */}
+              <div className="coin-stack-block">
+                <span className="coin-stack-label">Your balance</span>
+                <p className="coin-balance-line num">
+                  <b>0 test SOL</b>
+                  <span className="coin-balance-sep" aria-hidden="true">·</span>
+                  <span>
+                    You hold{" "}
+                    <b>
+                      {myTokens !== null && myTokens > 0
+                        ? `${fmtTokens(myTokens)} tokens`
+                        : "nothing yet"}
+                    </b>
+                  </span>
+                </p>
+              </div>
+              <p className="vm-small" style={{ margin: 0 }}>
+                Your wallet holds no test SOL, so there is
+                nothing to trade with yet. Free test money
+                takes a few seconds and nothing real moves.
+              </p>
               <button
-                key={p.label}
                 type="button"
-                className="preset"
-                disabled={!uiConnected || myTokens <= 0}
-                onClick={() => fillShareTokens(myTokens, p.share)}
+                className="action coin-action"
+                onClick={onGetSol}
+                disabled={faucetBusy}
               >
-                {p.label}
+                <span className="coin-action-side">
+                  {faucetBusy ? "Sending test SOL…" : "Get Free Test SOL"}
+                </span>
               </button>
-            ))}
+              {faucetMsg && (
+                <p className="coin-note" style={{ margin: 0 }}>
+                  {faucetMsg}
+                  {faucetLink ? (
+                    <>
+                      {" "}
+                      <a href={faucetLink} target="_blank" rel="noreferrer">
+                        Open the test network faucet
+                      </a>
+                    </>
+                  ) : null}
+                </p>
+              )}
+            </>
+          ) : (
+          <>
+          <div className="coin-side-chips" role="group" aria-label="Choose a side">
+            <button
+              type="button"
+              className={side === "buy" ? "coin-side-chip on" : "coin-side-chip"}
+              onClick={() => setSide("buy")}
+              aria-pressed={side === "buy"}
+            >
+              Buy
+            </button>
+            <button
+              type="button"
+              className={side === "sell" ? "coin-side-chip on" : "coin-side-chip"}
+              onClick={() => setSide("sell")}
+              aria-pressed={side === "sell"}
+            >
+              Sell
+            </button>
           </div>
-          <input
-            id="sell-amount"
-            className="amount"
-            type="text"
-            inputMode="decimal"
-            value={sellAmount}
-            onChange={(e) => changeSellAmount(e.target.value)}
-            placeholder={
-              uiConnected ? `You hold ${fmtTokens(myTokens)}` : "Connect first"
-            }
-          />
-          <button
-            className="action"
-            onClick={onSell}
-            disabled={!uiConnected || !coin || busy || !accepted}
-          >
-            {busy && workingAction === "sell" ? "Working…" : "Sell"}
-          </button>
-          {!coin && (
-            <p className="status">Selling opens when the test coin is on the test chain.</p>
+
+          {/* YOUR BALANCE (Tear Down 6.3): on money ground,
+              above the amount field, where the spend is
+              decided. */}
+          <p className="vm-small coin-balance-line">
+            {uiConnected ? (
+              mySol !== null ? (
+                <>
+                  <b>{fmtSol(mySol)} test SOL</b>
+                  {"  "}· You hold <b>{fmtTokens(myTokens)}</b> tokens
+                </>
+              ) : (
+                "Reading your balance…"
+              )
+            ) : (
+              "Connect your test wallet and your balance stands here."
+            )}
+          </p>
+
+          {side === "buy" ? (
+            <div>
+              <label className="field" htmlFor="buy-amount">
+                Amount of test SOL to spend
+              </label>
+              <div className="preset-row" role="group" aria-label="Quick amounts">
+                {["0.1", "0.5", "1"].map((v) => (
+                  <button
+                    key={v}
+                    type="button"
+                    className={buyAmount === v ? "preset active" : "preset"}
+                    onClick={() => changeBuyAmount(v)}
+                    disabled={!uiConnected}
+                  >
+                    {v} SOL
+                  </button>
+                ))}
+              </div>
+              <input
+                id="buy-amount"
+                className="amount"
+                type="number"
+                min="0"
+                step="0.1"
+                value={buyAmount}
+                onChange={(e) => changeBuyAmount(e.target.value)}
+                disabled={!uiConnected}
+              />
+            </div>
+          ) : (
+            <div>
+              <label className="field" htmlFor="sell-amount">
+                Amount of tokens to sell
+              </label>
+              {uiConnected && myTokens <= 0 && (
+                <p className="vm-small" style={{ margin: "0 0 10px" }}>
+                  You hold no test coins yet, so there is nothing to
+                  sell. Buy first, and this side opens with your
+                  balance standing in the field.
+                </p>
+              )}
+              <div className="preset-row" role="group" aria-label="Share of your token balance">
+                {[
+                  { label: "25%", share: 0.25 },
+                  { label: "50%", share: 0.5 },
+                  { label: "75%", share: 0.75 },
+                  { label: "Max", share: 1 },
+                ].map((pr) => (
+                  <button
+                    key={pr.label}
+                    type="button"
+                    className="preset"
+                    disabled={!uiConnected || myTokens <= 0}
+                    onClick={() => fillShareTokens(myTokens, pr.share)}
+                  >
+                    {pr.label}
+                  </button>
+                ))}
+              </div>
+              <input
+                id="sell-amount"
+                className="amount"
+                type="text"
+                inputMode="decimal"
+                value={sellAmount}
+                onChange={(e) => changeSellAmount(e.target.value)}
+                placeholder={
+                  uiConnected ? `You hold ${fmtTokens(myTokens)}` : "Connect first"
+                }
+                disabled={!uiConnected}
+              />
+            </div>
+          )}
+
+          <div>
+            <span className="vm-micro coin-figure-label">You receive</span>
+            <span className="vm-wow-panel coin-receive-figure num">
+              {receiveText || (
+                <span className="amount-dim">
+                  {lastReceiveRef.current.side === side
+                    ? lastReceiveRef.current.text
+                    : "—"}
+                </span>
+              )}
+            </span>
+          </div>
+
+          {uiConnected ? (
+            <button
+              className="action coin-action"
+              onClick={side === "buy" ? onBuy : onSell}
+              disabled={!uiConnected || !coin || busy || !accepted}
+            >
+              {busy ? (
+                "Working…"
+              ) : (
+                <>
+                  <span className="coin-action-side">
+                    {side === "buy" ? "Buy" : "Sell"}
+                  </span>
+                  <span aria-hidden="true">·</span>
+                  <span className="coin-action-amount num">
+                    <span
+                      className={
+                        (side === "buy" ? buyIn : sellIn) > 0
+                          ? undefined
+                          : "amount-dim"
+                      }
+                    >
+                      {(side === "buy" ? buyIn : sellIn) > 0
+                        ? side === "buy"
+                          ? buyAmount
+                          : sellAmount
+                        : side === "buy"
+                          ? lastAmountRef.current.buy
+                          : lastAmountRef.current.sell || "0"}
+                    </span>{" "}
+                    {side === "buy" ? "test SOL" : "tokens"}
+                  </span>
+                </>
+              )}
+            </button>
+          ) : (
+            <TradeConnect
+              label={
+                isMobile
+                  ? "Open in your wallet app to trade"
+                  : "Connect Wallet to Trade"
+              }
+            />
+          )}
+          {/* The fee line seats under the button in the
+              panel's small muted dress (Dec 7, 2026), its
+              words unchanged. */}
+          <p className="coin-under-line">Fee 2% inside the trade · 1% to the creator, 1% to ViewMint.</p>
+          </>
+          )}
+          {!coin && uiConnected && (
+            <p className="status" style={{ margin: 0 }}>
+              Trading opens when the test coin is on the test network.
+            </p>
+          )}
+          {!uiConnected && (
+            <p className="status" style={{ margin: 0 }}>
+              Practice money only. Connect and this panel trades
+              with test money.
+            </p>
+          )}
+          {uiConnected && (
+            <p className="vm-small" style={{ margin: 0, color: "var(--ink-quiet)" }}>
+              {accepted ? <><a href="/terms" target="_blank" rel="noreferrer">ViewMint terms</a></> : <><label style={{ display: "inline-flex", gap: 6, alignItems: "center" }}><input type="checkbox" checked={accepted} onChange={(e) => setAccepted(e.target.checked)} /> Accept the <a href="/terms" target="_blank" rel="noreferrer">ViewMint terms</a> to trade</label></>}
+            </p>
           )}
         </div>
       </div>
-      )}
 
       {retryIntent && (
         <div className="wallet-box" style={{ marginBottom: 14 }}>
@@ -1622,9 +1876,20 @@ export default function TestTrade() {
       {status && <p className={`status ${statusKind}`}>{status}</p>}
 
       {coin && (
-        <div className="card">
-          <h2 className="panel-title">The details</h2>
+        <CoinBelow
+          coinPda={coinPda.toBase58()}
+          programId={PROGRAM_ID}
+          trades={trades}
+          historyKnown={historySettled && historyComplete}
+          countingSince={coin.launchTime ? plainDate(coin.launchTime) : null}
+        />
+      )}
 
+      {coin && (
+        <CoinFold
+          name="The details"
+          summary="Tokens sold, the goal and the fees"
+        >
           <div className="stat-row">
             <span className="k">Tokens sold so far</span>
             <span className="v">{fmtTokens(coin.tokensSold)}</span>
@@ -1633,123 +1898,29 @@ export default function TestTrade() {
             <span className="k">Real test SOL collected</span>
             <span className="v">{fmtSol(coin.realSol)}</span>
           </div>
-
-          <div style={{ marginTop: 18 }}>
-            <div className="bigbar">
-              <GrowFill
-                className="bigbar-fill"
-                pct={Math.max(graduationPct, coin.realSol > 0 ? 1.5 : 0)}
-              />
-            </div>
-            <div className="bar-caption">
-              <span>
-                Growing up to the open market · {fmtSol(coin.realSol)} of 85 SOL collected
-              </span>
-              <span>{graduationPct.toFixed(1)}%</span>
-            </div>
+          {/* The goal block shrinks (Rebuild Wave 2, Dec 6,
+              2026): the coin card's head already carries the
+              goal as its own read — percent and collected
+              figure — so the big bar that repeated it here
+              dies, and the goal stands inside this fold as
+              one compact row. */}
+          <div className="stat-row">
+            <span className="k">The goal · 85 test SOL</span>
+            <span className="v">
+              {graduationPct.toFixed(1)}% · {fmtSol(coin.realSol)} collected
+            </span>
           </div>
-
-          <div style={{ marginTop: 16 }}>
-            {coin.launchTime === null ? (
-              <div className="guard">
-                <div className="guard-title">1% max buy guard</div>
-                <p>
-                  This coin carries no launch time on chain, so the guard
-                  state cannot be shown here.
-                </p>
-              </div>
-            ) : guardActive ? (
-              <div className="guard active">
-                <div className="guard-title">
-                  <span className="live-dot pulse" />
-                  1% max buy guard · Active
-                </div>
-                <div className="guard-count">{fmtClock(guardRemaining)}</div>
-                <p>
-                  Time left in the opening window. Until it ends, no wallet
-                  can hold more than 1% of the supply from curve buys.
-                </p>
-              </div>
-            ) : (
-              <div className="guard">
-                <div className="guard-title">1% max buy guard · Window complete</div>
-                <p>
-                  Launched on{" "}
-                  {new Date(coin.launchTime * 1000).toUTCString()}. The
-                  opening window has ended.
-                </p>
-              </div>
-            )}
+          <div className="stat-row">
+            <span className="k">Fees paid · creator 1%</span>
+            <span className="v">{fees ? `${fmtSol(fees.creator)} SOL` : "Still counting"}</span>
           </div>
-
-          <div style={{ marginTop: 20 }}>
-            <div className="chart-label">Fees paid by this coin so far</div>
-            <div className="fee-grid">
-              <div className="fee-box">
-                <div className="k">Creator fees · 1% of every trade</div>
-                <div className="v">
-                  {fees ? `${fmtSol(fees.creator)} SOL` : "…"}
-                </div>
-                <div className="s">Paid to the coin creator at trade time</div>
-              </div>
-            </div>
+          <div className="stat-row">
+            <span className="k">1% max buy guard</span>
+            <span className="v">{coin.launchTime === null ? "No launch time on chain" : guardActive ? `Active · ${fmtClock(guardRemaining)} left` : `Ended · launched ${plainDate(coin.launchTime)}`}</span>
           </div>
-
-          <div style={{ marginTop: 20 }}>
-            <div className="chart-label">Recent trades</div>
-            {trades.length === 0 ? (
-              <p className="status">No trades yet on this coin.</p>
-            ) : (
-              <div className="trades-wrap">
-                <table className="trades">
-                  <thead>
-                    <tr>
-                      <th>Wallet</th>
-                      <th>Side</th>
-                      <th>SOL</th>
-                      <th>Tokens</th>
-                      <th>Time</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {trades
-                      .slice(-12)
-                      .reverse()
-                      .map((tr, i) => (
-                        <tr key={`${tr.time}-${i}`}>
-                          <td>{shortWallet(tr.wallet)}</td>
-                          <td
-                            className={
-                              tr.side === "buy" ? "side-buy" : "side-sell"
-                            }
-                          >
-                            {tr.side === "buy" ? "Buy" : "Sell"}
-                          </td>
-                          <td>{fmtSol(tr.sol)}</td>
-                          <td title={fmtTokens(tr.tokens)}>
-                            {fmtTokensCompact(tr.tokens)}
-                          </td>
-                          <td>{fmtTradeTime(tr.time)}</td>
-                        </tr>
-                      ))}
-                  </tbody>
-                </table>
-              </div>
-            )}
-            <p className="status">
-              From this coin's transaction history. For a sell,
-              the SOL shown is what the seller received after the
-              fee.
-            </p>
-          </div>
-
-          <div style={{ marginTop: 14 }}>
-            <button className="ghost" onClick={() => { refresh(); loadHistory(); }} disabled={busy}>
-              Refresh coin state
-            </button>
-          </div>
-        </div>
+        </CoinFold>
       )}
+
     </div>
   );
 }

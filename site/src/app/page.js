@@ -3,7 +3,7 @@ import data from "../data/channels.json";
 import predictData from "../data/predict.json";
 import SiteHead, { SiteFoot } from "../components/SiteHead";
 import HeroMarket from "../components/HeroMarket";
-import { allFormats, allStyleBaskets } from "../lib/formats";
+import { allFormats, allStyleBaskets, indexStartText } from "../lib/formats";
 import { channelMarketState, liveMarkets, marketHref } from "../lib/marketState";
 import ChannelExplorer from "../components/ChannelExplorer";
 import ChannelAvatar from "../components/ChannelAvatar";
@@ -11,7 +11,9 @@ import MoverThumb from "../components/MoverThumb";
 import FreshLine from "../components/FreshLine";
 import SignupForm from "../components/SignupForm";
 import { LatestBirthStrip } from "../components/CoinBirths";
+import W5bFold from "../components/W5bFold";
 import "./leap-home.css";
+import "./leap-w5b.css";
 
 // The homepage is a launch narrative in five beats
 // (Redesign Plan v2, Movement 4; Wave 2, Dec 3, 2026):
@@ -166,7 +168,7 @@ export default function HomePage() {
         : [];
 
   return (
-    <main className="wrap leap-home">
+    <main className="wrap leap-home w5b w5b-page">
       <SiteHead active="index" />
 
       {/* Beat 1 — the claim. Fix Wave 6 reorders the beat: the
@@ -174,7 +176,7 @@ export default function HomePage() {
           tighter spacing) and its action leaves this block,
           so the hero market below is the first screen's main
           event. */}
-      <section className="section hero-line leap-hero">
+      <section className="section hero-line leap-hero vm-hero">
         {/* The headline (Dec 4, Bami's ruling): the price tag
             line left the headline perch because most people
             would not understand it; the locked tagline stands
@@ -187,15 +189,54 @@ export default function HomePage() {
         </h1>
         <p className="hero-completing">
           Your favourite channels have coins now. Buy the ones you
-          believe in, spot new niche formats, and call the next hit
-          videos on Predict.
+          believe in, spot a video idea that many channels have
+          suddenly started using, and call the next hit videos on
+          Predict.
         </p>
-        <FreshLine iso={data.lastChecked}>
-          We check the videos every hour
-        </FreshLine>
+        {/* Visual Rebuild Wave 1 (Dec 6, 2026): the counted
+            proof strip stands directly under the headline,
+            inside the hero panel — the same three figures the
+            old Beat 5 band carried, on the stat band tint, at
+            Wow panel size, with the hourly check line as the
+            strip's Micro caption. The health definition keeps
+            its one home directly under the band it defines. */}
+        <div className="vm-statband proof-strip" role="group" aria-label="Market at a glance">
+          <div className="proof-strip-cells">
+            <div className="band-cell">
+              <span className="band-k">Channels tracked</span>
+              <span className="band-v num vm-wow-panel">
+                {channels.length}
+              </span>
+            </div>
+            <div className="band-cell">
+              <span className="band-k">Breakouts today</span>
+              <span className="band-v num green vm-wow-panel">
+                {breakouts}
+              </span>
+            </div>
+            <div className="band-cell">
+              <span className="band-k">Strongest health</span>
+              <span className="band-v band-v-name">
+                {top ? top.name : "…"}
+              </span>
+              <span className="band-s">
+                {top && typeof top.health === "number"
+                  ? `Health reads ${top.health.toFixed(2)}`
+                  : "Its health has not been counted yet."}
+              </span>
+            </div>
+          </div>
+          <FreshLine iso={data.lastChecked}>
+            Latest count
+          </FreshLine>
+        </div>
       </section>
 
-      {/* Beat 2 — the living proof. Its action rides quiet
+      {/* Beat 2 — the living proof. Visual Rebuild Wave 1:
+          the Spotlight race stands below the hero as the
+          first card section (its card takes the tint-card
+          dress in leap-home.css; the component and its
+          content are unchanged). Its action rides quiet
           underneath the card now: a text link, not the old
           full width shout that pushed the contest below the
           fold. */}
@@ -204,7 +245,7 @@ export default function HomePage() {
       )}
       <div className="beat-actions beat-actions-under">
         <Link
-          href={heroHref}
+          href="/predict"
           className="beat-quiet-action"
         >
           Pick a side on Predict — free, test money
@@ -222,46 +263,6 @@ export default function HomePage() {
           with the evidence that earned it and the door into the
           coin. Renders nothing until the record holds a birth. */}
       <LatestBirthStrip births={data.births} />
-
-      {/* The Indexes strip: the big baskets as single numbers,
-          straight under the hero market. */}
-      {indexBaskets.length > 0 && (
-        <section className="section-lg indexes-strip">
-          <h2 className="t-title section-head">Indexes</h2>
-          <p className="section-sub">
-            Whole baskets in one number. The number is the
-            basket's views per day in hundreds, and 1,000 is the
-            graduation line a basket climbs to.
-          </p>
-          <div className="indexes-rail">
-            {indexBaskets.map((f) => {
-              const pct = f.index.changePct;
-              return (
-                <Link
-                  className="index-card"
-                  key={f.slug}
-                  href={`/format/${f.slug}`}
-                >
-                  <span className="index-card-name">{f.name}</span>
-                  <span className="index-card-value num">
-                    {fmtIdx(f.index.value)}
-                  </span>
-                  {pct === null || pct === undefined ? (
-                    <span className="index-card-move">First day counted</span>
-                  ) : (
-                    <span
-                      className={`index-card-move ${pct > 0 ? "up" : pct < 0 ? "down" : ""}`}
-                    >
-                      {pct > 0 ? "+" : ""}
-                      {pct.toFixed(1)}% today
-                    </span>
-                  )}
-                </Link>
-              );
-            })}
-          </div>
-        </section>
-      )}
 
       {/* Beat 3 — the movers */}
       <section className="section-lg movers-block">
@@ -286,8 +287,8 @@ export default function HomePage() {
                 <span className="mover-body">
                   <span className="mover-name">
                     <ChannelAvatar src={c.avatarUrl} name={c.name} size={30} />
-                    <span>
-                      {c.name}
+                    <span className="mover-name-main">
+                      <span className="mover-name-text">{c.name}</span>
                       {c.ticker && (
                         <span className="ticker-chip">${c.ticker}</span>
                       )}
@@ -307,7 +308,7 @@ export default function HomePage() {
                     </span>
                   ) : st.state === "basket" ? (
                     <span className="mover-state is-basket">
-                      In the {st.format.name} basket
+                      In the {st.format.name} group
                     </span>
                   ) : (
                     <span className="mover-state is-none">No market yet</span>
@@ -323,6 +324,10 @@ export default function HomePage() {
             the hourly checks land.
           </p>
         )}
+        {/* No hint line under the rail (spec 5.6): the peek
+            is the hint — the next card stands 24px into view
+            at rest, and a word spent teaching motion is a
+            word not spent on the market. */}
         {/* A mover figure under zero never stands naked (Dec 5,
             2026): the number stays true, and this one line names
             the cause whenever a mover carries one. */}
@@ -338,15 +343,14 @@ export default function HomePage() {
         )}
       </section>
 
-      {/* Beat 4 — the board */}
+      {/* Beat 4 — the board (Index wave, Dec 6, 2026): the
+          section's teaching sub and the health band strip
+          with its legend are gone — the crowned frame is the
+          head line, the sub line naming the gain window
+          once, the summary strip and the rows, all carried
+          by the explorer itself. */}
       <section className="section-lg" id="board">
-        <h2 className="t-title section-head">The ViewMint Index</h2>
-        <p className="section-sub">
-          All the channels we watch, best first. Tap one to see its
-          coin.
-        </p>
-
-        <ChannelExplorer channels={channels} />
+        <ChannelExplorer channels={channels} lastChecked={data.lastChecked} />
 
         <Link href="/rising" className="intake-door" style={{ marginTop: 16 }}>
           <span className="intake-door-title">
@@ -354,50 +358,135 @@ export default function HomePage() {
             <span className="intake-door-arrow" aria-hidden="true">→</span>
           </span>
           <span className="intake-door-sub">
-            Channels the engine is watching. Measured, not yet on the
-            board.
+            Channels on the way up that have not joined the
+            main list yet.
           </span>
         </Link>
 
         <p className="note">
-          These numbers are public. Practice trading uses fake money.
+          These numbers are public. Trading here uses test money, never real money.
         </p>
       </section>
 
-      {/* Beat 5 — proof and doors */}
-      <section className="section-lg proof-band">
-        <div className="stat-band" role="group" aria-label="Market at a glance">
-          <div className="band-cell">
-            <span className="band-k">Channels tracked</span>
-            <span className="band-v num">
-              {channels.length}
-            </span>
+      {/* The Indexes strip (Rebuild Wave 1, Dec 6, 2026,
+          the founder's homepage order): the format Indexes
+          stand at the BOTTOM of the homepage, the last
+          section before New here — the channel market above
+          is the homepage's first market, and its counting
+          fold travels down with the strip. */}
+      {indexBaskets.length > 0 && (
+        <section className="section-lg indexes-strip">
+          <h2 className="t-title section-head">Indexes</h2>
+          <div className="indexes-rail">
+            {indexBaskets.slice(0, 6).map((f) => {
+              const pct = f.index.changePct;
+              // One line per card (Wave 5B, finding 42): the
+              // card's move line used to repeat the full
+              // tracking sentence on every card whose day move
+              // was not counted, making the cards tall and the
+              // strip monotonous. The short form names the day
+              // counting began; the full sentence keeps its one
+              // home in the recipe fold under the strip.
+              const since = f.index.baseDate
+                ? new Intl.DateTimeFormat("en-US", {
+                    month: "short",
+                    day: "numeric",
+                    timeZone: "UTC",
+                  }).format(new Date(`${f.index.baseDate}T12:00:00Z`))
+                : null;
+              return (
+                <Link
+                  className="index-card"
+                  key={f.slug}
+                  href={`/format/${f.slug}`}
+                >
+                  <span className="index-row-main">
+                    <span className="index-card-name">{f.name}</span>
+                    {pct === null || pct === undefined ? (
+                      <span className="index-card-move">
+                        {since ? `Counting since ${since}` : "Tracking started today"}
+                      </span>
+                    ) : (
+                      <span
+                        className={`index-card-move ${pct > 0 ? "up" : pct < 0 ? "down" : ""}`}
+                      >
+                        {pct > 0 ? "+" : ""}
+                        {pct.toFixed(1)}% today
+                      </span>
+                    )}
+                  </span>
+                  <span className="index-card-value num">
+                    {fmtIdx(f.index.value)}
+                  </span>
+                </Link>
+              );
+            })}
           </div>
-          <div className="band-cell">
-            <span className="band-k">Breakouts today</span>
-            <span className="band-v num green">
-              {breakouts}
-            </span>
-            <span className="band-s">
-              Channels with a video flagged breaking out in the
-              latest check
-            </span>
-          </div>
-          <div className="band-cell">
-            <span className="band-k">Strongest health</span>
-            <span className="band-v band-v-name">
-              {top ? top.name : "…"}
-            </span>
-          </div>
+          {/* Exhibit C (Dec 6, 2026): the homepage is a door,
+              not the warehouse. The rows are capped at six
+              however many indexes graduate; the rest live
+              behind this door, and the section never grows. */}
+          <Link className="index-door" href="/formats">
+            See all formats
+          </Link>
+          {/* The Index recipe fold (spec 2.1): the level
+              stands loud above it; the short recipe stands
+              one tap under it for the visitor who doubts it,
+              under the header line that names it whole. The
+              full recipe lives on How It Works. */}
+          <W5bFold
+            name="How the Index is counted"
+            summary="views per day, in hundreds"
+          >
+            <p>
+              {indexStartText(indexBaskets[0]?.index, data.lastChecked) ||
+                "Tracking for these groups has begun."}{" "}
+              A group's level is its channels' combined views per
+              day, counted in hundreds: a level of 1,000 means the
+              group is pulling 100,000 views a day, and that is
+              called graduating.
+            </p>
+          </W5bFold>
+        </section>
+      )}
+
+      {/* The New here set (spec 3.8, exact words; Wave 5B):
+          the tempo break below the first board block. The
+          board is the product and stands first; the teaching
+          waits one screenful, where a visitor who needs it
+          has already seen the thing it explains. Three cards
+          on a sideways rail at phone width, the next card
+          peeking at the edge; a row on desktop. */}
+      <section className="section-lg w5b-newhere">
+        <h2 className="t-title section-head">New here</h2>
+        <div className="w5b-newhere-rail">
+          {[
+            ["Every channel has a coin", "Buy the ones you believe in."],
+            [
+              "Prices move with real views",
+              "When the views climb, the price climbs with them.",
+            ],
+            [
+              "Predict settles on the count",
+              "Call what happens next. The count decides.",
+            ],
+          ].map(([line, support], i) => (
+            <div className="w5b-step-card" key={line}>
+              <span className="w5b-step-num" aria-hidden="true">
+                {i + 1}
+              </span>
+              <span className="w5b-step-text">
+                <span className="vm-cardtitle w5b-step-line">{line}</span>
+                <span className="vm-small w5b-step-support">{support}</span>
+              </span>
+            </div>
+          ))}
         </div>
-
-        <p className="health-note">
-          Health is a channel's latest 8 videos' average views
-          divided by its subscribers. At 1.0, its videos outpull
-          its subscribers.
-        </p>
       </section>
 
+      {/* Beat 5 — the doors. (Visual Rebuild Wave 1: the proof
+          band itself moved up into the hero, directly under
+          the headline, per the design system sheet B1.) */}
       <section className="section-lg creators-doors">
         <h2 className="t-title section-head">For creators</h2>
         <div className="intake-doors">

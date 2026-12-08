@@ -1,6 +1,6 @@
 import SiteHead, { SiteFoot } from "../../components/SiteHead";
 import TestTrade from "../../components/TestTrade";
-import SurfaceCoach from "../../components/SurfaceCoach";
+import "../leap-coins.css";
 
 export const metadata = {
   title: "ViewMint test trading",
@@ -17,14 +17,13 @@ export const metadata = {
 
 export default function TestPage() {
   return (
-    <main className="wrap">
+    <main className="wrap leap-coins">
       <SiteHead active="test" />
 
       <h1 className="section-title">Test trading</h1>
 
       <TestTrade />
 
-      <SurfaceCoach surface="test-trading" />
       <SiteFoot />
     </main>
   );

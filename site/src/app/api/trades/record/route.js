@@ -30,6 +30,10 @@ const clean = (v, max) =>
   typeof v === "string" ? v.trim().slice(0, max) : "";
 
 function numOrNull(v, min, max) {
+  // An absent figure stays absent (Dec 7, 2026, item 18):
+  // null is the ledger's word for not stated, and coercing
+  // it to zero would write a figure the trade never made.
+  if (v === null || v === undefined) return null;
   const n = typeof v === "number" ? v : Number(v);
   if (!Number.isFinite(n) || n < min || n > max) return null;
   return n;

@@ -1,215 +1,219 @@
+"use client";
+
+import { useMemo, useState } from "react";
 import Link from "next/link";
 import { rankMembers } from "../lib/formats";
 import ChannelAvatar from "./ChannelAvatar";
-import HealthMark from "./HealthMark";
 import StarToggle from "./StarToggle";
 
-// Every member of a format, one full row each, ranked by health or
-// ratio, on the same fixed grid discipline as the index rows:
-// rank, avatar, name with at most two pills, the format's own
-// videos on this channel (the titles the engine matched into this
-// format, restored 2026-12-04 after Bami caught their absence: a
-// format is its videos, and a row naming only the channel hides
-// what the format is made of), the top video line only when it
-// names a video the row does not already show (Dec 5, 2026: at
-// one shown video the two lines were the same video twice), then the ONE
-// health component the whole site uses (Redesign Plan v2, Ruling
-// 4 — landed here in Wave 5: health never prints as a bare figure
-// on a format page again), then one aligned stat grid
-// (Subscribers, Avg views, 24h gain) with the number above its
-// label in the same position on every row. This is a detail page,
-// so figures are full. A figure the engine has not measured reads
-// as not measured yet, never as a blank and never as a guess.
-// Board members link to their page on this site; the rest link to
-// their YouTube channel. The WHOLE row is the tap target (Dec 5,
-// 2026): the name link wears the card-link overlay in globals.css
-// and the row's other working parts (the star, the video title
-// links, the health how link) are lifted above it, so a tap
-// anywhere on the card lands where the name and its arrow
-// promise. The channel links ride in the same tab on purpose:
-// inside a wallet's in app browser a new tab link has nowhere
-// to open and the tap dies silently, which is the dead tap Bami
-// caught on the Documentary Story basket, where only the name
-// was a link and even that link carried target _blank.
+// The format page's member list, rebuilt in Visual Rebuild
+// Wave 4 (pass B5, spec 2.5, teardown 6.1, the Balance Law):
+//
+//   - Compact number-led cards, one height class: avatar and
+//     name, the channel's health figure leading at Wow row
+//     with its band word, one quiet line of subscribers and
+//     the typical pull, the format's own videos (at most two
+//     titles — the card is a door, not the channel's page),
+//     and a stats foot anchored to the card's bottom so
+//     figures line up across cards.
+//   - The sort door stands at the list's head, beside the
+//     member count (6.1, not negotiable).
+//   - The first eight cards stand; the rest wait behind the
+//     counted door, whose label reports how many more stand
+//     there and how many run the format in all (spec 2.5).
+//   - A figure and its unit never part (spec 5.8); a figure
+//     the engine has not measured reads as not measured yet,
+//     never as a blank and never as a guess. Zero or missing
+//     subscribers means the read failed, so the health derived
+//     from it is unknown too.
+//   - Board members link to their page on this site; the rest
+//     link to their YouTube channel, in the same tab (inside a
+//     wallet's in-app browser a new tab has nowhere to open).
 
 const fmt = (n) =>
   n === null || n === undefined ? null : new Intl.NumberFormat("en-US").format(n);
 
-function Stat({ label, value, emptyLabel = "Not measured yet" }) {
-  return (
-    <span className="member-stat">
-      <b className="num">{value === null || value === undefined ? emptyLabel : value}</b>
-      <small>{label}</small>
-    </span>
-  );
+function healthWord(health) {
+  if (health < 0.5) return "Weak";
+  if (health < 1) return "Fair";
+  if (health < 3) return "Strong";
+  return "Flying";
 }
 
+const FIRST_BATCH = 8;
+
 export default function MemberRows({ members }) {
-  const ranked = rankMembers(members);
+  const [sort, setSort] = useState("health");
+  const ranked = useMemo(() => {
+    if (sort === "avg") {
+      return [...members].sort((a, b) => (b.avgViews || 0) - (a.avgViews || 0));
+    }
+    if (sort === "subs") {
+      return [...members].sort((a, b) => (b.subscribers || 0) - (a.subscribers || 0));
+    }
+    return rankMembers(members);
+  }, [members, sort]);
+  const [shown, setShown] = useState(FIRST_BATCH);
+  const visible = ranked.slice(0, shown);
+  const total = ranked.length;
+
   return (
-    <div className="member-rows">
-      {ranked.map((m, i) => {
-        // Zero or missing subscribers means the read failed:
-        // the count is unknown, and the health derived from it
-        // is unknown too. Both read as not measured yet.
-        const subsKnown =
-          typeof m.subscribers === "number" && m.subscribers > 0;
-        const healthKnown = subsKnown && typeof m.health === "number";
-        const href = m.onBoard
-          ? `/channel/${m.channel_id}`
-          : `https://youtube.com/channel/${m.channel_id}`;
-        // The Top video line names the member's top counted
-        // video among the videos this row shows, the format's
-        // own (Readability Wave A, Dec 4): the engine's
-        // topVideo field is the channel's top video overall,
-        // which is often not in this format at all, so the
-        // line and the shown videos named different videos.
-        // With no shown videos the line falls back to it.
-        const shownTop =
-          m.videos && m.videos.length > 0
-            ? m.videos.reduce((best, v) =>
-                (v.views || 0) > (best.views || 0) ? v : best
-              )
-            : null;
-        const topLine = shownTop || m.topVideo;
-        // A video prints once per row (Dec 5, 2026, the
-        // founder's screenshot): whenever the row shows the
-        // format's videos, topLine IS one of them (at one
-        // video, the only one), so the Top video line repeated
-        // the same title and views directly under the list, on
-        // every row. The line now prints only when it names a
-        // video the row does not already show — the fallback
-        // case, where the shown list is empty and the line
-        // carries the channel's top video overall.
-        const sameVideo = (a, b) =>
-          a && b
-            ? a.id && b.id
-              ? a.id === b.id
-              : a.title === b.title
-            : false;
-        const topAlreadyShown = Boolean(
-          topLine &&
-            m.videos &&
-            m.videos.some((v) => sameVideo(v, topLine))
-        );
-        const nameLink = m.onBoard ? (
-          <Link className="card-link" href={href}>
-            {m.name}
-          </Link>
-        ) : (
-          <a className="card-link" href={href}>
-            {m.name} ↗
-          </a>
-        );
-        return (
-          <div className="member-row" key={m.channel_id}>
-            <span className="rank">{i + 1}</span>
-            <ChannelAvatar src={m.avatarUrl} name={m.name} size={40} />
-            <div className="member-main">
-              <div className="member-name">
-                {nameLink}
-                {m.onBoard && <span className="cat-chip">On the index</span>}
-                {m.category && <span className="cat-chip">{m.category}</span>}
-                <StarToggle channelId={m.channel_id} name={m.name} size={16} />
-              </div>
-              {m.videos && m.videos.length > 0 && (
-                <div className="member-videos">
-                  <span className="member-videos-label">
-                    {m.videos.length}{" "}
-                    {m.videos.length === 1 ? "video" : "videos"} in this
-                    format
+    <div className="w4-members">
+      <div className="w4-members-head">
+        <span className="vm-small w4-members-count">
+          {total} {total === 1 ? "channel" : "channels"}
+        </span>
+        <div className="w4-switch" role="tablist" aria-label="Sort members">
+          {[
+            ["health", "Health"],
+            ["avg", "Avg views"],
+            ["subs", "Subscribers"],
+          ].map(([v, label]) => (
+            <button
+              key={v}
+              type="button"
+              role="tab"
+              aria-selected={sort === v}
+              className={`w4-switch-chip${sort === v ? " on" : ""}`}
+              onClick={() => {
+                setSort(v);
+                setShown(FIRST_BATCH);
+              }}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="w4-mcards">
+        {visible.map((m, i) => {
+          const subsKnown = typeof m.subscribers === "number" && m.subscribers > 0;
+          const healthKnown = subsKnown && typeof m.health === "number";
+          const href = m.onBoard
+            ? `/channel/${m.channel_id}`
+            : `https://youtube.com/channel/${m.channel_id}`;
+          const shownTop =
+            m.videos && m.videos.length > 0
+              ? m.videos.reduce((best, v) => ((v.views || 0) > (best.views || 0) ? v : best))
+              : null;
+          const topLine = shownTop || m.topVideo;
+          const nameLink = m.onBoard ? (
+            <Link className="w4-mcard-name" href={href}>{m.name}</Link>
+          ) : (
+            <a className="w4-mcard-name" href={href}>{m.name} ↗</a>
+          );
+          return (
+            <article className="w4-mcard" key={m.channel_id}>
+              <div className="w4-mcard-top">
+                <ChannelAvatar src={m.avatarUrl} name={m.name} size={48} />
+                <div className="w4-mcard-headmain">
+                  <span className="w4-mcard-namerow">
+                    <span className="w4-mcard-rank num">{i + 1}</span>
+                    {nameLink}
+                    <StarToggle channelId={m.channel_id} name={m.name} size={16} />
                   </span>
-                  {m.videos.map((v, vi) => (
-                    <span className="member-video" key={v.id || vi}>
-                      {v.id ? (
-                        <a
-                          href={`https://youtube.com/watch?v=${v.id}`}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {v.title}
-                        </a>
-                      ) : (
-                        v.title
-                      )}
-                      {v.views !== null &&
-                        v.views !== undefined &&
-                        ` · ${fmt(v.views)} views`}
-                    </span>
-                  ))}
+                  <span className="vm-small w4-mcard-quiet">
+                    {subsKnown ? (
+                      <span className="w4-nowrap">{fmt(m.subscribers)} subscribers</span>
+                    ) : (
+                      <span>Subscribers not measured yet</span>
+                    )}
+                  </span>
                 </div>
-              )}
-              {!topAlreadyShown && (
-              <div className="member-top">
+                <div className="w4-mcard-health">
+                  <span className="vm-micro w4-fig-label">Health</span>
+                  {healthKnown ? (
+                    <>
+                      <span className="vm-wow-row num" style={{ color: "var(--seed-bright)" }}>
+                        {m.health.toFixed(2)}
+                      </span>
+                      <span className="vm-small w4-mcard-hword">{healthWord(m.health)}</span>
+                    </>
+                  ) : (
+                    <span className="w4-notcounted">Not counted yet</span>
+                  )}
+                </div>
+              </div>
+
+              {/* One video block at one fixed height on every
+                  card (the one height class rule): the count
+                  line, then the top counted video's title in a
+                  two line clamp, so no card inherits another
+                  card's height. The card is a door; the full
+                  video list lives on the channel's own page. */}
+              <div className="w4-mcard-videos">
+                <span className="vm-micro w4-fig-label">
+                  {m.videos && m.videos.length > 0
+                    ? `${m.videos.length} ${m.videos.length === 1 ? "video" : "videos"} in this format · top video`
+                    : "Top video"}
+                </span>
                 {topLine ? (
-                  <>
-                    Top video:{" "}
+                  <span className="vm-small w4-mcard-video">
                     {topLine.id ? (
-                      <a
-                        href={`https://youtube.com/watch?v=${topLine.id}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
+                      <a href={`https://youtube.com/watch?v=${topLine.id}`} target="_blank" rel="noopener noreferrer">
                         {topLine.title}
                       </a>
                     ) : (
                       topLine.title
                     )}
-                    {topLine.views !== null &&
-                      topLine.views !== undefined &&
-                      ` · ${fmt(topLine.views)} views`}
-                  </>
+                    {topLine.views !== null && topLine.views !== undefined && (
+                      <span className="w4-nowrap"> · {fmt(topLine.views)} views</span>
+                    )}
+                  </span>
                 ) : (
-                  "Top video not measured yet"
+                  <span className="vm-small w4-mcard-video">Top video not measured yet</span>
                 )}
               </div>
-              )}
-              <div className="member-health">
-                {/* Fix Wave 6: no gloss per member row — the
-                    format page prints it once under the members
-                    panel title. */}
-                <HealthMark
-                  health={m.health}
-                  known={healthKnown}
-                  variant="row"
-                  gloss={false}
-                />
+
+              <div className="w4-mcard-stats">
+                <span className="w4-mcard-stat">
+                  <span className="vm-micro w4-fig-label">Avg views</span>
+                  {fmt(m.avgViews) === null ? (
+                    <span className="w4-stat-empty">Not measured yet</span>
+                  ) : (
+                    <b className="num">{fmt(m.avgViews)}</b>
+                  )}
+                </span>
+                <span className="w4-mcard-stat">
+                  <span className="vm-micro w4-fig-label">A typical video pulls</span>
+                  {fmt(m.medianViews) === null ? (
+                    <span className="w4-stat-empty">Not measured yet</span>
+                  ) : (
+                    <b className="num">{fmt(m.medianViews)}</b>
+                  )}
+                </span>
+                <span className="w4-mcard-stat">
+                  <span className="vm-micro w4-fig-label">Top video in 24h</span>
+                  {m.gain24h === null || m.gain24h === undefined ? (
+                    <span className="w4-stat-empty">Still being counted</span>
+                  ) : (
+                    <b className="num">
+                      {m.gain24h < 0 ? fmt(m.gain24h) : `+${fmt(m.gain24h)}`}
+                    </b>
+                  )}
+                </span>
               </div>
-            </div>
-            <div className="member-stats">
-              <Stat
-                label="Subscribers"
-                value={subsKnown ? fmt(m.subscribers) : null}
-              />
-              <Stat label="Avg views" value={fmt(m.avgViews)} />
-              <Stat label="Median" value={fmt(m.medianViews)} />
-              <Stat
-                label="Top video in 24h"
-                emptyLabel="Measuring"
-                value={
-                  m.gain24h === null || m.gain24h === undefined
-                    ? null
-                    : m.gain24h < 0
-                      ? fmt(m.gain24h)
-                      : `+${fmt(m.gain24h)}`
-                }
-              />
-            </div>
-          </div>
-        );
-      })}
-      {/* A member figure under zero never stands naked (Dec 5,
-          2026): the number stays true, and this one line under
-          the list names the cause whenever a member carries
-          one. */}
-      {ranked.some(
-        (m) => typeof m.gain24h === "number" && m.gain24h < 0
-      ) && (
-        <p style={{ color: "var(--muted)", fontSize: 13, margin: "10px 2px 0" }}>
+            </article>
+          );
+        })}
+      </div>
+
+      {visible.some((m) => typeof m.gain24h === "number" && m.gain24h < 0) && (
+        <p className="vm-small w4-note">
           YouTube sometimes takes back a few views when it clears
           out plays it does not trust, so a figure here can read a
           little under zero.
         </p>
+      )}
+      {shown < total && (
+        <button
+          type="button"
+          className="w4-door"
+          onClick={() => setShown(total)}
+        >
+          Show {total - shown} more channels · {total} run this format
+        </button>
       )}
     </div>
   );

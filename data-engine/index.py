@@ -30,6 +30,16 @@ the day carries no point, and a basket with no honest day carries
 no index at all: the site then shows nothing, never a guessed
 figure.
 
+A flow needs two exact readings. The snapshot marks every video
+whose exact read failed and whose rounded flat count had to stand
+(views_exact false), and a video with a rounded reading at either
+end of a pair contributes no gain to that pair's flow: a gain
+computed against a rounded count is fiction in either direction,
+so it never enters the flow. Its views still count toward the
+day's coverage, because the rounded reading still pins the video
+within its rounding, and the day stands or falls on the videos
+observed, not on the videos whose gain could be measured.
+
 Once a day's measurement is computed it is frozen. Measurements
 append to data/index-history.jsonl the first time they are made
 and are never rewritten, even if basket membership shifts later:
@@ -91,8 +101,11 @@ def parse_ts(rec):
 
 
 def load_timelines():
-    """channel_id -> sorted [(ts, {video_id: views})] from the daily
-    stores. Duplicate records at the same timestamp keep the first."""
+    """channel_id -> sorted [(ts, {video_id: (views, exact)})] from
+    the daily stores. exact is the snapshot's views_exact flag:
+    True for an exact count, False for a rounded flat count that
+    had to stand, None for records written before the flag existed.
+    Duplicate records at the same timestamp keep the first."""
     timelines = {}
     for store in STORES:
         if not store.exists():
@@ -112,7 +125,7 @@ def load_timelines():
             views = {}
             for v in rec.get("latest_videos") or []:
                 if v.get("id") and isinstance(v.get("views"), int):
-                    views[v["id"]] = v["views"]
+                    views[v["id"]] = (v["views"], v.get("views_exact"))
             if views:
                 timelines.setdefault(cid, []).append((ts, views))
     for cid, pts in timelines.items():
@@ -129,7 +142,13 @@ def load_timelines():
 def channel_flows(timeline, wanted):
     """Per end date, this channel's 24h flow over the wanted videos
     and the current views those measured videos carry.
-    Returns {date: (flow24, covered_views, n_videos)}."""
+    Returns {date: (flow24, covered_views, n_videos)}.
+    A video is left out of a pair's gain when either end carries a
+    rounded flat count (exact flag False): its gain over that pair
+    is not a measurement, so it counts for nothing in the flow.
+    Its views still count toward coverage, because the rounded
+    reading still pins the video, but it does not count as a
+    measured video for the day's bar."""
     flows = {}
     for (t1, v1), (t2, v2) in zip(timeline, timeline[1:]):
         hours = (t2 - t1) / 3600.0
@@ -140,8 +159,10 @@ def channel_flows(timeline, wanted):
         n = 0
         for vid, want_views in wanted.items():
             if vid in v1 and vid in v2:
-                gain += v2[vid] - v1[vid]
                 covered += want_views or 0
+                if v1[vid][1] is False or v2[vid][1] is False:
+                    continue
+                gain += v2[vid][0] - v1[vid][0]
                 n += 1
         if n == 0:
             continue

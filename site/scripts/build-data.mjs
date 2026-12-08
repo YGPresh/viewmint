@@ -56,6 +56,7 @@ const CATEGORIES = {
   "UC3KX9qPhy89UdoXvE_EV87A": "True Crime & Mystery", // True Crime - Jack!
   "UCPjNBjflYl0-HQtUvOx0Ibw": "Business", // Greg Isenberg
   "UCwX8RD5ivBjTm1QHIv7fm_Q": "Gaming & Culture", // Nookrium
+  "UCpYlbN5NYXLT6TXxuLAef5A": "Gaming & Culture", // Story of X
   "UCXyJmt3PKv0fbsU9DtcreEw": "Nature & Auto", // Calm Space
   "UCMwVTLZIRRUyyVrkjDpn4pA": "AI & Tech", // Cole Medin
   "UCDBWYQIxRp1cWyFHO8RE07g": "Gaming & Culture", // NoMad
@@ -113,14 +114,63 @@ const CATEGORIES = {
   "UCstDUVOrb-5fbrgGsyhH4lw": "Sports Stories", // Stopapupa
   "UCxHLw2kabqW3lJUEl8v1qkg": "History", // Honorable Mention
   "UCFJhbxFG4moVwrimaGYTcrA": "True Crime & Mystery", // CrimeFiles C4
-  "UCoytcz-q2FUpXSi-qjX8WHg": "Stories & Narration", // Magicimals
   "UCBV6H_ZzQHW8O1h7NoiaW_w": "Gaming & Culture", // Born in Lore
   "UCgFBk95Tg_ElJ9yXOv8BADQ": "History", // Hidden Warworks
   "UC51z1Rn0zevAK9xWpfMg_ZA": "History", // Iron Behemoth
   "UCdB_qOVeY6nl-8-DHpADV-g": "Space & Science", // The Scale Room
   "UCZkXbMH4DMKbpzh846FOqPQ": "History", // Vikings Life
   "UCkZcy-i6QMmlF4xAk2SaU2g": "Gaming & Culture", // ChessEXE
-  "UCKqEnBgqyHACPgp_7XA3eIA": "Stories & Narration", // WhatWouldYouDo
+  "UCKqEnBgqyHACPgp_7XA3eIA": "Stories & Narration", // WhatWouldYouDo  "UCk4p2adfqKmHDJLY3bXmQhQ": "Stories & Narration", // No Rewatch
+  "UCMh_BNbRBmEeNgStI_0A8LQ": "History", // StickMayhem
+  "UCKP8tASyzlO-HAZGdCOKtLQ": "History", // Black Box Archives
+  "UCJ_Xq2X9Qq7qUpjeXdXNKqw": "Celebrity & Entertainment", // Tom Compagnoni
+  "UC0n45uOFmFbJyhmOvotyUHg": "Gaming & Culture", // Grim Ledger
+  "UCQm6HkGvqVL_pPkivik9xFA": "Business", // POV Wealth Pathways
+  "UCORk-yAJnuzbpHiH6KelTJA": "Gaming & Culture", // Retro Refactored
+  "UCyAdgyZa96XMtWXrpVIv12Q": "Stories & Narration", // PlanetIF
+  "UCCt0j40IopgCcWPrT0S-RZw": "True Crime & Mystery", // American Court TV
+  "UCAaaRZ9MlSrFA1E9FduixDg": "History", // Barracks Bag
+  "UCniGTAVNlOuaYzaC8cjzeiw": "Stories & Narration", // Read Before Dark
+  "UCHyBPUGGDkdjZp2UuDAyo0Q": "Nature & Auto", // StickMania
+  "UCQhOmFsZcEiLLyiwAOiZk6g": "Space & Science", // ByShowFact
+  "UCGkq4FXex_Rmvdj4dJK1oaA": "Gaming & Culture", // Rover Explains
+  "UCZgRIos-Sj8VokR1MsVfZBA": "True Crime & Mystery", // Overruled!
+  "UCq8rVKhgERlnS9WrRH5Djhw": "Space & Science", // youSeeWhy
+  "UCj9ftYjBKAbBQ-VUL5bcwqw": "Stories & Narration", // Screen Thinking
+  "UC78iYFv67Hdts38Yr1bMIUA": "Space & Science", // Rocketyard
+  "UCTVYaQJd4YZUuP3FonfvNcQ": "Gaming & Culture", // SECTION VI
+  "UCVQiVCgJktOFsaKZDZP4Qew": "History", // Warm Inside
+  "UCLShdv3pSBK2k66WvO2prLA": "Gaming & Culture", // SuperScale
+  "UCyUell2zZMCU1Qb-cKxo7Lw": "History", // No Way Up
+  "UC6zV6YTKY8LP_-siGVAS3gA": "Gaming & Culture", // Spil ;)
+  "UCIpt3xNuCcrl0Je2t3L0pkg": "Nature & Auto", // Wildlife Canada
+  "UCQJgSVcwIyWiBu3gsw2IK5Q": "True Crime & Mystery", // Mr. Silence
+  "UCglObDYigVob8uQZCnppWgg": "Gaming & Culture", // mcsleepy
+
+  "UChjc0HZTiBxm_rd7ludbeLQ": "Stories & Narration", // Drawn In
+  "UCrdQ8oyNq_D-fHNo6yQC44g": "History", // Mythological Man
+  "UCAtJ7BLS0XVuWFOt7DXtBnw": "Stories & Narration", // Invoxion
+  "UC0ZaS17K8L_YlBNLqfFc6Kg": "History", // Gribnax
+  "UCAZZnoBxjS1_ryEKq7mY-Sw": "History", // Telltale Boats
+  "UCyZCajo77B-4cAPy_g2Y1Qw": "Celebrity & Entertainment", // Film Reflections
+  "UCaNtqwLBf5__ZGTD-xVxqYw": "Gaming & Culture", // Lerius
+  "UC4vybN9DcpkxMMLmX9xWT_w": "Space & Science", // Bit by Bit Explained
+  "UCOGL2D26c9m4jyvx2vDwXaQ": "History", // Deep Past
+  "UCOLpP7l5Bmne_8M8goAjPqg": "History", // Forgotten US Military
+  "UC7uafHHjlhQJrBBBKR225WA": "Stories & Narration", // Maybe Smart
+  "UC1bju5oNdtBEod9jBjVgLDw": "Stories & Narration", // rooked
+  "UCEwbkI91uCLJnbf9Wf67X9w": "Stories & Narration", // Headlamp Guy
+  "UC27jt1GaL9V7-WVW4_0zq7Q": "History", // Okeanos History
+  "UC88Pk3tuQZ_pJUVQi9wUYsg": "Celebrity & Entertainment", // Otto Stories
+  "UCUXZgSMTJmPNFHUvKJGMe-Q": "Nature & Auto", // ApexMorph
+  "UCOQc5-BxnyX4JXZ4_b_pJaw": "Stories & Narration", // Lazarus Films
+  "UCD1BasgnltyEaAuaePjEjwA": "History", // Lived Inside
+  "UCtfXZk0e7UnKxtTd-cXGd0Q": "History", // Breachfall
+  "UCEzzDq3-y4piqbhrebnfAWw": "Stories & Narration", // SB docs
+  "UC_iZHiSZPWNWv2U9vxVpTFg": "History", // Colossal Feats
+  "UC8hvY6Lh7OqQ8T1KYzoEeJw": "Stories & Narration", // TRZ_FTB
+  "UCOwywQzlbTTWdZA0Oxwhf9w": "Business", // Mr. Company
+  "UCYUxF3fzPzCCdrBdfJorLvA": "Nature & Auto", // Pulso Animal
 };
 
 // Coin tickers come from the locked registry in the data engine
@@ -148,6 +198,32 @@ function tickerFor(channelId) {
   return TICKER_REGISTRY[channelId] || null;
 }
 
+// Entry times (Index wave, Dec 6, 2026): the data engine's
+// first-seen store records the first check at which each video
+// was seen, keyed by video id. A channel's entry time is the
+// earliest first-seen across its videos — the honest moment
+// the channel entered the counted record. The Index row's
+// relative time ("5d ago") reads from this and nothing else;
+// a channel with no record carries no entry time.
+let FIRST_SEEN_BY_CHANNEL = {};
+const firstSeenFile = join(dataDir, "first-seen.json");
+if (existsSync(firstSeenFile)) {
+  try {
+    const store = JSON.parse(readFileSync(firstSeenFile, "utf8"));
+    for (const rec of Object.values(store || {})) {
+      if (!rec || !rec.channel_id || typeof rec.first_seen !== "number") {
+        continue;
+      }
+      const prev = FIRST_SEEN_BY_CHANNEL[rec.channel_id];
+      if (prev === undefined || rec.first_seen < prev) {
+        FIRST_SEEN_BY_CHANNEL[rec.channel_id] = rec.first_seen;
+      }
+    }
+  } catch {
+    FIRST_SEEN_BY_CHANNEL = {};
+  }
+}
+
 const FLAG_LABELS = {
   spike: "Spike",
   fading: "Fading",
@@ -167,6 +243,7 @@ function main() {
 
   // Newest snapshot file by name, for per video views.
   let videosByChannel = {};
+  let videoListByChannel = {};
   let topVideoByChannel = {};
   let avatarByChannel = {};
   const snapshots = readdirSync(dataDir)
@@ -197,6 +274,15 @@ function main() {
         }
       }
       if (top) topVideoByChannel[entry.channel_id] = top;
+      // The channel's counted videos as a list (channel page
+      // wave, Dec 6, 2026): every latest video with a real id,
+      // title and count, strongest first, so the channel page
+      // can lead with the top three and fold the rest. The
+      // first entry is the same video topVideoByChannel holds.
+      videoListByChannel[entry.channel_id] = latest
+        .filter((v) => v.id && v.title)
+        .map((v) => ({ id: v.id, title: v.title, views: v.views }))
+        .sort((a, b) => b.views - a.views);
     }
   }
 
@@ -259,12 +345,22 @@ function main() {
     }
   }
 
+  // Channels removed from the board by ruling never come back,
+  // whatever an upstream file still carries. Magicimals was
+  // removed on 2026-12-05 (made for kids content, excluded by the
+  // category law); its locked entry in data/tickers.json tells the
+  // full story. This is the last gate before publish, standing
+  // behind the membership filter in data-engine metrics.py.
+  const REMOVED_CHANNEL_IDS = new Set(["UCoytcz-q2FUpXSi-qjX8WHg"]);
+
   const channels = (metrics.channels || [])
+    .filter((c) => !REMOVED_CHANNEL_IDS.has(c.channel_id))
     .slice()
     .sort((a, b) => (b.health || 0) - (a.health || 0))
     .map((c, i) => ({
       rank: i + 1,
       channelId: c.channel_id,
+      firstSeen: FIRST_SEEN_BY_CHANNEL[c.channel_id] ?? null,
       name: c.name,
       ticker: tickerFor(c.channel_id),
       healthSeries:
@@ -287,6 +383,7 @@ function main() {
       flags: (c.flags || []).map((f) => FLAG_LABELS[f] || f),
       recentViews: videosByChannel[c.channel_id] || [],
       topVideo: topVideoByChannel[c.channel_id] || null,
+      videos: videoListByChannel[c.channel_id] || [],
     }));
 
   // Velocity layer: real view movement per channel from the hourly
@@ -675,6 +772,33 @@ function main() {
     (isRawSkeletonLabel(g.label) &&
       formatDisplayName(g.label) === g.label);
 
+  // Basket twins (moved above the membership build, Wave C,
+  // 2026-12-05): a named basket is the public form of the group
+  // it was drafted from. Where a basket's group keys name a group
+  // carrying the exact same member channels, the group is the
+  // same format wearing its working label, and the basket stands
+  // alone for that family everywhere, channel pages included.
+  // Before this move the twin check ran only over the published
+  // group list, after membership was built, so a channel inside
+  // such a group carried both entries into its page and the page
+  // printed the format twice under its two names (Story of X
+  // listed The Story Of twice in a row: once as the basket, once
+  // as the group whose display name is also The Story Of).
+  const twinKeys = new Set();
+  for (const b of formatBaskets) {
+    const bMembers = new Set((b.channels || []).map((c) => c.channel_id));
+    for (const g of formatGroups) {
+      if (!(b.group_keys || []).includes(g.key)) continue;
+      const gMembers = new Set((g.channels || []).map((c) => c.channel_id));
+      if (
+        gMembers.size === bMembers.size &&
+        [...gMembers].every((id) => bMembers.has(id))
+      ) {
+        twinKeys.add(g.key);
+      }
+    }
+  }
+
   const membership = {};
   const addMembership = (channelId, entry) => {
     if (!channelId) return;
@@ -697,6 +821,7 @@ function main() {
   const publicKind = (k) => (k === "skeleton" ? "pattern" : k);
   for (const g of formatGroups) {
     if (isHeldGroup(g)) continue;
+    if (twinKeys.has(g.key)) continue;
     for (const c of g.channels || []) {
       addMembership(c.channel_id, {
         name: g.label,
@@ -718,9 +843,16 @@ function main() {
       if (ra !== rb) return ra - rb;
       return (b.combinedViews || 0) - (a.combinedViews || 0);
     });
+    // One format, one line on the channel page: the dedupe keys
+    // on the name the visitor will actually read (the display
+    // name), not the raw engine label, so two entries that print
+    // as the same format can never stand side by side.
     const seen = new Set();
     ch.formats = list
-      .filter((e) => (seen.has(e.name) ? false : (seen.add(e.name), true)))
+      .filter((e) => {
+        const printed = formatDisplayName(e.name);
+        return seen.has(printed) ? false : (seen.add(printed), true);
+      })
       .slice(0, 6);
   }
 
@@ -732,21 +864,9 @@ function main() {
   // family, with the same channels repeated on both pages, and
   // only the basket page carries the coin. The basket stands
   // alone for that family. A group a basket only partly covers
-  // still publishes on its own.
-  const twinKeys = new Set();
-  for (const b of formatBaskets) {
-    const bMembers = new Set((b.channels || []).map((c) => c.channel_id));
-    for (const g of formatGroups) {
-      if (!(b.group_keys || []).includes(g.key)) continue;
-      const gMembers = new Set((g.channels || []).map((c) => c.channel_id));
-      if (
-        gMembers.size === bMembers.size &&
-        [...gMembers].every((id) => bMembers.has(id))
-      ) {
-        twinKeys.add(g.key);
-      }
-    }
-  }
+  // still publishes on its own. The twin set itself is computed
+  // above the membership build, where it also keeps the twin
+  // group out of every channel page's format list.
   // Held formats: the held set and the general raw skeleton
   // rule are defined above the membership build, where they
   // also keep held groups out of channel pages' format
@@ -894,12 +1014,29 @@ function main() {
     }
   }
 
+  // Formats tally record (Wave C, 2026-12-05): the Formats page
+  // stage tally counts the groups published in this same file,
+  // the very record its cards draw from, so the tally and the
+  // cards can never disagree. The engine watches more groups
+  // than the page names: basket twins stand under their basket's
+  // name, and held groups are still earning a name a stranger
+  // would understand. Both counts ride here so the page can say
+  // in plain words what its tally counts and what it leaves out.
+  const formatsMeta = {
+    engineGroupCount: formatGroups.length,
+    publishedGroupCount: publishedGroups.length,
+    basketCount: formatBaskets.length,
+    twinGroupCount: twinKeys.size,
+    heldGroupCount: formatGroups.filter((g) => isHeldGroup(g)).length,
+  };
+
   const out = {
     updated: metrics.date || null,
     generatedAt: velocity ? new Date(velocity.generatedAt * 1000).toISOString() : null,
     lastChecked: velocity ? new Date(velocity.lastChecked * 1000).toISOString() : null,
     movers: (velocity && velocity.movers) || [],
     events: (velocity && velocity.events) || [],
+    formatsMeta,
     formats: publishedGroups,
     baskets: formatBaskets,
     styleBaskets: formatStyleBaskets,

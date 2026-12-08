@@ -28,6 +28,22 @@ export function recordFill(fill) {
   }
 }
 
+// The awaited form (Dec 7, 2026, item 18): the Positions
+// backfill posts rebuilt fills one by one and needs to
+// know each one landed before it reads the ledger back.
+export async function recordFillAsync(fill) {
+  try {
+    const res = await fetch("/api/trades/record", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(fill),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+
 export async function fetchFillHistory(address) {
   if (!address) return [];
   try {

@@ -39,6 +39,14 @@ export default function PredictCoach() {
   const [card, setCard] = useState(null);
   const [step, setStep] = useState(0);
   const pendingBuyRef = useRef(false);
+  // The welcome chain opens as a slim bar (Dec 5, 2026,
+  // visual upgrade round): its full card used to land over
+  // the first market cards on a phone, covering the board
+  // it came to explain. The bar names the first lesson and
+  // the full card opens only on the visitor's tap. The buy
+  // card keeps its full form: it answers a tap the visitor
+  // just made, in the moment he made it.
+  const [expanded, setExpanded] = useState(false);
 
   useEffect(() => {
     if (coachSeen("welcome")) return undefined;
@@ -87,6 +95,28 @@ export default function PredictCoach() {
   if (card === "welcome") {
     const s = WELCOME_STEPS[step];
     const last = step === WELCOME_STEPS.length - 1;
+    if (!expanded) {
+      return (
+        <div className="coach-bubble coach-top coach-bar" role="dialog" aria-label={s.title}>
+          <button
+            type="button"
+            className="coach-bar-main"
+            onClick={() => setExpanded(true)}
+          >
+            <span className="coach-step">First visit guide</span>
+            <span className="coach-bar-title">{s.title} · Show me</span>
+          </button>
+          <button
+            type="button"
+            className="coach-x"
+            aria-label="Dismiss"
+            onClick={closeWelcome}
+          >
+            ×
+          </button>
+        </div>
+      );
+    }
     return (
       <div className="coach-bubble coach-top" role="dialog" aria-label={s.title}>
         <button

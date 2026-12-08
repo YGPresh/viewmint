@@ -2,7 +2,7 @@ import Link from "next/link";
 import Logo from "./Logo";
 import HeaderWallet from "./HeaderWallet";
 import PathTracker from "./PathTracker";
-import PredictBalance from "./PredictBalance";
+import HeaderBalance from "./HeaderBalance";
 import AlertsBell from "./AlertsBell";
 
 // The page frame (Redesign Plan v2, Movement 4; Wave 1,
@@ -14,10 +14,12 @@ import AlertsBell from "./AlertsBell";
 // inside the bar, one line total; the old full width strip
 // under the header is gone, so the sticky bar is shorter and
 // never carries a second row of type over scrolled content.
-// On phone widths the chip leaves the bar entirely (Fix Wave
-// 6): it stands in its own row under the header, rendered
-// after it below, so only the slim bar sticks and the chip
-// row scrolls away with the page.
+// The chip renders ONCE, in the bar (Wave B, Dec 5, 2026):
+// the second copy that stood in its own row under the header
+// on phone widths is gone, so the test mode line stands once
+// in the header at every width, for eyes and for screen
+// readers alike. On phone widths the one chip takes its own
+// line inside the bar under the head row wrap rule.
 // The header tagline sentence ("YouTube channels have their
 // own coins. You can buy and sell them.") is REMOVED (Dec 4,
 // 2026, Bami's catch from his phone): on the homepage it
@@ -27,8 +29,8 @@ import AlertsBell from "./AlertsBell";
 // three. Under the text diet law (one line per idea) the
 // explainer was the duplicate; the claim stands alone now,
 // and every page opens straight into its content. Navigation: desktop keeps the nav row inside
-// the slim bar; on phone widths the five destinations move to
-// the bottom tab bar below — five whole words with icons,
+// the slim bar; on phone widths the destinations move to
+// the bottom tab bar below — whole words with icons,
 // thumb reached, fixed — and the header carries no nav row at
 // all, so no navigation anywhere scrolls sideways. The doors
 // (Submit, Claim) stand in the homepage creators strip and the
@@ -44,6 +46,13 @@ const NAV = [
   ["/coins", "coins", "Coins"],
   ["/formats", "formats", "Formats"],
   ["/test", "test", "Test trading"],
+  // Positions (Dec 5, 2026, the founder's phone exercise):
+  // what a visitor holds across every market is too
+  // important to live only as a bar under the market cards,
+  // so it stands in the navigation beside Test trading, one
+  // tap from every page, on the desktop row and the phone
+  // tab bar alike.
+  ["/positions", "positions", "Positions"],
 ];
 
 // The tab bar's icons: small stroke marks, one per
@@ -99,6 +108,13 @@ function TabIcon({ name }) {
           <path d="M8 15h8" />
         </svg>
       );
+    case "positions":
+      return (
+        <svg {...common}>
+          <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12V3.5Z" />
+          <path d="M15.2 2.9a8.5 8.5 0 0 1 5.9 5.9H15.2V2.9Z" />
+        </svg>
+      );
     default:
       return null;
   }
@@ -123,7 +139,13 @@ export default function SiteHead({ active }) {
           <div className="head-right">
             <AlertsBell />
             <span className="wallet-unit">
-              {active === "predict" && <PredictBalance />}
+              {/* Finding 56 (Dec 6, 2026): the balance pill
+                  stands in the header on every surface, not
+                  Predict alone — the balance twice law's
+                  header half. It is a door to Positions; the
+                  address chip beside it keeps its menu, which
+                  carries both balances inside it. */}
+              <HeaderBalance />
               <HeaderWallet />
             </span>
           </div>
@@ -140,12 +162,6 @@ export default function SiteHead({ active }) {
           ))}
         </nav>
       </header>
-      <div className="chip-row">
-        <span className="test-chip">
-          <span className="live-dot" />
-          Test mode — no real money
-        </span>
-      </div>
       <nav className="tab-bar" aria-label="Market">
         {NAV.map(([href, key, label]) => (
           <Link

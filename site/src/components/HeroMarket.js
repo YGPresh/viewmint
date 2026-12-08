@@ -128,7 +128,7 @@ function Side({ name, avatarUrl, views, title, tone }) {
           </span>
         )}
         {views !== null && views !== undefined && (
-          <span className="hm-side-views num">{fmt(views)} views</span>
+          <span className="hm-side-views num">{fmt(views)} views so far</span>
         )}
       </span>
     </span>
@@ -154,21 +154,187 @@ function Side({ name, avatarUrl, views, title, tone }) {
 // detail cards render their big pictures through the same
 // bar free source; the compact row thumbs keep MoverThumb.
 export function HeroThumb({ videoId, name }) {
-  const [hqFailed, setHqFailed] = useState(false);
-  if (videoId && !hqFailed) {
+  const [stage, setStage] = useState(0);
+  // The row thumbnail's source (Dec 7, 2026, item 20, the
+  // founder's placeholder catch): these rows led with
+  // hq720, a canvas YouTube only serves for videos with a
+  // 720p rendition. For every other live video it answers
+  // 404 with YouTube's own 120 by 90 placeholder picture,
+  // and where the error rescue did not fire, that grey box
+  // stood as the row's resting state (the Schulze Sports
+  // Stories rows: the 389,158 view top video and the third
+  // row grey, the middle row, which owns a 720p rendition,
+  // real). Every video ID in the built record is a true
+  // 11 character ID; the pattern was the fault, not the
+  // data. The rows now lead with mqdefault, the bar free
+  // canvas YouTube serves for every live video, fall to
+  // hqdefault on an error, and only a video YouTube itself
+  // has deleted reaches the designed initials art.
+  if (videoId && stage === 0) {
     return (
       <img
         className="mover-thumb"
-        src={`https://i.ytimg.com/vi/${videoId}/hq720.jpg`}
+        src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`}
         alt=""
-        width="1280"
-        height="720"
+        width="320"
+        height="180"
         loading="lazy"
-        onError={() => setHqFailed(true)}
+        onError={() => setStage(1)}
       />
     );
   }
-  return <MoverThumb videoId={videoId} name={name} />;
+  if (videoId && stage === 1) {
+    return (
+      <img
+        className="mover-thumb"
+        src={`https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`}
+        alt=""
+        width="480"
+        height="360"
+        loading="lazy"
+        onError={() => setStage(2)}
+      />
+    );
+  }
+  return <MoverThumb videoId={videoId} name={name} src={null} />;
+}
+
+// The initials art's letters, the same two letters
+// MoverThumb's fallback draws (kept in step by hand: the
+// fallback below is that art standing in a frame).
+function frameInitials(name) {
+  const words = (name || "").split(/\s+/).filter(Boolean);
+  if (words.length === 0) return "?";
+  if (words.length === 1) return words[0].slice(0, 2).toUpperCase();
+  return (words[0][0] + words[1][0]).toUpperCase();
+}
+
+// The big picture as a PAINTED FRAME (Dec 5, 2026, the
+// black void's second pass). The void survived both img
+// sizings on the founder's phone — the picture taken out
+// of flow and stretched into an aspect-ratio frame (Fix
+// Wave 6f), then the picture in flow carrying its own
+// aspect-ratio box (the visual round's retirement of 6f)
+// — while no bench engine (Chromium, WebKit 18 and 26)
+// ever painted it short: box geometry measured equal to
+// the tenth of a pixel everywhere, and the hq720 files
+// are verified true 1280x720 pictures. The phone's engine
+// paints this img pattern short of its own box and the
+// card's dark ground stands in the unpainted rest as the
+// band. So on the two surfaces the void lives on — this
+// card and the Predict big cards — the img leaves the
+// paint path entirely. The picture is the background of
+// a frame whose height is padding-top as a share of its
+// own width (56.25% standing alone, 75% in this card's
+// versus and basket cells — the ratios the cards have
+// always rendered), and background-size cover paints the
+// frame's whole box by definition: there is no picture
+// box apart from the area, so no area can stand unpainted
+// and no flex row can stand taller than the picture. The
+// fallback chain is the img chain's own, walked by an
+// offscreen probe: hq720 first (the bar free true
+// picture), then mqdefault (the bar free canvas), then
+// the designed initials art. The compact rail thumbs keep
+// HeroThumb and its img; they have never shown the void.
+// The thumbnail click ruling (Dec 6, 2026, 06:28): a tap
+// on a specific video's picture opens that video on YouTube
+// in a new tab; the rest of the card still opens the market.
+// The small play mark tells the story before the tap. The
+// handler stops the card's own link, so the trade stays one
+// tap back.
+export function openVideo(e, videoId) {
+  if (e) {
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (videoId) {
+    window.open(
+      `https://youtube.com/watch?v=${videoId}`,
+      "_blank",
+      "noopener,noreferrer",
+    );
+  }
+}
+
+export function WatchMark({ line = true }) {
+  if (line) {
+    // The white line mark (Predict wave, Dec 7, 2026; crowned
+    // by the founder from preview v8): no fill at all, a thin
+    // white outline circle with a white outline triangle, the
+    // picture showing through. The founder retired the solid
+    // emerald mark the same day (item 19, 04:29 WAT: the play
+    // button is not old green anywhere), so the line mark is
+    // now the default on every thumbnail surface; a caller
+    // must ask for the solid mark by name to get it.
+    return (
+      <span className="watch-mark line" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          width="100%"
+          height="100%"
+          fill="none"
+          stroke="#fff"
+          strokeWidth="1.7"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9.4 6.9v10.2c0 .7.8 1.1 1.4.8l7.8-5.1c.6-.4.6-1.2 0-1.6l-7.8-5.1c-.6-.4-1.4.1-1.4.8Z" />
+        </svg>
+      </span>
+    );
+  }
+  return (
+    <span className="watch-mark" aria-hidden="true">
+      <span className="watch-tri" />
+    </span>
+  );
+}
+
+export function HeroFrame({ videoId, name, watch = false, mark }) {
+  const [stage, setStage] = useState(0);
+  const url =
+    videoId && stage === 0
+      ? `https://i.ytimg.com/vi/${videoId}/hq720.jpg`
+      : videoId && stage === 1
+        ? `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`
+        : null;
+  useEffect(() => {
+    if (!url) return undefined;
+    let live = true;
+    const probe = new Image();
+    probe.onerror = () => {
+      if (live) setStage((s) => s + 1);
+    };
+    probe.src = url;
+    return () => {
+      live = false;
+    };
+  }, [url]);
+  const watchProps =
+    watch && videoId
+      ? {
+          role: "link",
+          "aria-label": `Watch ${name || "this video"} on YouTube`,
+          onClick: (e) => openVideo(e, videoId),
+        }
+      : { "aria-hidden": true };
+  if (!url) {
+    return (
+      <span className="mover-frame" {...watchProps}>
+        <span className="mover-frame-art">{frameInitials(name)}</span>
+        {watch && videoId ? <WatchMark line={mark !== "solid"} /> : null}
+      </span>
+    );
+  }
+  return (
+    <span
+      className="mover-frame"
+      style={{ backgroundImage: `url("${url}")` }}
+      {...watchProps}
+    >
+      {watch && videoId ? <WatchMark line={mark !== "solid"} /> : null}
+    </span>
+  );
 }
 
 export default function HeroMarket({ market: m, sides = [], href }) {
@@ -275,10 +441,10 @@ export default function HeroMarket({ market: m, sides = [], href }) {
         {versus ? (
           <span className="ps-media versus">
             <span className="ps-media-cell">
-              <HeroThumb videoId={m.videoIdA} name={m.channelName} />
+              <HeroFrame videoId={m.videoIdA} name={m.channelName} watch />
             </span>
             <span className="ps-media-cell">
-              <HeroThumb videoId={m.videoIdB} name={m.channelNameB} />
+              <HeroFrame videoId={m.videoIdB} name={m.channelNameB} watch />
             </span>
             {/* The VS stands on the seam between the two
                 pictures now (Fix Wave 6d), in the same solid
@@ -294,13 +460,13 @@ export default function HeroMarket({ market: m, sides = [], href }) {
           <span className="ps-media basket">
             {m.memberVideos.slice(0, 3).map((v) => (
               <span className="ps-media-cell" key={v.videoId}>
-                <HeroThumb videoId={v.videoId} name={v.channelName} />
+                <HeroFrame videoId={v.videoId} name={v.channelName} watch />
               </span>
             ))}
           </span>
         ) : m.videoId ? (
           <span className="ps-media">
-            <HeroThumb videoId={m.videoId} name={m.channelName} />
+            <HeroFrame videoId={m.videoId} name={m.channelName} watch />
           </span>
         ) : null}
 
@@ -331,6 +497,12 @@ export default function HeroMarket({ market: m, sides = [], href }) {
                 title={m.videoTitle}
                 tone="a"
               />
+            </span>
+          )}
+
+          {versus && (
+            <span className="hm-gains-note">
+              Gains settle this race, totals do not.
             </span>
           )}
 

@@ -104,15 +104,19 @@ export default function WatchlistBoard({ channels, members }) {
   }
 
   if (entries.length === 0) {
+    // The one screenful empty pattern (spec 5.5; finding
+    // 39): one mark, one plain line, one door, centred in
+    // the space the list will take — not the 700px box for
+    // three lines the roam found here.
     return (
-      <div className="panel guide wl-empty">
-        <p className="wl-empty-title">Nothing starred yet</p>
-        <p className="wl-empty-line">
-          Star any channel and it appears here with its latest
-          numbers, biggest mover first. Your list lives in this
-          browser only. No account, no email, nothing to sign.
+      <div className="vm-quiet w5b-wl-empty">
+        <span className="w5b-empty-art" aria-hidden="true">Vm</span>
+        <p className="w5b-wl-empty-line">
+          Nothing starred yet. Star any channel and it appears
+          here with its latest numbers, biggest mover first.
+          Your list lives in this browser only.
         </p>
-        <Link href="/" className="cta">
+        <Link href="/" className="cta w5b-wl-empty-door">
           Browse the index
         </Link>
       </div>

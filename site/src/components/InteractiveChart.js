@@ -19,6 +19,13 @@ import { createChart } from "lightweight-charts";
 //                   line is the price those trades made.
 //   format          "views" for full view counts, "price" for SOL
 //                   per one million tokens with four decimals
+//   colorBy         "value" (default): a stretch wears green when
+//                   the drawn value climbs, red when it falls.
+//                   "speed": a stretch wears green when the value's
+//                   SPEED climbs, red when its speed falls — the
+//                   channel gains chart's law (founder, Dec 6,
+//                   2026), because a view count itself only climbs
+//                   and would paint the whole line one flat green.
 //   height          chart height in pixels, default 260
 //   hideTimeframes  true on the test page, which carries its own
 //                   timeframe tabs above the chart
@@ -112,6 +119,7 @@ export default function InteractiveChart({
   points,
   markers,
   format = "views",
+  colorBy = "value",
   height = 260,
   hideTimeframes = false,
 }) {
@@ -134,23 +142,23 @@ export default function InteractiveChart({
       height,
       layout: {
         background: { color: "transparent" },
-        textColor: "#8b98a9",
+        textColor: "#94a89b",
         fontSize: 11,
         attributionLogo: false,
       },
       grid: {
-        vertLines: { color: "rgba(30, 41, 59, 0.6)" },
-        horzLines: { color: "rgba(30, 41, 59, 0.6)" },
+        vertLines: { color: "rgba(16, 90, 70, 0.35)" },
+        horzLines: { color: "rgba(16, 90, 70, 0.35)" },
       },
       rightPriceScale: {
-        borderColor: "#1e293b",
+        borderColor: "rgba(16, 90, 70, 0.5)",
         scaleMargins:
           format === "views"
             ? { top: 0.14, bottom: 0.3 }
             : { top: 0.22, bottom: 0.18 },
       },
       timeScale: {
-        borderColor: "#1e293b",
+        borderColor: "rgba(16, 90, 70, 0.5)",
         timeVisible: true,
         secondsVisible: false,
         fixLeftEdge: true,
@@ -212,27 +220,113 @@ export default function InteractiveChart({
             };
           }
         : undefined;
+    // The segmented colour law (Index wave task 6, Dec 6,
+    // 2026; the founder's law, crowned first for the Index
+    // speed line): every stretch of the line takes its own
+    // colour, green where it climbs, red where it falls,
+    // and the fill and the end dot follow the final stretch.
+    // One chart language across the whole site. The library
+    // colours a series in one colour only, so the line is
+    // drawn as one line series per same-direction run over
+    // an area series that carries the fill alone; a flat
+    // stretch wears the colour of the stretch before it.
+    const UP_COLOR = "#34d399";
+    const DOWN_COLOR = "#f0766b";
+    const valueColor = (i) => {
+      for (let j = i; j >= 1; j--) {
+        if (data[j].value > data[j - 1].value) return UP_COLOR;
+        if (data[j].value < data[j - 1].value) return DOWN_COLOR;
+      }
+      return UP_COLOR;
+    };
+    // Speed mode (channel gains, Dec 6, 2026): the stretch
+    // between two checks is timed, so its speed is views per
+    // second across it. A stretch is green when its speed
+    // beats the stretch before it, red when it falls short;
+    // an exactly matched speed wears the colour of the last
+    // decided stretch, and the first stretch, which has no
+    // speed before it, takes the first decided colour ahead.
+    const speeds = [null];
+    for (let j = 1; j < data.length; j++) {
+      speeds.push(
+        (data[j].value - data[j - 1].value) /
+          Math.max(data[j].time - data[j - 1].time, 1)
+      );
+    }
+    const speedColor = (i) => {
+      for (let j = i; j >= 2; j--) {
+        if (speeds[j] > speeds[j - 1]) return UP_COLOR;
+        if (speeds[j] < speeds[j - 1]) return DOWN_COLOR;
+      }
+      for (let j = 2; j < speeds.length; j++) {
+        if (speeds[j] > speeds[j - 1]) return UP_COLOR;
+        if (speeds[j] < speeds[j - 1]) return DOWN_COLOR;
+      }
+      return UP_COLOR;
+    };
+    const stretchColor = colorBy === "speed" ? speedColor : valueColor;
+    const finalColor =
+      data.length >= 2 ? stretchColor(data.length - 1) : UP_COLOR;
+    const priceFormat =
+      format === "price"
+        ? { type: "custom", formatter: (v) => v.toFixed(4) }
+        : {
+            type: "custom",
+            formatter: (v) => new Intl.NumberFormat("en-US").format(Math.round(v)),
+          };
     const series = chart.addAreaSeries({
-      lineColor: "#34d399",
-      lineWidth: 2,
+      lineVisible: false,
       // The series' own last value chip and price line are
       // OFF too (Fix Wave 6): the chip rides the price axis
       // and covers its tick labels. The latest value stands
       // in the chart's head line instead.
       lastValueVisible: false,
       priceLineVisible: false,
-      topColor: "rgba(52, 211, 153, 0.42)",
-      bottomColor: "rgba(52, 211, 153, 0.02)",
+      topColor:
+        finalColor === UP_COLOR
+          ? "rgba(52, 211, 153, 0.42)"
+          : "rgba(240, 118, 107, 0.42)",
+      bottomColor:
+        finalColor === UP_COLOR
+          ? "rgba(52, 211, 153, 0.02)"
+          : "rgba(240, 118, 107, 0.02)",
       autoscaleInfoProvider: viewsAutoscale,
-      priceFormat:
-        format === "price"
-          ? { type: "custom", formatter: (v) => v.toFixed(4) }
-          : {
-              type: "custom",
-              formatter: (v) => new Intl.NumberFormat("en-US").format(Math.round(v)),
-            },
+      priceFormat,
     });
     series.setData(data);
+    // One line series per run of same-direction stretches.
+    const runs = [];
+    for (let i = 1; i < data.length; i++) {
+      const col = stretchColor(i);
+      const lastRun = runs[runs.length - 1];
+      if (lastRun && lastRun.color === col) {
+        lastRun.points.push({ ...data[i], idx: i });
+      } else {
+        runs.push({
+          color: col,
+          points: [
+            { ...data[i - 1], idx: i - 1 },
+            { ...data[i], idx: i },
+          ],
+        });
+      }
+    }
+    const segSeries = runs.map((run) => {
+      const s = chart.addLineSeries({
+        color: run.color,
+        lineWidth: 2,
+        lastValueVisible: false,
+        priceLineVisible: false,
+        crosshairMarkerVisible: false,
+        autoscaleInfoProvider: viewsAutoscale,
+        priceFormat,
+      });
+      s.setData(run.points.map(({ time, value }) => ({ time, value })));
+      return { series: s, points: run.points };
+    });
+    if (dotRef.current) {
+      dotRef.current.style.background = finalColor;
+    }
     // Gain bars under the views line: how many views landed between
     // one check and the next, the volume strip of this chart. Price
     // charts get none; candles and bars belong to price, and this
@@ -258,10 +352,16 @@ export default function InteractiveChart({
       gainsData = data.slice(1).map((p, i) => ({
         time: p.time,
         value: Math.max(p.value - data[i].value, 0),
+        // In speed mode a bar wears its own stretch's colour,
+        // so the strip speaks the same language as the line;
+        // in value mode the standing rule stands (green when
+        // views landed, grey when none did).
         color:
           p.value > data[i].value
-            ? "rgba(52, 211, 153, 0.5)"
-            : "rgba(139, 152, 169, 0.25)",
+            ? colorBy === "speed" && stretchColor(i + 1) === DOWN_COLOR
+              ? "rgba(240, 118, 107, 0.5)"
+              : "rgba(52, 211, 153, 0.5)"
+            : "rgba(148, 168, 155, 0.25)",
       }));
       gainsSeries.setData(gainsData);
       chart.priceScale("gains").applyOptions({
@@ -312,6 +412,13 @@ export default function InteractiveChart({
         const p = Math.min((now - t0) / dur, 1);
         const n = Math.max(2, Math.ceil(data.length * p));
         series.setData(data.slice(0, n));
+        for (const seg of segSeries) {
+          seg.series.setData(
+            seg.points
+              .filter((pt) => pt.idx < n)
+              .map(({ time, value }) => ({ time, value }))
+          );
+        }
         if (gainsSeries && gainsData) {
           gainsSeries.setData(gainsData.slice(0, Math.max(n - 1, 0)));
         }
@@ -348,7 +455,7 @@ export default function InteractiveChart({
     // The chart is built once per data set; range changes move the
     // visible window instead of rebuilding.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [JSON.stringify(data), format, height]);
+  }, [JSON.stringify(data), format, colorBy, height]);
 
   // Trade dots follow the data when a poll brings fresh trades in.
   useEffect(() => {

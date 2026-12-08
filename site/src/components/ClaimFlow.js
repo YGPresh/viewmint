@@ -8,6 +8,8 @@ import FormatIcon from "./FormatIcon";
 import CreatorTermsTick, {
   useCreatorTermsAccepted,
 } from "./CreatorTermsTick";
+import W5aCards from "./W5aCards";
+import W5aFold from "./W5aFold";
 import { claimStatement } from "../lib/claimStatement";
 import { useWalletSession } from "../lib/walletSession";
 
@@ -280,7 +282,13 @@ export default function ClaimFlow({ channels, formats }) {
         </div>
       )}
 
-      <div className="panel section">
+      <div className="vm-hero w5a-hero-panel">
+        <h1 className="section-title">Claim a coin</h1>
+        <p className="section-sub">
+          Is this your channel? Or is this a format you created?
+          Show it is yours, agree to the creator rules, and we will
+          check it. Then the creator money can reach you.
+        </p>
         <h2 className="panel-title">1. Find your channel or format</h2>
         {!target ? (
           <>
@@ -289,9 +297,9 @@ export default function ClaimFlow({ channels, formats }) {
             </label>
             <input
               id="claim-search"
-              className="amount plain"
+              className="amount plain w5a-search-field"
               type="text"
-              placeholder="Start typing a name"
+              placeholder="Start typing a channel or format name"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
@@ -311,6 +319,9 @@ export default function ClaimFlow({ channels, formats }) {
                       Channel
                       {fmtSubs(c.subscribers)
                         ? ` · ${fmtSubs(c.subscribers)}`
+                        : ""}
+                      {c.viewsPerDay
+                        ? ` · ${new Intl.NumberFormat("en-US").format(Math.round(c.viewsPerDay))} views a day`
                         : ""}
                     </span>
                   </span>
@@ -361,66 +372,56 @@ export default function ClaimFlow({ channels, formats }) {
         )}
       </div>
 
-      <div className="panel guide">
-        <h2 className="panel-title">How claiming works</h2>
-        <ol className="demo-steps">
-          <li>
-            <b>Find your channel or format.</b> Search at the top of
-            this page and pick the one that is yours.
-          </li>
-          <li>
-            <b>Prove it is yours.</b> Put a short code in your
-            channel description, sign a statement with your wallet,
-            or record the claim now and let our review team check
-            your proof by hand.
-          </li>
-          <li>
-            <b>Accept the Creator Terms.</b> Once you pick your
-            channel or format, a details panel opens lower on this
-            page. It asks your name and email, and it ends with
-            the checkbox that accepts the Creator Terms (Part B).
-            The claim cannot record until that box is ticked.
-          </li>
-          <li>
-            <b>Take your cut.</b> Once the claim is granted, you are
-            the creator of record for that page.
-          </li>
-        </ol>
-        <p className="claim-ticks-head">What claiming gives you</p>
-        <ul className="claim-ticks">
-          <li>
-            Every trade on a coin carries a 2% fee. Half of it, 1%
-            of every trade, goes to the creator.
-          </li>
-          <li>
-            Today the whole site runs on the test chain with test
-            money, so the fees gathering now are test fees. The
-            split above is the standing rule the real launch will
-            carry.
-          </li>
-          <li>
-            On a channel coin, that 1% is yours, paid to your wallet
-            in SOL at the moment of each trade.
-          </li>
-          <li>
-            Your creator allocation, 10 out of every 100 coins,
-            stays locked for 6 months. Then one twelfth of it
-            unlocks each month, and after a year all of it is free.
-          </li>
-          <li>
-            On a format coin, the creator share collects in the
-            locked Format Contributors Pool, shared under the split
-            rule published after December 8. No one creator can take
-            a whole format pool alone.
-          </li>
-        </ul>
-        <p className="claim-not-line">
-          Claiming puts your channel's name, picture and a note on
-          the coin page. It does not give you ownership of the coin,
-          it does not change the price, and it does not promise you
-          money: a coin nobody trades pays nothing.
-        </p>
+      {target && (
+        <div style={{ marginTop: 24 }}>
+          <W5aCards
+            stack
+            label="The creator's three steps"
+            cards={[
+              { line: "Prove the channel is yours", support: "One of three proofs. Pick the one you can do today." },
+              { line: "Accept the Creator Terms once", support: "One acceptance covers Predict, coins, formats and this claim." },
+              { line: "Record the claim", support: "We check it by hand and write back to you." },
+            ]}
+          />
+        </div>
+      )}
+
+      {/* The claim guide as slim in-flow bars (Wave 5A): the facts
+          the old guide panel carried, in flow, never arguing with
+          the page and never floating over it. */}
+      <div className="w5a-slimbar">
+        <b>What claiming gives you.</b> Every trade on a coin carries a 2% fee. Half of it, 1%
+        of every trade, goes to the creator, paid to your wallet in SOL at the moment of each trade.
       </div>
+      <div className="w5a-slimbar">
+        Today the whole site runs on the test network with test money, so the fees gathering
+        now are test fees. The split above is the standing rule the real launch will carry.
+      </div>
+      <div className="w5a-slimbar">
+        Claiming puts your channel&apos;s name, picture and a note on the coin page. It does not
+        give you ownership of the coin, it does not change the price, and it does not promise
+        you money: a coin nobody trades pays nothing.
+      </div>
+
+      <W5aFold name="Proof, in full" summary="one of three ways">
+        <p>
+          A short code placed in your channel description, which we read back from the live
+          channel. A statement signed with your wallet: no transaction, no cost. Or record
+          the claim now and let our review team check your proof by hand. One is enough.
+        </p>
+        <p>
+          On a format coin, the creator share collects in the locked Format Contributors
+          Pool, shared under the split rule published after December 8. No one creator can
+          take a whole format pool alone.
+        </p>
+      </W5aFold>
+      <W5aFold name="Your locked share" summary="10 in every 100 coins · held 6 months, then freed in 12 monthly steps">
+        <p>
+          Your creator allocation is 10 out of every 100 coins. It stays locked for
+          6 months. Then one twelfth of it unlocks each month, and after a year all
+          of it is free.
+        </p>
+      </W5aFold>
 
       {target?.type === "format" && (
         <div className="panel section">
@@ -435,7 +436,7 @@ export default function ClaimFlow({ channels, formats }) {
             <input
               className="amount plain"
               type="text"
-              placeholder="youtube.com/@yourchannel"
+              placeholder="@yourchannel"
               value={ownRaw}
               onChange={(e) => setOwnRaw(e.target.value)}
             />
@@ -460,7 +461,7 @@ export default function ClaimFlow({ channels, formats }) {
       )}
 
       {target && (
-        <div className="panel section">
+        <div className="panel section w5a-formcard">
           <h2 className="panel-title">
             {target.type === "format" ? "3" : "2"}. Prove it is yours
           </h2>
@@ -563,8 +564,21 @@ export default function ClaimFlow({ channels, formats }) {
         </div>
       )}
 
+      {!target && (
+        <div className="panel section w5a-waiting">
+          <h2 className="panel-title">Your details and the Creator Terms</h2>
+          <p className="status" style={{ margin: 0 }}>
+            This panel opens once you pick your channel or format
+            above. It asks your name and email, and it ends with
+            the Creator Terms checkbox and the button that records
+            your claim, so nothing the guide above names is hidden
+            from you before you start.
+          </p>
+        </div>
+      )}
+
       {target && (
-        <div className="panel section">
+        <div className="panel section w5a-formcard">
           <h2 className="panel-title">
             {target.type === "format" ? "4" : "3"}. Your details and the Creator Terms
           </h2>
@@ -599,14 +613,49 @@ export default function ClaimFlow({ channels, formats }) {
             type="text"
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="For a format: its first video, and when"
+            placeholder="For a format: first video and date"
           />
-          <div style={{ marginTop: 18 }}>
-            <CreatorTermsTick accepted={terms} onChange={setTerms} />
+          {/* The Creator Terms fold with its checkbox standing
+              open BESIDE it, never inside or under it (spec 2.10). */}
+          <div className="w5a-terms-row">
+            <W5aFold
+              name="Creator Terms"
+              summary="one acceptance covers Predict, coins, formats and this claim"
+            >
+              <p>
+                The full Creator Terms stand in Part B of the terms page. Claiming links
+                your wallet to the page as creator of record, the creator allocation
+                stays locked as the terms describe, and no fee income is promised.
+              </p>
+            </W5aFold>
+            <div className="w5a-terms-side">
+              <CreatorTermsTick accepted={terms} onChange={setTerms} />
+            </div>
           </div>
           <button className="action" onClick={record} disabled={!ready || sending}>
             {sending ? "Recording…" : "Record my claim for review"}
           </button>
+          {/* The reason beside the button (Dec 5, 2026, visual
+              upgrade round): a disabled button that says nothing
+              leaves a creator guessing at a closed door. The line
+              names the first step still missing, in the order the
+              flow itself runs, and steps aside the moment the
+              button opens. */}
+          {!ready && !sending && (
+            <p className="status" style={{ marginTop: 10 }}>
+              {!proofChannel
+                ? "The button opens once your channel is found above, so the proof has a channel to run against."
+                : !claimantName.trim()
+                  ? "The button opens once your name stands above."
+                  : !/.+@.+\..+/.test(email.trim())
+                    ? "The button opens once an email address that reads whole stands above, so review can reply to you."
+                    : method === "wallet" && !signed
+                      ? "The button opens once the claim statement above is signed with your wallet."
+                      : !terms
+                        ? "The button opens once the Creator Terms box above is ticked."
+                        : "Recording is being switched on. The button opens the moment recording is live."}
+            </p>
+          )}
           {sendError && <p className="status err">{sendError}</p>}
           <p className="status">
             Recording a claim grants nothing. Review checks the proof

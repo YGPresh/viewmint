@@ -5,6 +5,7 @@ import { CoinBirths } from "../../components/CoinBirths";
 import SurfaceCoach from "../../components/SurfaceCoach";
 import FreshLine from "../../components/FreshLine";
 import { allFormats, allStyleBaskets } from "../../lib/formats";
+import "../leap-w4.css";
 
 // The Format Index. A format is a recipe: one title shape and one
 // promise, run by many channels at once. This page lists the recipes
@@ -36,10 +37,10 @@ export default function FormatsPage() {
   const styleBaskets = allStyleBaskets(data);
 
   return (
-    <main className="wrap">
+    <main className="wrap w4">
       <SiteHead active="formats" />
 
-      <h1 className="section-title">The Format Index</h1>
+      <h1 className="vm-pagetitle" style={{ margin: "6px 0 8px" }}>The Format Index</h1>
       <p className="section-sub">
         A format is one video idea that lots of channels use. Open
         any format to see every channel inside it, and its coin if
@@ -52,7 +53,12 @@ export default function FormatsPage() {
 
       <CoinBirths births={data.births} />
 
-      <FormatsExplorer formats={formats} styleBaskets={styleBaskets} />
+      <FormatsExplorer
+        formats={formats}
+        styleBaskets={styleBaskets}
+        formatsMeta={data.formatsMeta || null}
+        countedDate={data.lastChecked || null}
+      />
 
       <SurfaceCoach surface="formats" />
       <SiteFoot />

@@ -28,7 +28,7 @@ export function liveMarkets(predictData, nowSeconds) {
 }
 
 function basketBaseName(channelName) {
-  return (channelName || "").replace(/\s+basket\b.*$/i, "").trim();
+  return (channelName || "").replace(/\s+(basket|group)\b.*$/i, "").trim();
 }
 
 export function basketMarketFor(format, markets) {

@@ -1,0 +1,939 @@
+/* ============================================================
+   VISUAL REBUILD WAVE 5B · HOMEPAGE COMPLETION, POSITIONS,
+   ROOMS, WATCHLIST (Dec 6, 2026)
+   The design system sheet's tokens only: six tints, the type
+   scale as .vm-* utilities, radii 24/20/16/14/999, the rhythm
+   4/8/12/16/24/32/48. No panel here carries a border; panels
+   are tint, radius and the sheet's shadows. Every selector is
+   scoped under .w5b, the class each of this wave's pages
+   carries on its <main>. The sheet and fold patterns mirror
+   the house's standing ones (Predict Wave 2D, Formats Wave
+   4) value for value, so one pattern reads the same on every
+   surface.
+   ============================================================ */
+
+.w5b .w5b-page-title { margin: 26px 0 6px; }
+
+/* ---------- Shared: folds, empty pattern, doors ----------- */
+
+.w5b .w5b-fold {
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.w5b .w5b-fold-head {
+  min-height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 20px;
+  cursor: pointer;
+  list-style: none;
+}
+.w5b .w5b-fold-head::-webkit-details-marker { display: none; }
+.w5b .w5b-fold-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w5b .w5b-fold-name { color: var(--ink); }
+.w5b .w5b-fold-summary { color: var(--ink-quiet); }
+.w5b .w5b-fold-chevron {
+  flex: none;
+  color: var(--ink-quiet);
+  display: inline-flex;
+  transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.w5b .w5b-fold[open ] .w5b-fold-chevron { transform: rotate(180deg); }
+.w5b .w5b-fold-body {
+  padding: 0 20px 16px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.w5b .w5b-fold-body p { margin: 0 0 8px; }
+.w5b .w5b-fold-body p:last-child { margin-bottom: 0; }
+.w5b .w5b-fold[open ] .w5b-fold-body {
+  animation: vm-fade 320ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* The one empty pattern (spec 5.5): one mark, one plain
+   line, one door, on the quiet tint. */
+.w5b .w5b-empty {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 20px;
+}
+.w5b .w5b-empty-art {
+  flex: none;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--tint-chip);
+  color: var(--seed-bright);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+.w5b .w5b-empty-main {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+}
+.w5b .w5b-empty-line { color: var(--ink-quiet); margin: 0; }
+.w5b .w5b-empty-btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 18px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  border: none;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* The counted door at the foot of a capped set: it reports
+   its result before the tap (film L27). */
+.w5b .w5b-more-door {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+  padding: 0 16px;
+  background: var(--tint-chip);
+  color: var(--ink);
+  border: none;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: center;
+}
+.w5b .w5b-more-door:hover { color: var(--seed-bright); }
+
+.w5b .w5b-text-btn {
+  background: none;
+  border: none;
+  padding: 8px 4px;
+  color: var(--seed-bright);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* ---------- Homepage: the board head and its sheet -------- */
+
+.w5b .w5b-board-head { margin: 0 0 12px; }
+.w5b .w5b-board-tools {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.w5b .w5b-search {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 52px;
+  padding: 0 14px;
+  background: var(--ground-soft);
+  border-radius: 14px;
+}
+.w5b .w5b-search-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  color: var(--ink-faint);
+}
+.w5b .w5b-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 100%;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+}
+.w5b .w5b-search-input::placeholder { color: var(--ink-faint); }
+.w5b .w5b-filter-btn {
+  flex: none;
+  height: 52px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  background: var(--tint-chip);
+  color: var(--ink);
+  border: none;
+  border-radius: 14px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.w5b .w5b-filter-mark { width: 20px; height: 20px; }
+.w5b .w5b-filter-mark circle { fill: var(--tint-chip); }
+.w5b .w5b-filter-badge {
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 800;
+}
+.w5b .board-count { margin: 10px 2px 0; }
+.w5b .w5b-sort-note { color: var(--ink-quiet); }
+.w5b .w5b-board-clearline { margin: 10px 2px 0; }
+
+/* The one sheet over the board (the Predict and Formats
+   pattern, value for value). */
+.w5b .w5b-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: rgba(2, 8, 6, 0.55);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  animation: vm-fade 180ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+.w5b .w5b-sheet {
+  width: 100%;
+  max-width: 560px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--tint-card);
+  border-radius: 24px 24px 0 0;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 -18px 48px rgba(0, 0, 0, 0.55);
+  padding: 18px 16px calc(16px + env(safe-area-inset-bottom));
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+@media (min-width: 641px) {
+  .w5b .w5b-sheet-backdrop { align-items: center; padding: 24px; }
+  .w5b .w5b-sheet { border-radius: 24px; }
+}
+.w5b .w5b-sheet-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.w5b .w5b-sheet-close {
+  width: 44px;
+  height: 44px;
+  flex: none;
+  background: var(--tint-quiet);
+  border: none;
+  border-radius: 50%;
+  color: var(--ink);
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+.w5b .w5b-sheet-body { display: flex; flex-direction: column; gap: 18px; }
+.w5b .w5b-filter-group-label { color: var(--ink-quiet); margin: 0 0 8px; }
+.w5b .w5b-chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+.w5b .w5b-chip {
+  background: var(--tint-chip);
+  border: none;
+  color: var(--ink-quiet);
+  min-height: 44px;
+  padding: 6px 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 999px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 600;
+}
+.w5b .w5b-chip.on { background: var(--seed); color: var(--seed-ink); }
+.w5b .w5b-chip-count { color: var(--seed-bright); }
+.w5b .w5b-chip.on .w5b-chip-count { color: var(--seed-ink); }
+.w5b .w5b-chip.is-zero {
+  background: var(--tint-quiet);
+  color: var(--ink-faint);
+  cursor: default;
+  opacity: 0.65;
+}
+.w5b .w5b-chip.is-zero .w5b-chip-count { color: var(--ink-faint); }
+.w5b .w5b-sheet-foot { display: flex; align-items: center; gap: 10px; padding-top: 4px; }
+.w5b .w5b-filter-clear {
+  flex: 0 0 auto;
+  min-height: 56px;
+  padding: 0 18px;
+  background: none;
+  border: none;
+  color: var(--seed-bright);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.w5b .w5b-filter-apply {
+  flex: 1 1 auto;
+  min-height: 56px;
+  background: var(--seed);
+  border: none;
+  border-radius: 14px;
+  color: var(--seed-ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* ---------- Homepage: Indexes fold, movers, New here ------ */
+
+/* The recipe fold stands under the Indexes strip, 16px
+   below its rail — stack air, not a section gap. */
+.w5b .indexes-strip .w5b-fold { margin-top: 16px; }
+
+/* One line on an Index card, whole: the move line never
+   wraps into a second sentence again. */
+.w5b .index-card-move { white-space: nowrap; }
+
+/* A mover's figure is priced whole by its card: the number
+   never wraps and never clips; its label takes its own
+   line under it. */
+.w5b .mover-gain { white-space: nowrap; }
+.w5b .mover-gain small {
+  display: block;
+  white-space: normal;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-quiet);
+  margin-top: 2px;
+}
+.w5b .mover-name { min-width: 0; }
+.w5b .mover-name > span:last-child { overflow-wrap: break-word; min-width: 0; }
+
+/* The New here set (spec 3.1 anatomy, 3.8 words): a number
+   in the seed circle family, one line at Card title, one
+   support line at Small, on the quiet tint. On a phone the
+   set rides a sideways rail, each card about 85 percent of
+   the screen, the next peeking 24px (spec 5.6: the peek is
+   the hint). */
+.w5b .w5b-newhere-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding: 4px 2px 12px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.w5b .w5b-newhere-rail::-webkit-scrollbar { display: none; }
+.w5b .w5b-step-card {
+  flex: 0 0 min(300px, 85%);
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  padding: 16px;
+}
+.w5b .w5b-step-num {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--seed);
+  color: var(--seed-ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 15px;
+  font-weight: 800;
+}
+.w5b .w5b-step-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.w5b .w5b-step-line { color: var(--ink); }
+.w5b .w5b-step-support { color: var(--ink-quiet); }
+@media (min-width: 980px) {
+  .w5b .w5b-newhere-rail {
+    overflow: visible;
+    scroll-snap-type: none;
+  }
+  .w5b .w5b-step-card { flex: 1 1 0; }
+}
+
+/* ---------- Positions ------------------------------------- */
+
+.w5b .w5b-summary {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+.w5b .w5b-summary-k { color: var(--ink-quiet); }
+.w5b .w5b-summary-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  align-items: baseline;
+}
+.w5b .w5b-summary-fig { color: var(--seed-bright); }
+.w5b .w5b-summary-unit {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-quiet);
+  letter-spacing: 0.02em;
+}
+.w5b .w5b-summary-none { color: var(--ink); }
+.w5b .w5b-summary-parts { color: var(--ink-quiet); margin: 0; }
+.w5b .w5b-summary-note { color: var(--ink-quiet); margin: 0; }
+.w5b .w5b-summary-balance { color: var(--ink-quiet); margin: 4px 0 0; }
+.w5b .w5b-summary-balance .w5b-pos-k { margin-right: 4px; }
+
+.w5b .w5b-family { margin-top: 32px; }
+.w5b .w5b-family-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+.w5b .w5b-family-head h2 { margin: 0; }
+.w5b .w5b-family-line { color: var(--ink-quiet); text-align: right; }
+.w5b .w5b-family-note { color: var(--ink-quiet); margin: 12px 2px 0; }
+
+/* The slim position card: name line, the two named figures,
+   the change in words, one quiet meta line. A card is
+   exactly as tall as its own contents (the well law). */
+.w5b .w5b-pos-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.w5b .w5b-pos-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--tint-card);
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  padding: 16px 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.w5b a.w5b-pos-card { transition: transform 180ms cubic-bezier(0.4, 0, 0.2, 1); }
+.w5b a.w5b-pos-card:hover { transform: translateY(-2px); }
+.w5b .w5b-pos-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 15px;
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+.w5b .w5b-pos-figs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  align-items: flex-end;
+}
+.w5b .w5b-pos-fig {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.w5b .w5b-pos-k { color: var(--ink-quiet); }
+.w5b .w5b-pos-v { font-size: 15px; font-weight: 700; }
+.w5b .w5b-pos-change { font-weight: 700; }
+.w5b .w5b-pos-change.is-up { color: var(--seed-bright); }
+.w5b .w5b-pos-change.is-down { color: var(--red); }
+.w5b .w5b-pos-meta {
+  font-size: 13px;
+  color: var(--ink-quiet);
+  line-height: 1.45;
+  overflow-wrap: break-word;
+}
+
+/* The signed out screenful: the empty pattern at the size
+   of the space the list will take. */
+/* Density pass (Dec 6, 2026): the signed out state is one
+   screenful whole — the connect message stands once, in
+   the card, and the state no longer stretches to 52vh
+   under it (head phone roam: two screens, the message
+   three times). */
+.w5b .w5b-signedout {
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px 0;
+}
+.w5b .w5b-signedout-card {
+  background: var(--tint-card);
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+  padding: 32px 24px;
+}
+.w5b .w5b-signedout-mark { width: 56px; height: 56px; }
+.w5b .w5b-signedout-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-quiet);
+  max-width: 42ch;
+}
+.w5b .w5b-connect-door {
+  width: 100%;
+  min-height: 56px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  border: none;
+  border-radius: 16px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* The one history fold at the foot. */
+.w5b .w5b-history { margin-top: 32px; }
+.w5b .w5b-history-k { color: var(--ink-quiet); margin: 14px 0 8px; }
+.w5b .w5b-history-k:first-child { margin-top: 0; }
+.w5b .w5b-history-line { color: var(--ink-quiet); margin: 0 0 8px; }
+
+/* ---------- Rooms ----------------------------------------- */
+
+/* Rooms (density pass, Dec 6): the cards keep their art,
+   name, Index level and stat band standing; the member list
+   inside the card now waits behind its counted door, so the
+   card's standing height is the room's own numbers, not its
+   roster. Section rhythm tightens from 48 to 32. */
+.w5b-rooms .w5b-room-card { margin-top: 32px; }
+.w5b-rooms .w5b-room-card.is-hero { margin-top: 16px; }
+.w5b .w5b-room-card {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.w5b .w5b-room-eyebrow { color: var(--seed-bright); }
+.w5b .w5b-room-name { display: block; color: var(--ink); overflow-wrap: break-word; }
+.w5b .w5b-room-index {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.w5b .w5b-room-k { color: var(--ink-quiet); }
+.w5b .w5b-room-level { color: var(--seed-bright); }
+.w5b .w5b-room-change { font-size: 13px; font-weight: 700; color: var(--ink-quiet); }
+.w5b .w5b-room-change.up { color: var(--seed-bright); }
+.w5b .w5b-room-change.down { color: var(--red); }
+.w5b .w5b-room-nolevel { color: var(--ink-quiet); }
+.w5b .w5b-room-band {
+  display: flex;
+  gap: 16px;
+  padding: 16px 20px;
+  flex-wrap: wrap;
+}
+.w5b .w5b-room-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+.w5b .w5b-room-cell .vm-wow-row { color: var(--ink); }
+
+/* The founding seat button, rebuilt to the button laws
+   (teardown 6.4): full width of its panel, one line at
+   Button size, never tall, never wrapping. */
+.w5b .w5b-seat-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 56px;
+  padding: 0 16px;
+  background: var(--seed);
+  color: var(--seed-ink);
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  text-align: center;
+}
+.w5b .w5b-room-doors {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+}
+.w5b .w5b-room-open {
+  align-self: flex-start;
+  color: var(--seed-bright);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 4px 0;
+}
+
+/* Member rows: the profile list style on the quiet tint,
+   12px apart, no borders (pass B7, spec 4.2). */
+.w5b .w5b-room-members { display: flex; flex-direction: column; }
+.w5b .w5b-member-list { display: flex; flex-direction: column; gap: 12px; }
+.w5b .w5b-member-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 12px 16px;
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  color: var(--ink);
+  text-decoration: none;
+}
+.w5b .w5b-member-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 15px;
+  font-weight: 700;
+  overflow-wrap: break-word;
+}
+.w5b .w5b-member-health { color: var(--seed-bright); font-weight: 800; font-size: 15px; }
+.w5b .w5b-member-chevron { color: var(--ink-faint); font-size: 20px; flex: none; }
+
+/* The room card's member door (density pass): the roster
+   waits behind ONE counted fold line inside the card; the
+   rows inside keep their standing dress. */
+.w5b .w5b-room-fold { margin-top: 0; }
+.w5b .w5b-room-fold .w5b-member-list { margin-top: 4px; }
+
+.w5b .w5b-rooms-panel { margin-top: 32px; padding: 20px; }
+.w5b section.w5b-rooms-panel { padding: 0; }
+.w5b .vm-quiet.w5b-rooms-panel { padding: 20px; }
+.w5b .w5b-rooms-panel h2 { margin: 0 0 12px; }
+/* "What a room holds" (density pass): ONE standing line
+   naming what the room holds, with the five items folded
+   under it — the design sheet's ruled shape. */
+.w5b .w5b-holds-line { margin: 0; color: var(--ink-quiet); }
+.w5b .w5b-holds-fold { margin-top: 12px; }
+.w5b .w5b-holds-list {
+  margin: 0;
+  padding-left: 20px;
+  color: var(--ink-quiet);
+  font-size: 15px;
+  line-height: 1.55;
+}
+.w5b .w5b-holds-list li { margin: 8px 0; }
+.w5b .w5b-holds-list li::marker { color: var(--seed-bright); }
+
+/* ---------- Watchlist -------------------------------------- */
+
+/* The empty state at one screenful: centred in the space
+   the list will take, its door clear of everything. */
+.w5b .w5b-wl-empty {
+  min-height: 46vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 16px;
+  padding: 32px 24px;
+  margin-top: 16px;
+}
+.w5b .w5b-wl-empty-line {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--ink-quiet);
+  max-width: 46ch;
+}
+.w5b .w5b-wl-empty-door { white-space: nowrap; }
+
+/* ---------- Foot clearance --------------------------------- */
+
+/* The bottom clearance law (spec 4.5), on this wave's
+   surfaces at phone width: the wrap's standing clearance
+   plus 24px more, so no content, no action and no footer
+   line — the Watchlist's Telegram door among them — ever
+   stands under the tab bar. */
+@media (max-width: 640px) {
+  .w5b-page { padding-bottom: calc(72px + 56px + 24px + env(safe-area-inset-bottom)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w5b .w5b-fold[open ] .w5b-fold-body,
+  .w5b .w5b-sheet-backdrop { animation: none; }
+  .w5b .w5b-fold-chevron { transition: none; }
+  .w5b a.w5b-pos-card { transition: none; }
+}
+
+/* ---------- Rising (density pass) --------------------------
+   The Rising page carries no .w5b class of its own; these
+   rules scope under its .rising main. Held rows compact like
+   the house's other rows: the three stats leave their wide
+   right-hand block and ride ONE line under the name, so a
+   row is two lines tall, not a two-storey block. The long
+   health gloss paragraph folds behind a one-line fold head
+   (the W5bFold dress, restated here because the page does
+   not carry the .w5b scope). */
+.rising .rising-gloss { margin-top: 12px; }
+.rising .rising-gloss .w5b-fold-body p { margin: 0; }
+.rising .member-row {
+  flex-wrap: wrap;
+  row-gap: 4px;
+  padding: 10px 4px;
+}
+.rising .member-main { flex: 1 1 auto; min-width: 0; }
+.rising .member-health { margin-top: 4px; }
+.rising .member-stats {
+  flex: 1 1 100%;
+  gap: 16px;
+  padding-left: 64px;
+}
+.rising .member-stat {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  text-align: left;
+}
+.rising .member-stat b { display: inline; font-size: 13px; }
+.rising .member-stat small { font-size: 11px; }
+
+/* ============================================================
+   INDEX WAVE · THE CROWNED INDEX ROWS (Dec 6, 2026)
+   The founder's preview seven, value for value: card fill
+   #0c1712 on a #1a2b21 edge, radius 16, the picture column
+   fenced by a soft margin hairline at #1e2f27. The play
+   button owns its column at the row's right edge; the facts
+   line and the chart both end before it.
+   ============================================================ */
+
+.w5b .idx-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.w5b .idx-title {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: var(--text);
+}
+.w5b .idx-sort-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #101c16;
+  border: 1px solid #24382e;
+  color: #cfe3d8;
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.w5b .idx-sort-badge {
+  background: var(--seed, #10b981);
+  color: #04150d;
+  font-size: 10.5px;
+  font-weight: 800;
+  border-radius: 999px;
+  min-width: 17px;
+  height: 17px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+.w5b .idx-search-row { margin-top: 12px; }
+.w5b .idx-search-row .w5b-search { display: flex; width: 100%; }
+.w5b .idx-sub-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 10px;
+}
+.w5b .idx-sub {
+  margin: 0 2px;
+  font-size: 13px;
+  color: #8fa89b;
+}
+.w5b .idx-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+.w5b .idx-strip-tile {
+  background: #0c1712;
+  border: 1px solid #1a2b21;
+  border-radius: 14px;
+  padding: 9px 11px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.w5b .idx-strip-v { font-size: 17px; font-weight: 700; color: var(--text); }
+.w5b .idx-strip-k {
+  font-size: 8.5px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #8fa89b;
+  white-space: nowrap;
+}
+.w5b .idx-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+.w5b .idx-row {
+  position: relative;
+  background: #0c1712;
+  border: 1px solid #1a2b21;
+  border-radius: 16px;
+}
+.w5b .idx-main {
+  display: flex;
+  align-items: stretch;
+  text-decoration: none;
+  color: inherit;
+  padding: 9px 12px;
+}
+.w5b .idx-pic {
+  flex: none;
+  width: 53px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-right: 1px solid #1e2f27;
+  margin-right: 9px;
+}
+.w5b .idx-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.w5b .idx-line1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+.w5b .idx-name {
+  font-size: 15.5px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: #e8f0eb;
+  white-space: nowrap;
+  overflow: hidden;
+  min-width: 0;
+}
+.w5b .idx-ticker {
+  flex: none;
+  margin-left: auto;
+  font-size: 11px;
+  font-weight: 700;
+  color: #10b981;
+  border: 1px solid #14532d;
+  border-radius: 999px;
+  padding: 4px 8px;
+}
+.w5b .idx-facts {
+  margin-top: 5px;
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  padding-right: 46px;
+  display: block;
+}
+.w5b .idx-fact { white-space: nowrap; }
+.w5b .idx-sep { color: #476355; margin: 0 5px; }
+.w5b .idx-fact-time { color: #8fa89b; font-weight: 600; }
+.w5b .idx-fact-subs { color: #b9cdc2; font-weight: 500; }
+.w5b .idx-fact-gain { color: #10b981; font-weight: 700; }
+.w5b .idx-fact-avg { color: #e8f0eb; font-weight: 700; }
+.w5b .idx-chartrow {
+  margin-top: 4px;
+  margin-right: 46px;
+  display: block;
+  min-height: 28px;
+}
+.w5b .idx-speed { display: block; }
+.w5b .idx-play {
+  position: absolute;
+  right: 12px;
+  bottom: 10px;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: none;
+  background: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+}

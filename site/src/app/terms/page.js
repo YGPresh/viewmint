@@ -66,7 +66,7 @@ export default function TermsPage() {
           </li>
           <li>
             <b>Live phase.</b> Trading runs on the Solana main network
-            with real SOL. The risk terms in A7 apply in full from the
+            with real SOL. The risk terms in A8 apply in full from the
             moment the live phase opens.
           </li>
         </ul>
@@ -98,8 +98,14 @@ export default function TermsPage() {
 
       <Section title="A5. Fees, stated plainly">
         <p>
-          Every trade carries a fee of 2 percent of the trade, charged
-          inside the trade:
+          ViewMint has two trading roads, and each road carries
+          its own fee. The coin fee is stated here on the coin
+          road, and the Predict fee on the Predict road, so
+          neither description stands in for the other.
+        </p>
+        <p>
+          Every coin trade carries a fee of 2 percent of the trade,
+          charged inside the trade:
         </p>
         <ul>
           <li>
@@ -107,15 +113,33 @@ export default function TermsPage() {
             format coin, to the locked Format Contributors Pool
             described in B4.
           </li>
-          <li>1 percent goes to ViewMint (the house).</li>
+          <li>1 percent goes to ViewMint.</li>
         </ul>
+        <p>
+          Every buy and sell on Predict carries a fee of 2 percent
+          on the USDC side of the trade: 1 percent goes to the
+          market creator, and 1 percent goes to the sponsor
+          protocol DAO. ViewMint takes no part of the Predict fee.
+        </p>
         <p>
           Network transaction fees charged by the Solana network are
           separate and are paid by you. Fees are not refundable.
         </p>
       </Section>
 
-      <Section title="A6. The data on coin pages">
+      <Section title="A6. Predict markets">
+        <p>
+          Predict markets ask one question about a channel or a
+          video. They run in the test phase with test money, and
+          no real money trades on them. ViewMint's own engine
+          counts the views, and the count recorded at a market's
+          deadline settles it. If that count is missing, the first
+          count after the deadline settles it. A price on a market
+          is only what people think. It is not a promise.
+        </p>
+      </Section>
+
+      <Section title="A7. The data on coin pages">
         <p>
           Coin pages show measurements collected by ViewMint's own
           engine from public YouTube data: subscriber counts, view
@@ -127,7 +151,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="A7. Risk: read this before you trade">
+      <Section title="A8. Risk: read this before you trade">
         <ul>
           <li>
             <b>You can lose money.</b> Coin prices are set by trading
@@ -158,7 +182,7 @@ export default function TermsPage() {
         </ul>
       </Section>
 
-      <Section title="A8. Fair use of the market">
+      <Section title="A9. Fair use of the market">
         <p>
           You must not manipulate prices, trade with yourself through
           multiple wallets to fake activity, use the platform to
@@ -169,7 +193,7 @@ export default function TermsPage() {
         </p>
       </Section>
 
-      <Section title="A9. Availability and changes">
+      <Section title="A10. Availability and changes">
         <p>
           ViewMint may change, pause or close the market or any part
           of it, and may update these terms. Material changes to fee
@@ -202,8 +226,8 @@ export default function TermsPage() {
 
       <Section title="B2. What claiming means">
         <p>
-          Claiming links your wallet to the channel's coin page as its
-          creator of record. From that moment you receive the creator
+          Claiming links your wallet to your channel coin page and
+          names you as its creator. From that moment you receive the creator
           fees in B3. Claiming does not transfer any ownership of your
           channel or your videos to ViewMint, and it does not give
           ViewMint any right over your content. It also does not make
@@ -227,14 +251,14 @@ export default function TermsPage() {
         <p>Format coins are different, and the difference is deliberate.</p>
         <ul>
           <li>
-            A format coin is bound to a basket of channels that share a
-            content format. It is created from public data and does not
+            A format coin is bound to a group of channels that all make
+            the same kind of video. It is created from public data and does not
             need any single creator's permission, because no single
             channel owns a format.
           </li>
           <li>
             The 1 percent creator fee on a format coin does not go to
-            any channel in the basket. It accrues to a locked{" "}
+            any channel in the group. It builds up in a locked{" "}
             <b>Format Contributors Pool</b> wallet attached to that
             format coin.
           </li>

@@ -3,6 +3,7 @@ import SiteHead, { SiteFoot } from "../../components/SiteHead";
 import FreshLine from "../../components/FreshLine";
 import WatchlistBoard from "../../components/WatchlistBoard";
 import { allFormats } from "../../lib/formats";
+import "../leap-w5b.css";
 
 // The watchlist: channels a visitor starred, kept in their own
 // browser, read against the same published snapshot as every
@@ -41,7 +42,7 @@ export default function WatchlistPage() {
     }
   }
   return (
-    <main className="wrap">
+    <main className="wrap w5b w5b-page">
       <SiteHead active="" />
 
       {/* Fix Wave 6: the freshness line stands on the plain
@@ -50,7 +51,7 @@ export default function WatchlistPage() {
           prints washed out on the green wedge. */}
       <div className="wl-fresh">
         <FreshLine iso={data.lastChecked}>
-          Watched channels are checked every hour
+          The channels you star, with their latest numbers
         </FreshLine>
       </div>
 

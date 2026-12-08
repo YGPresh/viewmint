@@ -82,6 +82,86 @@ def fetch_subscribers_api(channel_id):
         return None
 
 
+def fetch_exact_views(video_id):
+    """The exact view count of one video, from a full video page
+    extraction, the same route hourly.py reads. The flat playlist
+    listing this snapshot is built from carries only rounded grid
+    counts (a video at 234,422 exact reads as 234,000 there), and
+    those rounded counts were flowing straight into the averages,
+    medians and top video figures the channel pages print (Wave C,
+    2026-12-05: Story of X printed an average of 130,000 from
+    rounded counts while its own record held the exact 130,432).
+    Any failure returns None and the caller keeps the flat count,
+    marked as such on the record."""
+    try:
+        out = subprocess.run(
+            [YTDLP, "--no-check-certificate",
+             "--extractor-args", "youtube:player_client=android",
+             "-J", f"https://www.youtube.com/watch?v={video_id}"],
+            capture_output=True, text=True, timeout=120)
+        if out.returncode != 0:
+            return None
+        views = json.loads(out.stdout).get("view_count")
+        return views if isinstance(views, int) else None
+    except Exception:
+        return None
+
+
+def exact_views_pass(records, only_missing=False):
+    """Replace every listed video's rounded flat count with its
+    exact count, in a small thread pool so the daily run stays
+    minutes long. Each video record gains a views_exact flag: true
+    when the printed count is the exact count, false when the
+    exact read failed and the flat count had to stand. Returns
+    (exact, fallback) counts for the run log. With only_missing,
+    only videos whose count is not already marked exact are read,
+    which is how a later repair pass tops up a finished snapshot
+    without rereading the whole board."""
+    from concurrent.futures import ThreadPoolExecutor
+
+    jobs = []
+    for rec in records:
+        for v in rec.get("latest_videos", []):
+            if v.get("id") and isinstance(v.get("views"), int):
+                if only_missing and v.get("views_exact"):
+                    continue
+                jobs.append(v)
+    if not jobs:
+        return 0, 0
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        results = list(pool.map(lambda v: fetch_exact_views(v["id"]), jobs))
+    retry = []
+    exact = fallback = 0
+    for v, views in zip(jobs, results):
+        if views is None:
+            retry.append(v)
+        else:
+            v["views"] = views
+            v["views_exact"] = True
+            exact += 1
+    # A quarter of the first sweep can fail on a busy hour, when
+    # the hourly collector and this run pull from YouTube side by
+    # side and the extractor is throttled. Those failures are
+    # passing weather, not bad videos: the first full run of this
+    # pass left 199 of 797 counts on the rounded flat figure,
+    # including the very top video the sweep had named. So every
+    # failure is read once more, gently, two at a time, before
+    # its flat count is allowed to stand.
+    if retry:
+        with ThreadPoolExecutor(max_workers=2) as pool:
+            results = list(pool.map(
+                lambda v: fetch_exact_views(v["id"]), retry))
+        for v, views in zip(retry, results):
+            if views is None:
+                v["views_exact"] = False
+                fallback += 1
+            else:
+                v["views"] = views
+                v["views_exact"] = True
+                exact += 1
+    return exact, fallback
+
+
 def fetch_avatar(url):
     """The channel page HTML carries the avatar image URL in its data.
 
@@ -150,6 +230,8 @@ def main():
         records.append(rec)
         status = "OK" if rec["error"] is None else "ERROR"
         print(f"{status} {rec['name']}: subs={rec['subscribers']} videos={len(rec['latest_videos'])}")
+    exact, fallback = exact_views_pass(records)
+    print(f"exact views pass: {exact} exact, {fallback} kept the flat count")
     snap_path = data_dir / f"snapshot-{stamp}.json"
     snap_path.write_text(json.dumps(records, indent=2))
     history_path = data_dir / "history.jsonl"

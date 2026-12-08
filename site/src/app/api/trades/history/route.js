@@ -29,7 +29,7 @@ export async function GET(request) {
     );
   }
   const fills = (queue.fills || [])
-    .filter((f) => f && f.wallet === wallet)
+    .filter((f) => f && f.wallet === wallet && f.market)
     .sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)))
     .slice(0, MAX_ROWS)
     .map((f) => ({

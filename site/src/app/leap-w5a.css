@@ -1,0 +1,282 @@
+/* Wave 5A (Dec 6, 2026): How It Works rebuild, Claim, Propose,
+   Submit. Scoped under .w5a. Tokens, type steps and shadows come
+   from the design system sheet (globals.css .vm-* layer); this
+   sheet carries only these four surfaces' shapes. Bottom
+   clearance: .wrap already carries tab bar + 24px at phone width
+   (globals.css, 72px + 56px); nothing here floats. */
+
+.w5a .section-title { margin-bottom: 8px; }
+
+/* ---------- screenfuls (How It Works) ---------- */
+.w5a-screen {
+  margin-top: 32px;
+  scroll-margin-top: 96px;
+}
+.w5a-screen:first-of-type { margin-top: 16px; }
+.w5a-screen-head { margin: 0 0 12px; }
+.w5a-door {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--seed-bright);
+}
+.w5a-door::after { content: " →"; }
+
+/* Hero idea panel */
+.w5a-idea {
+  padding: 20px;
+}
+.w5a-idea-line { margin: 0; max-width: 62ch; }
+.w5a-idea-sub { color: var(--ink-quiet); margin: 10px 0 0; max-width: 62ch; }
+
+/* Board row miniature (a faithful miniature of the homepage board
+   row, built from the same channel data and the board's dress) */
+.w5a-boardrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+  padding: 16px;
+  text-decoration: none;
+  color: var(--ink);
+}
+.w5a-boardrow-main { flex: 1 1 auto; min-width: 0; }
+.w5a-boardrow-name { display: block; }
+.w5a-boardrow-sub { color: var(--ink-quiet); display: block; margin-top: 2px; }
+.w5a-boardrow-fig { text-align: right; flex: none; }
+.w5a-boardrow-fig .vm-wow-row { color: var(--seed-bright); display: block; }
+.w5a-boardrow-fig .vm-micro { color: var(--ink-quiet); display: block; margin-top: 2px; }
+
+/* ---------- instruction cards (spec 3.1) ---------- */
+.w5a-cards-rail {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 4px 2px 10px;
+  margin: 0 -2px;
+}
+.w5a-cards-rail::-webkit-scrollbar { display: none; }
+.w5a-cards-stack { display: flex; flex-direction: column; gap: 12px; }
+.w5a-card {
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  padding: 16px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+.w5a-cards-rail .w5a-card { flex: 0 0 85%; scroll-snap-align: start; scroll-snap-stop: always; }
+@media (min-width: 641px) {
+  .w5a-cards-rail .w5a-card { flex-basis: 320px; }
+}
+.w5a-card-num {
+  width: 32px; height: 32px; border-radius: 50%;
+  background: var(--seed); color: var(--seed-ink);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 800; margin-bottom: 10px;
+}
+.w5a-card-line { margin: 0; }
+.w5a-card-support { margin: 6px 0 0; color: var(--ink-quiet); }
+.w5a-card-money { background: var(--tint-money); }
+
+/* ---------- exhibits ---------- */
+.w5a-exhibit { margin-top: 12px; padding: 20px; }
+.w5a-exhibit .vm-micro { color: var(--ink-quiet); display: block; margin-bottom: 8px; }
+
+/* Coin panel miniature, inert, in money dress */
+.w5a-coinmini { display: flex; gap: 16px; align-items: center; }
+.w5a-disc {
+  width: 96px; height: 96px; border-radius: 50%; flex: none;
+  position: relative; overflow: hidden;
+  background: var(--ground-soft);
+  display: flex; align-items: center; justify-content: center;
+}
+.w5a-disc-fill {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: var(--seed); opacity: 0.85;
+}
+.w5a-disc-v { position: relative; font-size: 32px; font-weight: 800; color: var(--ink); }
+.w5a-coinmini-figs { flex: 1 1 auto; min-width: 0; }
+.w5a-coinmini-figs .vm-wow-panel { color: var(--ink); display: block; }
+
+/* Market ticket miniature */
+.w5a-ticket-q { margin: 0 0 12px; }
+.w5a-ticket-count .vm-wow-row { color: var(--seed-bright); }
+.w5a-ticket-count .vm-small { color: var(--ink-quiet); }
+.w5a-bar {
+  height: 12px; border-radius: 999px; background: var(--ground-soft);
+  margin-top: 12px; position: relative; overflow: visible;
+}
+.w5a-bar-fill { height: 100%; border-radius: 999px; background: var(--seed); }
+.w5a-bar-row { display: flex; justify-content: space-between; gap: 12px; margin-top: 8px; }
+.w5a-bar-row .vm-micro { color: var(--ink-quiet); margin: 0; }
+.w5a-bar-row .vm-small { color: var(--ink); font-weight: 700; }
+
+/* Index stat band exhibit */
+.w5a-statband { padding: 20px; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-top: 12px; }
+.w5a-statband .vm-micro { color: var(--ink-quiet); display: block; margin-bottom: 4px; }
+.w5a-statband .vm-wow-panel { color: var(--seed-bright); display: block; }
+.w5a-statband .vm-wow-panel.plain { color: var(--ink); }
+.w5a-statband .vm-small { color: var(--ink-quiet); display: block; margin-top: 2px; }
+@media (max-width: 480px) {
+  .w5a-statband { grid-template-columns: 1fr 1fr; }
+  .w5a-statband > div:first-child { grid-column: 1 / -1; }
+}
+
+/* Fee split figures on money ground */
+.w5a-feesplit { display: flex; gap: 16px; margin-top: 12px; padding: 20px; flex-wrap: wrap; }
+.w5a-feesplit > div { flex: 1 1 120px; }
+.w5a-feesplit .vm-micro { color: var(--ink-quiet); display: block; margin-bottom: 4px; }
+.w5a-feesplit .vm-wow-row { color: var(--ink); display: block; }
+
+/* Doing door: the test trade door dressed as a panel head */
+.w5a-doing { padding: 20px; text-align: left; }
+.w5a-doing-steps { margin: 12px 0 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.w5a-doing-steps li { display: flex; gap: 12px; align-items: flex-start; }
+.w5a-doing-steps .w5a-card-num { margin: 0; flex: none; }
+.w5a-doing-cta {
+  display: flex; align-items: center; justify-content: center;
+  width: 100%; min-height: 56px; margin-top: 16px;
+  background: var(--seed); color: var(--seed-ink);
+  border-radius: 16px; font-size: 17px; font-weight: 800;
+  text-decoration: none;
+}
+.w5a-risk { color: var(--ink-quiet); margin-top: 12px; }
+
+/* ---------- folds (spec Part 1 anatomy) ---------- */
+.w5a-fold {
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  margin-top: 12px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.w5a-fold-head {
+  display: flex; align-items: center; gap: 12px;
+  min-height: 56px; padding: 12px 16px; cursor: pointer; list-style: none;
+}
+.w5a-fold-head::-webkit-details-marker { display: none; }
+.w5a-fold-text { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.w5a-fold-name { color: var(--ink); }
+.w5a-fold-summary { color: var(--ink-quiet); }
+.w5a-fold-chevron { flex: none; color: var(--ink-quiet); transition: transform var(--dur-press) var(--ease-fade); display: flex; }
+.w5a-fold[open] .w5a-fold-chevron { transform: rotate(180deg); }
+.w5a-fold-body { padding: 0 16px 16px; }
+.w5a-fold-body p { margin: 0 0 8px; color: var(--ink-quiet); font-size: 15px; }
+.w5a-fold-body p:last-child { margin-bottom: 0; }
+.w5a-fold-body ul { margin: 0; padding-left: 18px; color: var(--ink-quiet); font-size: 15px; }
+.w5a-fold-body li { margin-bottom: 6px; }
+
+/* ---------- Claim ---------- */
+.w5a-hero-panel { padding: 20px; margin-top: 10px; }
+.w5a-hero-panel .section-title { margin-top: 0; }
+.w5a-search-field {
+  height: 52px !important;
+  min-height: 52px;
+  border-radius: 14px;
+  background: var(--ground-soft);
+  width: 100%;
+}
+.w5a .intake-result {
+  background: var(--tint-card);
+  border: none;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  width: 100%;
+  text-align: left;
+}
+.w5a-waiting {
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35) !important;
+  border: none !important;
+  background: var(--tint-quiet) !important;
+  padding: 20px;
+}
+.w5a-formcard {
+  background: var(--tint-quiet) !important;
+  border: none !important;
+  border-radius: 20px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+  padding: 20px;
+}
+.w5a-slimbar {
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  padding: 12px 16px;
+  margin-top: 12px;
+  color: var(--ink-quiet);
+  font-size: 13px;
+  line-height: 1.45;
+}
+.w5a-slimbar b { color: var(--ink); }
+.w5a-terms-row { display: flex; gap: 12px; align-items: flex-start; margin-top: 12px; }
+.w5a-terms-row .w5a-fold { flex: 1 1 auto; margin-top: 0; min-width: 0; }
+.w5a-terms-side {
+  flex: 0 1 46%;
+  background: var(--tint-money);
+  border-radius: 20px;
+  padding: 16px;
+}
+.w5a-terms-side .terms-tick { margin: 0; }
+@media (max-width: 640px) {
+  /* Beside, even on a phone (spec 2.10 / 6.1): the checkbox never
+     stands under its fold. The fold takes the wider share, the
+     tick card the narrower, both in one row. */
+  .w5a-terms-side { flex: 0 1 44%; }
+  .w5a-terms-row .w5a-fold { flex: 1 1 56%; }
+}
+/* Waiting dress for form action buttons; seed the instant ready
+   (the button is only enabled when ready, per A8 rule 6). */
+.w5a .action:disabled,
+.w5a .propose-send:disabled,
+.w5a .submit-send:disabled {
+  background: var(--tint-quiet) !important;
+  color: var(--ink-faint) !important;
+  box-shadow: none !important;
+  cursor: not-allowed;
+}
+.w5a-reason { color: var(--ink-quiet); font-size: 13px; margin: 8px 0 0; }
+
+/* ---------- Propose ---------- */
+.w5a-example { padding: 16px 20px; margin-top: 12px; }
+.w5a-group { margin-top: 12px; }
+.w5a-group:first-of-type { margin-top: 16px; }
+
+/* ---------- Propose: what happens next (density pass) ------
+   The four steps stand as compact rows: number chip, one
+   line set each, no panel of prose. */
+.w5a-next-steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.w5a-next-step { display: flex; gap: 12px; align-items: flex-start; }
+.w5a-next-step .w5a-card-num { margin: 0; flex: none; }
+.w5a-next-step p { margin: 0; color: var(--ink-quiet); }
+.w5a-next-step p b { color: var(--ink); font-weight: 700; }
+
+/* ---------- Submit ---------- */
+.w5a-countlist { margin: 0; padding-left: 18px; }
+.w5a-countlist li { margin-bottom: 8px; font-size: 15px; }
+.w5a-countlist li:last-child { margin-bottom: 0; }

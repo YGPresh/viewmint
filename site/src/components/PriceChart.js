@@ -92,7 +92,7 @@ export default function PriceChart({ points }) {
           x2={padL + innerW}
           y1={padT + innerH * f}
           y2={padT + innerH * f}
-          stroke="#1e293b"
+          stroke="rgba(16, 90, 70, 0.35)"
           strokeWidth="1"
           strokeDasharray="3 5"
         />
@@ -115,7 +115,7 @@ export default function PriceChart({ points }) {
       <text
         x={padL + innerW}
         y={Math.max(ly - 12, 14)}
-        fill="#e8eef4"
+        fill="#f2f6f3"
         fontSize="13"
         fontWeight="700"
         textAnchor="end"
@@ -123,16 +123,16 @@ export default function PriceChart({ points }) {
         Last price · {lastPerMillion.toFixed(4)} SOL per 1M tokens
       </text>
 
-      <text x={padL} y={16} fill="#5b6b7f" fontSize="12">
+      <text x={padL} y={16} fill="#94a89b" fontSize="12">
         {yMax.toFixed(4)} SOL per 1M
       </text>
-      <text x={padL} y={height - 8} fill="#5b6b7f" fontSize="12">
+      <text x={padL} y={height - 8} fill="#94a89b" fontSize="12">
         {fmtTime(tMin, withDate)}
       </text>
       <text
         x={padL + innerW}
         y={height - 8}
-        fill="#5b6b7f"
+        fill="#94a89b"
         fontSize="12"
         textAnchor="end"
       >

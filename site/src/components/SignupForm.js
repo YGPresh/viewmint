@@ -24,10 +24,28 @@ export default function SignupForm({ source = "homepage", compact = false }) {
   const [done, setDone] = useState("");
 
   useEffect(() => {
+    // The check is bounded: a fetch that never settles (the
+    // head's phone roam found the homepage field disabled
+    // behind its checking line for good, Dec 6, 2026) falls
+    // back to the closed state instead of leaving a dead
+    // field standing. The channel pages run this same form;
+    // the bound makes every page behave the same way.
+    let live = true;
+    const timer = setTimeout(() => {
+      if (live) setIntakeOpen((v) => (v === null ? false : v));
+    }, 2500);
     fetch("/api/intake-status")
       .then((r) => r.json())
-      .then((j) => setIntakeOpen(j.open === true))
-      .catch(() => setIntakeOpen(false));
+      .then((j) => {
+        if (live) setIntakeOpen(j.open === true);
+      })
+      .catch(() => {
+        if (live) setIntakeOpen(false);
+      });
+    return () => {
+      live = false;
+      clearTimeout(timer);
+    };
   }, []);
 
   async function subscribe(e) {
@@ -112,6 +130,7 @@ export default function SignupForm({ source = "homepage", compact = false }) {
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           disabled={intakeOpen === null || sending}
+          aria-describedby={`signup-why-${source}`}
           required
         />
         <button
@@ -123,6 +142,23 @@ export default function SignupForm({ source = "homepage", compact = false }) {
         </button>
         {telegram}
       </form>
+      {/* A disabled control names its reason in Small under
+          itself (finding 50; the button laws, teardown 6.4):
+          while the intake check is still landing, the field
+          and the button stand disabled, and this line says
+          why instead of leaving a dead field standing in
+          silence. */}
+      {intakeOpen === null && (
+        <p className="signup-why" id={`signup-why-${source}`}>
+          Checking whether email alerts are open. The field wakes
+          the moment the check lands.
+        </p>
+      )}
+      {sending && (
+        <p className="signup-why" id={`signup-why-${source}`}>
+          Joining the list now.
+        </p>
+      )}
       <p className="signup-line">{SIGNUP_CONSENT_LINE}</p>
       {error && <p className="signup-line err">{error}</p>}
     </div>

@@ -1,13 +1,18 @@
 :root {
-  --bg: #070a0e;
-  --bg-2: #0a0f14;
-  --panel: #10161e;
-  --panel-2: #141c26;
-  --line: #1e293b;
-  --line-soft: #16202e;
-  --text: #e8eef4;
-  --muted: #8b98a9;
-  --faint: #5b6b7f;
+  /* Density pass (Dec 6, 2026): the legacy palette is re-pointed
+     into the green tint family. The slate values (#10161e panel,
+     #1e293b line, #8b98a9 muted) were the grey the founder kept
+     meeting on pills, panels and paragraphs; every consumer of
+     these tokens now stands on green ground with sage ink. */
+  --bg: #060a08;
+  --bg-2: #0a100d;
+  --panel: #0f1a15;
+  --panel-2: #152420;
+  --line: #1d2b24;
+  --line-soft: #13211b;
+  --text: #eaf3ed;
+  --muted: #94a89b;
+  --faint: #617668;
   --accent: #10b981;
   --accent-bright: #34d399;
   --accent-dim: rgba(16, 185, 129, 0.12);
@@ -17,6 +22,31 @@
   --amber-dim: rgba(251, 191, 36, 0.12);
   --violet: #a78bfa;
   --violet-dim: rgba(167, 139, 250, 0.12);
+  /* Visual Rebuild Wave 1 (Dec 6, 2026): the design system
+     sheet's token set, added exactly as specified. Existing
+     tokens above keep standing (--accent already maps to the
+     seed family); nothing existing is renamed. */
+  --seed: #10b981;
+  --seed-bright: #34d399;
+  --seed-deep: #064e3b;
+  --seed-ink: #022c22;
+  --ground: #060a08;
+  --ground-soft: #0a100d;
+  --ink: #eaf3ed;
+  --ink-quiet: #94a89b;
+  --ink-faint: #617668;
+  --tint-hero: #16241f;
+  --tint-card: #101a17;
+  --tint-quiet: #0c1410;
+  --tint-stat: #0a1f1a;
+  --tint-chip: #14201c;
+  --tint-money: #082e24;
+  /* Motion tokens: one easing family, three durations. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-fade: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-press: 180ms;
+  --dur-card: 320ms;
+  --dur-hero: 560ms;
 }
 
 * {
@@ -50,6 +80,7 @@ body {
   color: var(--text);
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial,
     sans-serif;
+  font-size: 15px;
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
@@ -113,7 +144,7 @@ a {
 
 .nav a {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   padding: 7px 13px;
   border-radius: 999px;
@@ -219,7 +250,7 @@ a {
 /* Titles */
 
 .section-title {
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.4px;
   margin: 26px 0 6px;
@@ -257,7 +288,7 @@ a {
 }
 
 .sum-value {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
   letter-spacing: -0.5px;
   margin-top: 6px;
@@ -298,7 +329,7 @@ a {
   border: 1px solid var(--line);
   border-radius: 999px;
   padding: 8px 15px;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   font-family: inherit;
@@ -318,9 +349,9 @@ a {
 .search {
   background: var(--panel);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   padding: 9px 13px;
   min-width: 230px;
   font-family: inherit;
@@ -385,7 +416,7 @@ a {
 }
 
 .row-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -460,6 +491,19 @@ a {
   padding: 26px 16px;
   text-align: center;
   font-size: 15px;
+}
+
+/* The results line (Dec 5, 2026, design upgrade round,
+   L8 and L21): one quiet line stating the size of the
+   set in front of the visitor, on the Predict board
+   under its filter rows and on the home board under
+   its controls. Muted and small by design: it informs
+   the decision, it never shouts over the numbers. */
+.results-line {
+  color: var(--muted);
+  font-size: 13px;
+  padding: 10px 4px 2px;
+  margin: 0;
 }
 
 /* Badges */
@@ -613,7 +657,7 @@ a {
 }
 
 .stat-box .v {
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 800;
   margin-top: 4px;
   font-variant-numeric: tabular-nums;
@@ -704,7 +748,7 @@ a {
 }
 
 .guard-count {
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
   font-variant-numeric: tabular-nums;
   margin-top: 4px;
@@ -712,7 +756,7 @@ a {
 
 .guard p {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 6px 0 0;
 }
 
@@ -741,7 +785,7 @@ a {
 }
 
 .fee-box .v {
-  font-size: 26px;
+  font-size: 24px;
   font-weight: 800;
   color: var(--accent-bright);
   margin-top: 4px;
@@ -775,7 +819,7 @@ a {
   width: 100%;
   background: var(--bg-2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   color: var(--text);
   font-size: 17px;
   font-weight: 700;
@@ -796,8 +840,8 @@ a {
   background: var(--accent);
   color: #04150d;
   border: none;
-  border-radius: 10px;
-  font-size: 16px;
+  border-radius: 12px;
+  font-size: 17px;
   font-weight: 800;
   padding: 12px;
   cursor: pointer;
@@ -817,8 +861,8 @@ a {
   background: transparent;
   color: var(--accent-bright);
   border: 1px solid rgba(16, 185, 129, 0.45);
-  border-radius: 10px;
-  font-size: 14px;
+  border-radius: 12px;
+  font-size: 13px;
   font-weight: 700;
   padding: 9px 15px;
   cursor: pointer;
@@ -836,7 +880,7 @@ a {
 
 .status {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 12px 0 0;
 }
 
@@ -860,14 +904,14 @@ a {
 
 .note {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 26px 0 0;
   max-width: 760px;
 }
 
 .health-note {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.55;
   margin: 12px 0 0;
   max-width: 760px;
@@ -875,7 +919,7 @@ a {
 
 .chart-caption {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   margin: 8px 0 0;
 }
@@ -897,7 +941,7 @@ a {
   gap: 14px;
   padding: 6px 0;
   border-bottom: 1px solid var(--line-soft);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .index-day-date {
@@ -950,7 +994,7 @@ a {
 .back-link {
   display: inline-block;
   margin: 18px 0 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
 }
 
@@ -977,7 +1021,7 @@ a {
   font-weight: 800;
   font-size: 15px;
   padding: 11px 20px;
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .cta:hover {
@@ -1039,7 +1083,7 @@ a {
   width: 100%;
   min-width: 520px;
   border-collapse: collapse;
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .trades th {
@@ -1191,7 +1235,7 @@ a {
 .thumb-title {
   display: block;
   margin-top: 10px;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text);
 }
@@ -1248,20 +1292,20 @@ a {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 23px;
+  font-size: 24px;
   font-weight: 800;
   line-height: 1.2;
 }
 
 .spotlight-sub {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin-top: 3px;
 }
 
 .spotlight-video {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 0;
 }
 
@@ -1285,7 +1329,7 @@ a {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
 }
 
@@ -1338,7 +1382,7 @@ a {
    activity feed, calm price line and the interactive chart. */
 .fresh-line {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 0 0 18px;
 }
 .movers {
@@ -1377,7 +1421,22 @@ a {
     var(--panel-2);
   color: var(--accent-bright);
   font-weight: 800;
-  font-size: 46px;
+  font-size: 48px;
+  letter-spacing: 1px;
+}
+/* The painted frame's initials art (Dec 5, 2026): the
+   same paint as the thumb fallback above, standing in
+   for a picture inside a .mover-frame (HeroFrame) when
+   both thumbnail files have failed. Its placement (an
+   absolutely filled inner span) is carried by the leap
+   sheets that own each surface's frame. */
+.mover-frame-art {
+  background:
+    linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(5, 150, 105, 0.2)),
+    var(--panel-2);
+  color: var(--accent-bright);
+  font-weight: 800;
+  font-size: 48px;
   letter-spacing: 1px;
 }
 .mover-body {
@@ -1396,7 +1455,7 @@ a {
   display: block;
   margin-top: 8px;
   color: var(--accent-bright);
-  font-size: 22px;
+  font-size: 24px;
   font-weight: 700;
 }
 .mover-gain small {
@@ -1468,7 +1527,7 @@ a {
   color: var(--text);
   background: rgba(16, 185, 129, 0.08);
   border: 1px solid rgba(16, 185, 129, 0.35);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px 14px;
   font-size: 15px;
   margin: 0 0 16px;
@@ -1530,7 +1589,7 @@ a {
   font-size: 13px;
 }
 .price-change {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -1600,7 +1659,7 @@ a {
     font-size: 13px;
   }
   .row .row-stat small {
-    font-size: 10px;
+    font-size: 11px;
   }
   .row .row-spark {
     display: none;
@@ -1727,7 +1786,7 @@ a {
 
 .format-recipe {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 0;
   line-height: 1.5;
 }
@@ -1779,7 +1838,7 @@ a {
   font-weight: 700;
 }
 
-.predict-focus {
+.predict-focus:not(.mkt-detail) {
   border-color: var(--accent) !important;
   box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25), 0 0 22px rgba(52, 211, 153, 0.35);
 }
@@ -1858,7 +1917,7 @@ a.format-name:hover {
 }
 
 .format-open {
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   margin-top: auto;
 }
@@ -1889,10 +1948,15 @@ a.format-name:hover {
   white-space: nowrap;
 }
 
+/* Glow gold for a born coin (Dec 7, 2026, the founder's
+   ruling): gold marks honoured states. A warm gold fill,
+   dark text and a soft gold halo, in the same glow grammar
+   as the white avatar halo. */
 .birth-badge-born {
   color: #04120b;
-  background: linear-gradient(135deg, #34d399, #10b981);
+  background: linear-gradient(135deg, #fbbf24, #f59e0b);
   border-color: transparent;
+  box-shadow: 0 0 0 1px rgba(251, 191, 36, 0.35), 0 4px 18px rgba(245, 158, 11, 0.45);
 }
 
 .birth-badge-soon {
@@ -1910,9 +1974,15 @@ a.format-name:hover {
   margin: 0;
 }
 
+.format-asof {
+  color: var(--faint);
+  font-size: 12px;
+  margin: 0 0 6px;
+}
+
 .birth-wait {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   margin: 0;
   margin-top: auto;
   line-height: 1.5;
@@ -1922,7 +1992,7 @@ a.format-name:hover {
   display: flex;
   flex-direction: column;
   gap: 8px;
-  margin: 18px 0 4px;
+  margin: 12px 0 0;
 }
 
 .birth-strip-main {
@@ -1943,7 +2013,7 @@ a.format-name:hover {
 }
 
 .birth-strip-name {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
 }
 
@@ -1992,7 +2062,38 @@ a.format-name:hover {
   flex: 0 0 84%;
   max-width: 350px;
   scroll-snap-align: start;
+  /* Snap stop always (Dec 5, 2026, visual upgrade round):
+     a swipe stops at each card whole, the same cure the
+     movers rail took, so no card rests sliced at the edge
+     with its own words cut mid word. */
+  scroll-snap-stop: always;
   display: flex;
+}
+
+/* The swipe hint and the filter row labels (Dec 5, 2026,
+   visual upgrade round). */
+.rail-hint {
+  margin: 2px 2px 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--faint);
+}
+
+.filter-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.filter-label {
+  flex: none;
+  align-self: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: var(--faint);
+  min-width: 44px;
 }
 
 .format-rail-item .format-card {
@@ -2020,7 +2121,7 @@ a.format-name:hover {
   border: 1px solid var(--line);
   background: var(--panel);
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -2070,7 +2171,7 @@ a.format-name:hover {
 
 .format-row-name {
   font-weight: 700;
-  font-size: 16px;
+  font-size: 17px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2078,7 +2179,7 @@ a.format-name:hover {
 
 .format-row-sub {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 13px;
   margin-top: 2px;
 }
 
@@ -2169,9 +2270,9 @@ a.format-name:hover {
   align-items: center;
   gap: 9px;
   color: var(--text);
-  font-size: 14px;
+  font-size: 13px;
   padding: 6px 8px;
-  border-radius: 9px;
+  border-radius: 12px;
 }
 
 .member-preview:hover {
@@ -2214,6 +2315,71 @@ a.format-name:hover {
 .member-rows {
   display: flex;
   flex-direction: column;
+}
+
+.member-sort {
+  margin: 4px 0 10px;
+}
+
+/* The member row at phone width (Dec 5, 2026, visual
+   upgrade round): the row was one flex line, rank, avatar,
+   the whole main column and four stats across, and at
+   390px the stats had nowhere to stand, so the main column
+   crushed to a thread and every row stacked a screen tall
+   with its rank floating at the far left. The row now
+   wraps: rank, avatar and name share the first line, and
+   the four stats take their own full width line under it,
+   left aligned, in the same order on every row. */
+@media (max-width: 720px) {
+  .member-row {
+    flex-wrap: wrap;
+    row-gap: 6px;
+    /* The rank stands at the row's head, on the name's own
+       line: the row used to centre its items, so on a tall
+       stacked row the rank floated at the far left margin
+       halfway down, detached from the name it numbers. */
+    align-items: flex-start;
+  }
+  .member-row .rank {
+    padding-top: 3px;
+  }
+  .member-stats {
+    flex: 1 1 100%;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .member-stat {
+    text-align: left;
+  }
+  .member-video {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/* The member list Show more step (Wave B, Dec 5, 2026), in
+   the same dress as the Predict board's Show more button. */
+.member-more {
+  display: flex;
+  justify-content: center;
+  margin: 18px 0 0;
+}
+.member-more-btn {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--text);
+  cursor: pointer;
+}
+.member-more-btn:hover {
+  border-color: rgba(16, 185, 129, 0.5);
+  color: var(--accent-bright);
 }
 
 .member-row {
@@ -2318,13 +2484,16 @@ a.format-name:hover {
 .gain-name {
   flex: 0 1 220px;
   min-width: 0;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
 }
 
 .gain-bar {
   flex: 1;
-  height: 8px;
+  /* 12px, not 8 (Dec 5, 2026, visual upgrade round): at
+     8px the Moving now bars read as scratches on a phone,
+     near invisible whatever their fill did. */
+  height: 12px;
   border-radius: 999px;
   background: #0b1118;
   border: 1px solid var(--line-soft);
@@ -2343,7 +2512,7 @@ a.format-name:hover {
 .gain-value {
   flex: none;
   color: var(--accent-bright);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
 }
@@ -2354,9 +2523,9 @@ a.format-name:hover {
   align-items: flex-start;
   background: var(--bg-2);
   border: 1px solid var(--line);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 11px 13px;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
   cursor: pointer;
   margin: 10px 0;
@@ -2425,7 +2594,7 @@ a.format-name:hover {
 }
 
 .sum-value {
-  font-size: 34px;
+  font-size: 32px;
 }
 
 .stat-box .v {
@@ -2442,13 +2611,13 @@ a.format-name:hover {
   transform: translateY(-2px);
   border-color: rgba(16, 185, 129, 0.45);
   box-shadow:
-    inset 0 1px 0 rgba(232, 238, 244, 0.06),
+    inset 0 1px 0 rgba(234, 243, 237, 0.06),
     0 20px 40px rgba(0, 0, 0, 0.45);
 }
 
 .member-row {
   transition: background 0.12s ease;
-  border-radius: 10px;
+  border-radius: 12px;
   padding-left: 8px;
   padding-right: 8px;
 }
@@ -2507,7 +2676,7 @@ a.format-name:hover {
 
 .hero-cap-views {
   color: var(--accent-bright);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
@@ -2596,7 +2765,7 @@ a.format-name:hover {
 }
 
 .predict-price {
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 6px 8px;
   margin: -6px -8px;
 }
@@ -2736,7 +2905,7 @@ a.format-name:hover {
 
 .intake-door-sub {
   display: block;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -2888,9 +3057,9 @@ a.format-name:hover {
   display: inline-block;
   background: var(--bg-2);
   border: 1px dashed rgba(16, 185, 129, 0.55);
-  border-radius: 10px;
+  border-radius: 12px;
   padding: 10px 16px;
-  font-size: 18px;
+  font-size: 17px;
   font-weight: 800;
   letter-spacing: 0.04em;
   color: var(--accent-bright);
@@ -2922,7 +3091,7 @@ a.format-name:hover {
    ============================================================ */
 
 :root {
-  --muted-bright: #aab8c9;
+  --muted-bright: #b6c7ba;
   --radius: 14px;
 }
 
@@ -2934,7 +3103,7 @@ a.format-name:hover {
 .mkt-counted, .coin-lead .s {
   color: var(--muted-bright);
 }
-.fresh-line { color: var(--muted-bright); font-size: 13.5px; }
+.fresh-line { color: var(--muted-bright); font-size: 13px; }
 
 /* Radius unity and depth from layered panels. */
 .card, .panel, .format-card, .mkt-card, .intake-door, .spotlight,
@@ -2976,7 +3145,7 @@ a.format-name:hover {
   background: var(--accent);
   color: #04120c;
   font: inherit;
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 800;
   border: 0;
   border-radius: 999px;
@@ -2996,7 +3165,7 @@ a.format-name:hover {
   border: 1px solid var(--line);
   color: var(--text);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   padding: 7px 13px;
   border-radius: 999px;
@@ -3020,7 +3189,7 @@ a.format-name:hover {
   background: var(--panel-2);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   padding: 7px 13px;
   border-radius: 999px;
@@ -3110,7 +3279,7 @@ a.format-name:hover {
 }
 
 .positions-toggle-count {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted-bright);
   margin-left: auto;
@@ -3171,7 +3340,7 @@ a.format-name:hover {
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
 }
 .wallet-menu-addr {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted-bright);
   word-break: break-all;
   line-height: 1.5;
@@ -3189,19 +3358,26 @@ a.format-name:hover {
 }
 .wallet-chip-saved { color: var(--muted-bright); }
 .wallet-menu-note {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--muted);
   line-height: 1.5;
 }
+/* Finding 56 (Dec 6, 2026): the balances inside the address
+   menu — test USDC first (the purse), test SOL under it. */
+.wallet-menu-balances { display: grid; gap: 2px; }
+.wallet-menu-balance { font-size: 13px; color: var(--ink); font-weight: 650; }
+/* The header balance pill is a Link (a door to Positions):
+   it never wears the link underline. */
+a.header-balance { text-decoration: none; cursor: pointer; }
 .wallet-menu-item-open { color: var(--accent-bright); }
 .wallet-menu-item {
   background: transparent;
   border: 1px solid var(--line);
   color: var(--red);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
-  border-radius: 8px;
+  border-radius: 12px;
   padding: 8px 10px;
   cursor: pointer;
   text-align: left;
@@ -3255,18 +3431,18 @@ a.format-name:hover {
 }
 .band-cell:first-child { border-left: 0; }
 .band-k {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.4px;
   text-transform: uppercase;
 }
-.band-v { font-size: 30px; font-weight: 800; line-height: 1.15; }
+.band-v { font-size: 32px; font-weight: 800; line-height: 1.15; }
 .band-v.green { color: var(--accent-bright); }
 .band-live {
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  font-size: 19px;
+  font-size: 20px;
   padding-top: 5px;
 }
 .band-s { font-size: 13px; color: var(--muted); }
@@ -3286,11 +3462,15 @@ a.format-name:hover {
   border: 1px solid var(--line);
   padding: 16px 0 8px;
   position: sticky;
-  top: 76px;
+  /* Wave B (Dec 5, 2026): the tape sticks at the same clear
+     line the desktop scroll offset uses, 118px, so its head
+     lands below the desktop header (measured 105px tall in
+     the Wave B build) instead of sliding under it. */
+  top: 118px;
 }
 .tape-head { padding: 0 18px 10px; }
 .tape-title { font-size: 17px; margin: 0; }
-.tape-sub { font-size: 12.5px; display: block; margin-top: 2px; }
+.tape-sub { font-size: 12px; display: block; margin-top: 2px; }
 .tape-rows { display: flex; flex-direction: column; }
 .tape-row {
   display: grid;
@@ -3302,12 +3482,12 @@ a.format-name:hover {
   color: var(--text);
 }
 .tape-row:hover { background: var(--panel-2); }
-.tape-time { font-size: 11.5px; color: var(--muted-bright); padding-top: 3px; white-space: nowrap; }
+.tape-time { font-size: 11px; color: var(--muted-bright); padding-top: 3px; white-space: nowrap; }
 .tape-main { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
 .tape-who { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.tape-name { font-weight: 700; font-size: 13.5px; line-height: 1.3; overflow-wrap: break-word; }
+.tape-name { font-weight: 700; font-size: 13px; line-height: 1.3; overflow-wrap: break-word; }
 .tape-kind {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -3330,21 +3510,21 @@ a.format-name:hover {
 }
 .tape-side { display: flex; flex-direction: column; align-items: flex-end; gap: 2px; }
 .tape-gain { font-size: 17px; font-weight: 800; color: var(--accent-bright); line-height: 1.2; }
-.tape-gain-k { font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase; }
-.tape-nocount { font-size: 12.5px; font-weight: 700; color: var(--muted-bright); white-space: nowrap; padding-top: 4px; }
+.tape-gain-k { font-size: 11px; letter-spacing: 0.6px; text-transform: uppercase; }
+.tape-nocount { font-size: 12px; font-weight: 700; color: var(--muted-bright); white-space: nowrap; padding-top: 4px; }
 .tape-state { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 700; }
 .tape-state.is-market { color: var(--accent-bright); }
 .tape-state.is-basket { color: var(--muted-bright); }
 .tape-state.is-none { color: var(--muted); font-weight: 600; }
-.state-strip-line { display: flex; align-items: center; gap: 8px; font-size: 16px; margin: 0 0 6px; }
-.state-strip-sub { color: var(--muted); font-size: 14.5px; margin: 0 0 12px; }
+.state-strip-line { display: flex; align-items: center; gap: 8px; font-size: 17px; margin: 0 0 6px; }
+.state-strip-sub { color: var(--muted); font-size: 15px; margin: 0 0 12px; }
 .tape-more {
   background: none;
   border: 0;
   border-top: 1px solid var(--line-soft);
   color: var(--accent-bright);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   width: 100%;
   padding: 12px;
@@ -3356,7 +3536,7 @@ a.format-name:hover {
   padding: 16px 18px;
   color: var(--muted-bright);
   background: var(--panel);
-  font-size: 14px;
+  font-size: 13px;
 }
 .tape-empty { border: 0; background: none; padding: 4px 18px 14px; }
 
@@ -3372,7 +3552,7 @@ a.format-name:hover {
   padding: 16px 20px;
   margin: 32px 0 8px;
 }
-.creators-line { margin: 0; font-size: 15.5px; flex: 1 1 320px; }
+.creators-line { margin: 0; font-size: 15px; flex: 1 1 320px; }
 
 /* Breakout alerts strip and the soft signup form. One email
    field, one button, one plain line; it never gates anything. */
@@ -3388,8 +3568,8 @@ a.format-name:hover {
   margin: 32px 0 8px;
 }
 .alerts-copy { flex: 1 1 300px; min-width: 0; }
-.alerts-title { margin: 0 0 4px; font-size: 19px; font-weight: 800; }
-.alerts-line { margin: 0; color: var(--muted-bright); font-size: 14.5px; }
+.alerts-title { margin: 0 0 4px; font-size: 20px; font-weight: 800; }
+.alerts-line { margin: 0; color: var(--muted-bright); font-size: 15px; }
 .alerts-strip .signup-form { flex: 1 1 340px; }
 
 .signup-form { min-width: 0; }
@@ -3408,7 +3588,7 @@ a.format-name:hover {
   color: var(--muted);
   font-size: 13px;
 }
-.signup-line.ok { color: var(--accent-bright); font-size: 14px; }
+.signup-line.ok { color: var(--accent-bright); font-size: 13px; }
 .signup-line.err { color: var(--red); }
 .signup-sr {
   position: absolute;
@@ -3424,9 +3604,9 @@ a.format-name:hover {
    widened the layout viewport on phone WebViews, shrinking
    every page to about 70 percent width with a black band. */
 .signup-form.compact .signup-row { flex-wrap: wrap; }
-.signup-form.compact .signup-input { flex: 1 1 140px; font-size: 14px; padding: 9px 11px; }
-.signup-form.compact .signup-btn { padding: 9px 13px; font-size: 14px; }
-.signup-form.compact .signup-line { font-size: 12.5px; }
+.signup-form.compact .signup-input { flex: 1 1 140px; font-size: 13px; padding: 9px 11px; }
+.signup-form.compact .signup-btn { padding: 9px 13px; font-size: 13px; }
+.signup-form.compact .signup-line { font-size: 12px; }
 
 /* The soft signup ask: a small card that slides into the bottom
    corner once a visitor has opened a second page or tapped a
@@ -3475,7 +3655,7 @@ a.format-name:hover {
 }
 .alerts-prompt-close:hover { color: var(--text); }
 .alerts-prompt-title { margin: 0 22px 4px 0; font-size: 17px; font-weight: 800; }
-.alerts-prompt-line { margin: 0 0 12px; color: var(--muted-bright); font-size: 14px; }
+.alerts-prompt-line { margin: 0 0 12px; color: var(--muted-bright); font-size: 13px; }
 .alerts-prompt-row {
   display: flex;
   gap: 10px;
@@ -3521,7 +3701,7 @@ a.format-name:hover {
   }
   .alerts-prompt-title {
     margin: 0 22px 2px 0;
-    font-size: 15.5px;
+    font-size: 15px;
   }
   .alerts-prompt-line {
     margin: 0 0 9px;
@@ -3545,7 +3725,7 @@ a.format-name:hover {
   }
   .alerts-prompt .signup-line {
     margin-top: 7px;
-    font-size: 11.5px;
+    font-size: 11px;
     line-height: 1.4;
   }
 }
@@ -3559,7 +3739,7 @@ a.format-name:hover {
   align-items: center;
 }
 .rows-head {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -3581,7 +3761,7 @@ a.format-name:hover {
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 15px;
 }
 .row-pills { display: flex; gap: 6px; flex-wrap: wrap; overflow: visible; }
 .row-pills > * { flex: none; white-space: nowrap; }
@@ -3591,10 +3771,10 @@ a.format-name:hover {
 .health-score { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; }
 /* In a card the health number leads: larger than the ring beside
    it, read first, with the ring as its honest fill picture. */
-.health-top .health-score { font-size: 21px; }
+.health-top .health-score { font-size: 20px; }
 .gain-cell { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
 .gain-none { font-size: 13px; color: var(--muted-bright); }
-.yt-link { font-size: 12.5px; color: var(--muted-bright); cursor: pointer; }
+.yt-link { font-size: 12px; color: var(--muted-bright); cursor: pointer; }
 .yt-link:hover { color: var(--accent-bright); }
 .row-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 .name-text { min-width: 0; overflow-wrap: break-word; }
@@ -3609,8 +3789,8 @@ a.format-name:hover {
   flex: none;
   order: 0;
 }
-.row-stat b { font-size: 16.5px; font-weight: 800; white-space: nowrap; }
-.row-stat small { font-size: 11.5px; }
+.row-stat b { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.row-stat small { font-size: 11px; }
 .row-spark { display: flex; justify-content: flex-end; }
 
 /* Member rows: the same discipline on the format page. */
@@ -3626,7 +3806,7 @@ a.format-name:hover {
 .member-main { min-width: 0; }
 .member-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-weight: 700; }
 .member-top {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
   margin-top: 3px;
 }
@@ -3641,12 +3821,12 @@ a.format-name:hover {
   margin-top: 5px;
 }
 .member-videos-label {
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--faint);
   letter-spacing: 0.02em;
 }
 .member-video {
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
   line-height: 1.35;
 }
@@ -3654,8 +3834,8 @@ a.format-name:hover {
 .member-video a:hover { color: var(--accent-bright); }
 .member-stats { display: grid; grid-template-columns: repeat(4, minmax(92px, auto)); gap: 18px; }
 .member-stat { display: flex; flex-direction: column; gap: 1px; }
-.member-stat b { font-size: 16px; font-weight: 800; white-space: nowrap; }
-.member-stat small { font-size: 11.5px; }
+.member-stat b { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.member-stat small { font-size: 11px; }
 
 /* Format cover art and cards. The cover leads every card; it is
    the format's own designed art, never a member's video. */
@@ -3665,7 +3845,7 @@ a.format-name:hover {
   position: absolute;
   left: 16px;
   bottom: 12px;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.2px;
   color: var(--text);
@@ -3675,7 +3855,7 @@ a.format-name:hover {
 }
 .format-card { display: flex; flex-direction: column; gap: 12px; }
 .format-card-cover { display: block; margin: -18px -18px 2px; }
-.format-card-cover .format-cover { border-radius: 13px 13px 0 0; }
+.format-card-cover .format-cover { border-radius: 12px 12px 0 0; }
 .format-card-badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 .format-stats.grid4 {
   display: grid;
@@ -3687,7 +3867,7 @@ a.format-name:hover {
   padding: 13px 15px;
 }
 .format-stats.grid4 span { display: flex; flex-direction: column; gap: 1px; font-size: 12px; color: var(--muted-bright); }
-.format-stats.grid4 b { font-size: 19px; color: var(--text); }
+.format-stats.grid4 b { font-size: 20px; color: var(--text); }
 .format-banner { border-radius: var(--radius); margin-top: 14px; }
 .format-head { display: flex; align-items: center; gap: 14px; margin-top: 16px; }
 .format-head-main { min-width: 0; }
@@ -3702,12 +3882,17 @@ a.format-name:hover {
   flex-direction: column;
   gap: 11px;
 }
-.mkt-card.predict-focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* Density pass (Dec 6, 2026): the focus outline belongs to
+   the board moment a market opens from; on the opened
+   market itself it stood as a permanent bright border
+   around the whole card, the chunked look the founder
+   named. The detail card carries no outline. */
+.mkt-card.predict-focus:not(.mkt-detail) { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mkt-top { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-.mkt-tag { font-size: 12.5px; color: var(--muted-bright); }
-.mkt-ends { margin-left: auto; font-size: 12.5px; color: var(--muted-bright); white-space: nowrap; }
-.mkt-question { font-size: 18.5px; line-height: 1.35; margin: 0; font-weight: 700; }
-.mkt-crossnote { margin: 0; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.mkt-tag { font-size: 12px; color: var(--muted-bright); }
+.mkt-ends { margin-left: auto; font-size: 12px; color: var(--muted-bright); white-space: nowrap; }
+.mkt-question { font-size: 17px; line-height: 1.35; margin: 0; font-weight: 700; }
+.mkt-crossnote { margin: 0; font-size: 13px; line-height: 1.55; color: var(--muted); }
 .mkt-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -3717,8 +3902,8 @@ a.format-name:hover {
   padding: 12px 14px;
 }
 .mkt-stat { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-.mkt-stat b { font-size: 19px; font-weight: 800; }
-.mkt-stat small { font-size: 11.5px; line-height: 1.35; }
+.mkt-stat b { font-size: 20px; font-weight: 800; }
+.mkt-stat small { font-size: 11px; line-height: 1.35; }
 .mkt-progress { display: flex; align-items: center; gap: 12px; }
 .mkt-progress-track {
   flex: 1;
@@ -3731,21 +3916,21 @@ a.format-name:hover {
   background: linear-gradient(90deg, var(--accent), var(--accent-bright));
   border-radius: 999px;
 }
-.mkt-progress-label { font-size: 12.5px; white-space: nowrap; }
-.mkt-counted { margin: 0; font-size: 13.5px; font-weight: 600; }
-.mkt-settle { margin: 0; font-size: 14px; line-height: 1.55; }
+.mkt-progress-label { font-size: 12px; white-space: nowrap; }
+.mkt-counted { margin: 0; font-size: 13px; font-weight: 600; }
+.mkt-settle { margin: 0; font-size: 13px; line-height: 1.55; }
 .mkt-details summary {
   cursor: pointer;
   color: var(--accent-bright);
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
   list-style: none;
 }
 .mkt-details summary::-webkit-details-marker { display: none; }
 .mkt-details summary::before { content: "▸ "; }
 .mkt-details[open ] summary::before { content: "▾ "; }
-.mkt-details p { font-size: 13.5px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
-.mkt-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13.5px; }
+.mkt-details p { font-size: 13px; color: var(--muted); line-height: 1.6; margin: 8px 0 0; }
+.mkt-links { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; font-size: 13px; }
 
 /* Coins surface. */
 .coin-lead-cover { border-radius: var(--radius); }
@@ -3773,7 +3958,7 @@ a.format-name:hover {
 .coins-row:first-child { border-top: 0; }
 a.coins-row:hover { background: var(--panel-2); }
 .coins-head {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1.2px;
   text-transform: uppercase;
@@ -3785,7 +3970,7 @@ a.coins-row:hover { background: var(--panel-2); }
 /* Channel page chart head. */
 .chart-head { display: flex; gap: 36px; flex-wrap: wrap; margin: 12px 0 4px; }
 .chart-head-cell { display: flex; flex-direction: column; gap: 2px; }
-.chart-head-k { font-size: 11.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
+.chart-head-k { font-size: 11px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; }
 .chart-head-v { font-size: 24px; font-weight: 800; line-height: 1.2; }
 
 /* Footer: how it works, terms and Telegram live here now. */
@@ -3801,12 +3986,13 @@ a.coins-row:hover { background: var(--panel-2); }
   flex-wrap: wrap;
 }
 .foot-brand { display: inline-flex; align-items: center; gap: 9px; }
-.foot-wordmark { font-weight: 800; font-size: 16px; }
+.foot-wordmark { font-weight: 800; font-size: 17px; }
 .foot-wordmark em { font-style: normal; color: var(--accent-bright); }
 .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
-.foot-links a { color: var(--muted-bright); font-size: 14px; font-weight: 600; }
+.foot-links a { color: var(--muted-bright); font-size: 13px; font-weight: 600; }
 .foot-links a:hover { color: var(--accent-bright); }
 .foot-note { margin-left: auto; color: var(--muted); font-size: 13px; }
+.foot-stamp { flex: 1 1 100%; color: var(--muted); font-size: 11px; letter-spacing: 0.04em; opacity: 0.75; }
 
 @media (min-width: 901px) {
   .row-stats { border-left: 1px solid var(--line-soft); padding-left: 18px; }
@@ -3835,7 +4021,7 @@ a.coins-row:hover { background: var(--panel-2); }
     margin-left: 0;
     padding: 5px 10px;
     font-size: 11px;
-    border-radius: 10px;
+    border-radius: 12px;
   }
   .alerts-bell {
     margin-left: auto;
@@ -3859,14 +4045,14 @@ a.coins-row:hover { background: var(--panel-2); }
     border-top-left-radius: 0;
     border-bottom-left-radius: 0;
   }
-  .wordmark { font-size: 21px; }
+  .wordmark { font-size: 20px; }
   .market-open { grid-template-columns: minmax(0, 1fr); }
   .tape { position: static; }
   .stat-band { grid-template-columns: 1fr 1fr; }
   .band-cell { border-top: 1px solid var(--line-soft); }
   .band-cell:nth-child(-n + 2) { border-top: 0; }
   .band-cell:nth-child(odd) { border-left: 0; }
-  .band-v { font-size: 25px; }
+  .band-v { font-size: 24px; }
   .rows-head { display: none; }
   .row {
     grid-template-areas:
@@ -3887,7 +4073,7 @@ a.coins-row:hover { background: var(--panel-2); }
   .health-top { flex-direction: row; }
   .row-name .ticker-chip { display: none; }
   .row-pills { flex-wrap: wrap; row-gap: 4px; overflow: visible; }
-  .gain-cell .move-chip { font-size: 12.5px; }
+  .gain-cell .move-chip { font-size: 12px; }
   .gain-cell { grid-area: gain; align-items: flex-end; }
   .row-stats { grid-area: stats; padding-top: 10px; border-top: 1px solid var(--line-soft); }
   .row-spark { display: none; }
@@ -3907,7 +4093,7 @@ a.coins-row:hover { background: var(--panel-2); }
     gap: 10px 14px;
     padding-top: 8px;
   }
-  .member-stat b { font-size: 14.5px; white-space: normal; }
+  .member-stat b { font-size: 15px; white-space: normal; }
   .member-top { white-space: normal; }
   .coins-row { grid-template-columns: 1fr auto; }
   .coins-head { display: none; }
@@ -3918,7 +4104,7 @@ a.coins-row:hover { background: var(--panel-2); }
   .coins-row span:nth-child(5) { display: block; }
   .foot-note { margin-left: 0; flex: 1 1 100%; }
   .chart-head { gap: 24px; }
-  .format-cover-title { font-size: 16.5px; }
+  .format-cover-title { font-size: 17px; }
 }
 
 /* Board rows at tight phone widths: a pill never truncates mid
@@ -3945,8 +4131,12 @@ a.coins-row:hover { background: var(--panel-2); }
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
+  /* 36px (Dec 5, 2026, visual upgrade round): the measured
+     tap census found the stars at 32px, under the 36px floor
+     a thumb needs; the glyph keeps its size, the target
+     grows around it. */
+  width: 36px;
+  height: 36px;
   padding: 0;
   border: 1px solid transparent;
   border-radius: 999px;
@@ -3963,7 +4153,7 @@ a.coins-row:hover { background: var(--panel-2); }
   gap: 7px;
   border-color: var(--line);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 700;
 }
 .star-btn:hover { color: var(--amber); background: var(--panel-2); }
@@ -3989,7 +4179,7 @@ a.coins-row:hover { background: var(--panel-2); }
   align-items: center;
   gap: 8px;
   font-weight: 700;
-  font-size: 15.5px;
+  font-size: 15px;
 }
 .wl-name a { color: var(--text); }
 .wl-top {
@@ -3999,12 +4189,12 @@ a.coins-row:hover { background: var(--panel-2); }
 .wl-gain { display: flex; align-items: flex-start; }
 .wl-stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; }
 .wl-stat { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
-.wl-stat b { font-size: 16.5px; font-weight: 800; white-space: nowrap; }
-.wl-stat small { font-size: 11.5px; }
+.wl-stat b { font-size: 17px; font-weight: 800; white-space: nowrap; }
+.wl-stat small { font-size: 11px; }
 .wl-star { display: flex; justify-content: flex-end; }
 .wl-unmeasured {
   grid-column: 2 / 5;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted-bright);
   line-height: 1.5;
 }
@@ -4018,8 +4208,8 @@ a.coins-row:hover { background: var(--panel-2); }
   align-items: flex-start;
   gap: 10px;
 }
-.wl-empty-title { margin: 0; font-size: 18px; font-weight: 800; }
-.wl-empty-line { margin: 0; font-size: 14.5px; color: var(--muted); line-height: 1.6; max-width: 520px; }
+.wl-empty-title { margin: 0; font-size: 17px; font-weight: 800; }
+.wl-empty-line { margin: 0; font-size: 15px; color: var(--muted); line-height: 1.6; max-width: 520px; }
 
 @media (max-width: 900px) {
   .wl-row {
@@ -4103,7 +4293,7 @@ a.coins-row:hover { background: var(--panel-2); }
 .demo-steps li { margin: 4px 0; }
 .demo-note {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.6;
   margin: 12px 0 0;
 }
@@ -4149,15 +4339,19 @@ a.coins-row:hover { background: var(--panel-2); }
    ============================================================ */
 
 :root {
-  /* Type scale (system-ui stack, unchanged) */
-  --fs-display: 30px;
-  --fs-title: 21px;
+  /* Type scale (system-ui stack, unchanged). Density pass
+     (Dec 6, 2026): the half steps fold onto the design sheet's
+     scale (Display 40, Page title 32, Section head 20, Card
+     title 17, Wow 48/32/24, Body 15, Small 13, Caption 12,
+     Micro 11) so the rendered census falls toward eleven. */
+  --fs-display: 32px;
+  --fs-title: 20px;
   --fs-cardname: 17px;
-  --fs-numhero: 26px;
-  --fs-num: 16px;
+  --fs-numhero: 24px;
+  --fs-num: 15px;
   --fs-body: 15px;
   --fs-label: 12px;
-  --fs-micro: 12px;
+  --fs-micro: 11px;
   /* Spacing scale: 4 / 8 / 12 / 16 / 24 / 32 / 48 */
   --space-1: 4px;
   --space-2: 8px;
@@ -4166,9 +4360,10 @@ a.coins-row:hover { background: var(--panel-2); }
   --space-5: 24px;
   --space-section: 32px;
   --space-section-lg: 48px;
-  /* Radii: cards 16, trade surfaces 20, pills fully round */
-  --radius-card: 16px;
-  --radius-trade: 20px;
+  /* Radii: the sheet's six only (panel 24, card 20, button 16,
+     input 14, thumb 12, pill 999). Density pass (Dec 6, 2026). */
+  --radius-card: 20px;
+  --radius-trade: 24px;
 }
 
 /* Type utilities: one step, one class. Numbers always tabular. */
@@ -4421,7 +4616,7 @@ a.coins-row:hover { background: var(--panel-2); }
   align-items: center;
   gap: 7px;
   margin: var(--space-2) 0 var(--space-4);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--muted);
 }
@@ -4446,12 +4641,12 @@ a.coins-row:hover { background: var(--panel-2); }
 .healthmark { display: flex; flex-direction: column; gap: 5px; min-width: 0; width: 100%; }
 .healthmark-top { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
 .healthmark-num { font-size: var(--fs-num); font-weight: 700; font-variant-numeric: tabular-nums; }
-.healthmark.is-below .healthmark-num { color: #94a3b8; }
+.healthmark.is-below .healthmark-num { color: var(--ink-quiet); }
 .healthmark.is-above .healthmark-num { color: var(--accent-bright); }
 .healthmark-hero { flex: 1 1 300px; max-width: 560px; }
 .healthmark-hero-num { font-size: var(--fs-numhero); font-weight: 800; line-height: 1.1; }
 .healthmark-word {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 1px;
   text-transform: uppercase;
@@ -4478,7 +4673,7 @@ a.coins-row:hover { background: var(--panel-2); }
   top: 0;
   width: 2px;
   height: 14px;
-  border-radius: 1px;
+  border-radius: 12px;
   background: var(--text);
 }
 .healthrowgauge-marks {
@@ -4486,7 +4681,7 @@ a.coins-row:hover { background: var(--panel-2); }
   display: block;
   height: 15px;
   margin-top: 2px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.35;
   color: var(--faint);
 }
@@ -4496,7 +4691,7 @@ a.coins-row:hover { background: var(--panel-2); }
    component only; callers pass gloss={false} after that. */
 .healthmark-glossline {
   display: block;
-  font-size: 11.5px;
+  font-size: 11px;
   line-height: 1.35;
   color: var(--faint);
 }
@@ -4504,11 +4699,11 @@ a.coins-row:hover { background: var(--panel-2); }
    member rows and the format page's members panel), where it
    is said once for every row under it. */
 .health-gloss-note {
-  font-size: 12.5px;
+  font-size: 12px;
   color: var(--faint);
   margin: 0 0 12px;
 }
-.healthmark-unknown { font-size: 14px; font-weight: 600; color: var(--muted); }
+.healthmark-unknown { font-size: 13px; font-weight: 600; color: var(--muted); }
 /* The banded gauge (channel page hero, Dec 4, 2026): four
    band segments of equal width in the house colours — slate
    climbing to emerald — with the channel's own band lit and
@@ -4522,9 +4717,9 @@ a.coins-row:hover { background: var(--panel-2); }
    marks centre by the width trick the old scale used. */
 .healthgauge { position: relative; display: block; margin-top: 4px; }
 .healthgauge-track { display: flex; gap: 3px; margin-top: 27px; height: 10px; }
-.healthgauge-seg { flex: 1 1 0; border-radius: 3px; opacity: 0.35; }
-.healthgauge-seg-0 { background: linear-gradient(90deg, #2b3646, #3c4b61); }
-.healthgauge-seg-1 { background: linear-gradient(90deg, #475569, #64748b); }
+.healthgauge-seg { flex: 1 1 0; border-radius: 12px; opacity: 0.35; }
+.healthgauge-seg-0 { background: linear-gradient(90deg, #22302a, #2f4238); }
+.healthgauge-seg-1 { background: linear-gradient(90deg, #3d5a4c, #527a66); }
 .healthgauge-seg-2 { background: linear-gradient(90deg, #065f46, #059669); }
 .healthgauge-seg-3 { background: linear-gradient(90deg, #059669, var(--accent-bright)); }
 .healthgauge-seg.on { opacity: 1; }
@@ -4560,7 +4755,7 @@ a.coins-row:hover { background: var(--panel-2); }
   left: 0;
   width: 2px;
   height: 16px;
-  border-radius: 1px;
+  border-radius: 12px;
   background: var(--text);
 }
 .healthgauge-names { display: flex; gap: 3px; margin-top: 7px; }
@@ -4580,7 +4775,7 @@ a.coins-row:hover { background: var(--panel-2); }
   display: block;
   height: 15px;
   margin-top: 2px;
-  font-size: 10.5px;
+  font-size: 11px;
   line-height: 1.35;
   color: var(--faint);
 }
@@ -4595,7 +4790,7 @@ a.coins-row:hover { background: var(--panel-2); }
    terms, and no formula on the channel page. */
 .healthmark-human {
   display: block;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.45;
   color: var(--muted-bright);
 }
@@ -4612,7 +4807,7 @@ a.coins-row:hover { background: var(--panel-2); }
 /* The watchlist star's word: where StarToggle renders with a
    label (the channel page), the word Watchlist stands beside
    the star in the labelled pill. */
-.star-label { font-size: 13.5px; font-weight: 700; line-height: 1; }
+.star-label { font-size: 13px; font-weight: 700; line-height: 1; }
 
 /* ---- Header system (Phase B rebuild, slimmed in redesign
    Wave 1) ----
@@ -4672,7 +4867,7 @@ a.coins-row:hover { background: var(--panel-2); }
   border: 1px solid var(--line);
   border-radius: 999px;
   color: var(--muted);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.8px;
   text-transform: uppercase;
@@ -4709,7 +4904,7 @@ a.coins-row:hover { background: var(--panel-2); }
    carries it. */
 .tagline {
   color: var(--muted);
-  font-size: 13.5px;
+  font-size: 13px;
   margin: var(--space-3) 0 0;
 }
 
@@ -4724,7 +4919,7 @@ a.coins-row:hover { background: var(--panel-2); }
     padding: 0 12px;
     gap: 7px;
   }
-  .site-head .wordmark { font-size: 21px; }
+  .site-head .wordmark { font-size: 20px; }
 }
 
 @media (max-width: 640px) {
@@ -4734,7 +4929,24 @@ a.coins-row:hover { background: var(--panel-2); }
   .site-head .nav { gap: 2px; }
   .site-head .nav a { padding: 6px 7px; font-size: 13px; }
   .site-head .wallet-chip, .site-head .predict-balance { padding: 7px 10px; font-size: 13px; }
-  .site-head .wallet-connect { padding: 8px 14px; font-size: 13.5px; }
+  /* Finding 56 (Dec 6, 2026): connected, the header carries
+     brand, bell, the balance pill and the address chip on
+     one line (finding 10). At 390px the four measured 482px
+     of content in a 358px row and the chip stood off
+     screen, so the phone dress prices them to fit: the bell
+     goes glyph-only (its aria label and title still name
+     it), the wordmark steps down and the wallet unit
+     tightens. The balance keeps its full ruled words. */
+  .site-head .alerts-bell-label { display: none; }
+  .site-head .alerts-bell { padding: 0 10px; }
+  .site-head .wordmark { font-size: 17px; }
+  .site-head .wallet-chip, .site-head .predict-balance { padding: 6px 9px; font-size: 12px; }
+  /* Connected only (the wallet-on mark HeaderBalance sets
+     while an address stands): the wordmark gives its width
+     to the wallet unit, and the brand stands on its mark.
+     Signed out, the full wordmark keeps the row. */
+  .site-head.wallet-on .wordmark { display: none; }
+  .site-head .wallet-connect { padding: 8px 14px; font-size: 13px; }
 }
 
 /* ============================================================
@@ -4818,7 +5030,7 @@ a.coins-row:hover { background: var(--panel-2); }
 .guide-strip {
   padding: 12px 16px;
   color: var(--muted);
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.55;
 }
 .trades th, .trades td { font-variant-numeric: tabular-nums; }
@@ -4859,7 +5071,7 @@ a.coins-row:hover { background: var(--panel-2); }
    control dressed as a real button: a bordered circle, full
    contrast, a 34px target. */
 .alerts-prompt {
-  background: #10161e;
+  background: var(--panel);
   animation: alertsPromptInSolid 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @keyframes alertsPromptInSolid {
@@ -4882,7 +5094,7 @@ a.coins-row:hover { background: var(--panel-2); }
   border-radius: 999px;
   background: var(--panel-2);
   color: var(--text);
-  font-size: 19px;
+  font-size: 20px;
 }
 .alerts-prompt-title {
   margin-right: 46px;
@@ -4897,7 +5109,7 @@ a.coins-row:hover { background: var(--panel-2); }
 .row-stat b.stat-unknown,
 .wl-stat b.stat-unknown {
   white-space: normal;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
 }
@@ -4926,10 +5138,11 @@ a.coins-row:hover { background: var(--panel-2); }
    deep link scroll lands its target below the slim bar, never
    sliced under it. Rechecked in Fix Wave 6 against the bar's
    real heights: the desktop bar (head row plus nav row) stands
-   about 105px, the phone bar (head row alone, the test mode
-   chip row no longer sticks) about 60px; each offset clears
-   its bar with a small buffer, on the phone via the override
-   in the Wave 6 block at the end of this file. */
+   about 105px, and the phone header stands 101px tall at
+   390px wide (measured Dec 5, 2026, after the wallet unit
+   joined the head); each offset clears its bar with a small
+   buffer, on the phone via the override in the Wave 6 block
+   at the end of this file. */
 html {
   scroll-padding-top: 118px;
 }
@@ -4969,12 +5182,12 @@ html {
      bar on phone: the head row has no room to spare at
      360px, and the chip is one line total, never a strip
      over content. */
-  .head-row { flex-wrap: wrap; row-gap: 8px; }
-  .test-chip { order: 3; flex: 1 1 100%; justify-content: center; margin-left: 0; }
+  .head-row { flex-wrap: nowrap; row-gap: 0; }
+  .test-chip { display: none; }
   .site-head .head-right { order: 2; }
 
   /* The bottom tab bar: fixed, 56px plus the safe area, the
-     page ground with a hairline top border, five whole words
+     page ground with a hairline top border, whole words
      with icons. The active destination wears an emerald pill
      behind its icon and the emerald on its word, so the bar
      is unmistakably the site's and never the browser's. */
@@ -5007,7 +5220,7 @@ html {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 3px 14px;
+    padding: 3px 10px;
     border-radius: 999px;
   }
   .tab-ic svg { width: 21px; height: 21px; display: block; }
@@ -5018,12 +5231,14 @@ html {
      on one. The label keeps its nowrap and takes a touch
      less size and spacing, so the whole word fits the
      narrowest tab whole. */
-  .tab-label { white-space: nowrap; font-size: 10.5px; letter-spacing: 0.1px; }
+  .tab-label { white-space: nowrap; font-size: 11px; letter-spacing: 0; }
 
-  /* Page content clears the fixed bar: the wrap's bottom
-     padding grows by the bar's full height, so the footer
-     and every page end sit above it, never behind it. */
-  .wrap { padding-bottom: calc(72px + 56px + env(safe-area-inset-bottom)); }
+  /* Page content clears the fixed bar by exactly the bar's
+     own height and no more (Dec 7, 2026, the founder's
+     footer ruling): the old padding stacked a second bar's
+     worth of dead air under the footer on every page. The
+     footer hugs its content and the page ends. */
+  .wrap { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
 
   /* The alerts card, when it shows on a phone, rests above
      the tab bar instead of covering it. */
@@ -5070,20 +5285,36 @@ html {
   margin-top: 24px;
 }
 .beat-cta {
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 800;
   padding: 13px 24px;
 }
+/* The three homepage doors wear real button bodies (Dec 7,
+   2026, the founder's catch): chips with a filled body and a
+   clear tap face, in the site's chip grammar, never bare
+   text separated by dots. Their words, order and
+   destinations stand. */
 .beat-doors {
   display: flex;
   align-items: center;
-  gap: 10px;
-  font-size: 14.5px;
-  font-weight: 600;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
 }
-.beat-doors a { color: var(--muted); }
-.beat-doors a:hover { color: var(--text); }
-.beat-doors-dot { color: var(--faint); }
+.beat-doors a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: var(--tint-chip);
+  border: 1px solid var(--line);
+  color: var(--text);
+  text-decoration: none;
+}
+.beat-doors a:hover { color: var(--text); border-color: var(--accent); }
+.beat-doors-dot { display: none; }
 @media (max-width: 640px) {
   .beat-actions { align-items: stretch; }
   .beat-cta { display: flex; justify-content: center; width: 100%; }
@@ -5120,8 +5351,9 @@ html {
 
 /* The compact rows (R5): one ground, hairline dividers, no
    bordered boxes. One row, one link, one tap target —
-   avatar, name with subscribers and the average views as
-   its quiet second line, the one health component, and
+   avatar, name, the stats line under the name (subscribers
+   and average views, one clean line, its figures bright),
+   the one health component, and
    the 24h move as the row's hero number. Nothing else is
    in the row. */
 .brows {
@@ -5133,8 +5365,13 @@ html {
 .brow {
   display: grid;
   grid-template-columns: 40px minmax(0, 1.25fr) minmax(180px, 230px) minmax(104px, auto);
-  gap: 14px;
+  grid-template-areas:
+    "avatar main health move"
+    "avatar sub health move";
+  column-gap: 14px;
+  row-gap: 2px;
   align-items: center;
+  align-content: center;
   padding: 12px 16px;
   color: var(--text);
   border-top: 1px solid var(--line-soft);
@@ -5142,24 +5379,45 @@ html {
 }
 .brow:first-child { border-top: none; }
 .brow:hover { background: var(--panel-2); }
+.brow > :first-child { grid-area: avatar; align-self: center; }
 .brow-main {
+  grid-area: main;
   display: flex;
   flex-direction: column;
   gap: 2px;
   min-width: 0;
+  align-self: end;
 }
 .brow-name {
   display: flex;
   align-items: center;
   gap: 8px;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   line-height: 1.25;
   min-width: 0;
 }
-.brow-sub { font-size: 13px; color: var(--muted); }
-.brow-health { min-width: 0; }
+/* The stats line never wraps (Dec 5, 2026, founder's eyes):
+   one clean line on every row at every width, held by
+   nowrap and by the space the grid gives it — on desktop the
+   name column, on phone the row's full width (see the phone
+   block below). Its words stay quiet in the muted grey; its
+   two figures carry the bright accent the live prices and
+   pills already wear, at full weight, because the figures
+   are the story of the row: a stranger scanning the board
+   stops at the numbers first. */
+.brow-sub {
+  grid-area: sub;
+  align-self: start;
+  font-size: 13px;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.brow-sub-v { color: var(--accent-bright); font-weight: 800; }
+.brow-health { grid-area: health; min-width: 0; align-self: center; }
 .brow-move {
+  grid-area: move;
+  align-self: center;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
@@ -5172,31 +5430,40 @@ html {
   color: var(--accent-bright);
   white-space: nowrap;
 }
-.brow-move-k { font-size: 11.5px; color: var(--muted); white-space: nowrap; }
+.brow-move-k { font-size: 11px; color: var(--muted); white-space: nowrap; }
 /* Missing data is quiet (R6): small, muted, never the type
    size of a real figure. */
-.brow-move-none { font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+.brow-move-none { font-size: 12px; color: var(--faint); white-space: nowrap; }
 
 /* Phone grammar: the row never wraps into a stacked block.
    Avatar and name hold the first line with the move at its
-   right; the health component takes the second line's full
-   width under them, the same component at the same size it
-   wears everywhere. */
+   right; the stats line takes the second line's full width
+   under them as one clean line; the health component takes
+   the third line's full width, the same component at the
+   same size it wears everywhere. */
 @media (max-width: 720px) {
   .brow {
     grid-template-columns: 40px minmax(0, 1fr) auto;
     grid-template-areas:
       "avatar main move"
-      "avatar health health";
+      "sub sub sub"
+      "health health health";
     column-gap: 12px;
     row-gap: 8px;
     align-items: start;
     padding: 12px 14px;
   }
-  .brow > :first-child { grid-area: avatar; }
-  .brow-main { grid-area: main; }
+  .brow > :first-child { grid-area: avatar; align-self: start; }
+  .brow-main { grid-area: main; align-self: start; }
+  /* The stats line takes the row's whole width on its own
+     line on phone, so its one clean line is a shape the
+     space guarantees, not a hope inside the squeezed name
+     column: the longest line the board carries today
+     measures about 215px at this size, and the full row
+     gives it about 300px even at 360px wide. */
+  .brow-sub { grid-area: sub; align-self: start; }
   .brow-health { grid-area: health; }
-  .brow-move { grid-area: move; }
+  .brow-move { grid-area: move; align-self: start; }
 }
 
 /* Beat 5's proof band: three numbers now (the test mode
@@ -5224,7 +5491,7 @@ html {
    pills. */
 .chan-quiet-line {
   margin-top: 5px;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--muted);
 }
 
@@ -5233,7 +5500,7 @@ html {
    unknown size, small and muted, never at the figure's own
    type size. */
 .stat-box .v .stat-unknown {
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   line-height: 1.3;
   color: var(--faint);
@@ -5264,7 +5531,7 @@ html {
    longest figure the coin can show still fits its box. */
 @media (max-width: 900px) {
   .coin-facts .stat-box .v {
-    font-size: 18px;
+    font-size: 17px;
   }
 }
 
@@ -5297,14 +5564,14 @@ html {
 .stage-seg:first-child { border-left: 0; }
 .stage-seg.is-zero { opacity: 0.45; }
 .stage-seg-name {
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
   letter-spacing: 0.6px;
   text-transform: uppercase;
   color: var(--muted);
 }
-.stage-seg-count { font-size: 21px; font-weight: 800; line-height: 1.1; }
-.stage-seg-line { font-size: 11.5px; line-height: 1.35; color: var(--faint); }
+.stage-seg-count { font-size: 20px; font-weight: 800; line-height: 1.1; }
+.stage-seg-line { font-size: 11px; line-height: 1.35; color: var(--faint); }
 
 /* The data drawn cover (Ruling 6): the format's real combined
    views drawn at the cover's top left, and the top members' real
@@ -5320,7 +5587,7 @@ html {
   color: var(--text);
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
-.format-cover-figure b { font-size: 21px; font-weight: 800; line-height: 1.1; }
+.format-cover-figure b { font-size: 20px; font-weight: 800; line-height: 1.1; }
 .format-cover-figure small {
   font-size: 11px;
   font-weight: 600;
@@ -5339,7 +5606,7 @@ html {
 .format-cover-members > *:first-child { margin-left: 0; }
 .format-cover-members img,
 .format-cover-members .avatar-fallback {
-  border: 2px solid #10161e;
+  border: 2px solid var(--bg);
   box-sizing: content-box;
 }
 .format-cover-more {
@@ -5349,11 +5616,11 @@ html {
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background: var(--panel-2, #131c26);
-  border: 2px solid #10161e;
+  background: var(--panel-2);
+  border: 2px solid var(--bg);
   box-sizing: content-box;
   color: var(--text);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -5366,7 +5633,7 @@ html {
    beneath it, four faces and the count chip. */
 .format-card-name {
   margin: 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
   letter-spacing: -0.2px;
   line-height: 1.25;
@@ -5396,11 +5663,11 @@ html {
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--panel-2, #131c26);
+  background: var(--panel-2);
   border: 2px solid var(--panel);
   box-sizing: content-box;
   color: var(--text);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 800;
 }
 
@@ -5408,23 +5675,23 @@ html {
    state: small and muted, never at a figure's size (R6). */
 .format-statline {
   margin: 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
 }
-.format-statline b { color: var(--text); font-size: 14.5px; }
-.measuring-quiet { color: var(--faint); font-size: 12.5px; font-weight: 600; }
+.format-statline b { color: var(--text); font-size: 15px; }
+.measuring-quiet { color: var(--faint); font-size: 12px; font-weight: 600; }
 
 /* The basket index line on the format card face: the label in
    the stat line's quiet dress, the number at the stat figure's
    weight, the day move in the price change colours. */
 .format-index-line {
   margin: 8px 0 0;
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
 }
-.format-index-line b { color: var(--text); font-size: 15.5px; }
+.format-index-line b { color: var(--text); font-size: 15px; }
 .format-index-k {
   font-size: 11px;
   font-weight: 800;
@@ -5496,8 +5763,8 @@ html {
   .member-stats { grid-template-columns: 1fr 1fr; }
   .member-health { max-width: none; }
   .stage-seg { padding: 10px 7px 9px; }
-  .stage-seg-count { font-size: 18px; }
-  .stage-seg-name { font-size: 10.5px; letter-spacing: 0.3px; }
+  .stage-seg-count { font-size: 17px; }
+  .stage-seg-name { font-size: 11px; letter-spacing: 0.3px; }
 }
 
 /* ============================================================
@@ -5507,34 +5774,26 @@ html {
    quiet action under the hero market.
    ============================================================ */
 
-/* Only the slim bar sticks (scan item 8): on phone the test
-   mode chip leaves the bar and stands in its own row under
-   it, which scrolls away with the page. The chip row is
-   rendered by SiteHead after the header and shown only on
-   phone widths; the in-bar chip is hidden there. */
-.chip-row { display: none; }
+/* One test mode chip stands on the page (Wave B, Dec 5,
+   2026): SiteHead renders the chip once, inside the header
+   bar, and no second copy stands in a row under the bar. On
+   phone widths the chip takes its own line inside the bar
+   under the wrap rule in the Redesign Wave 1 block above, so
+   the one chip is the chip a phone visitor and a screen
+   reader both meet. */
 @media (max-width: 640px) {
-  .head-row .test-chip { display: none; }
-  .chip-row {
-    display: flex;
-    justify-content: center;
-    margin-top: 10px;
-  }
-  .chip-row .test-chip {
-    flex: none;
-    order: initial;
-    margin-left: 0;
-  }
-  /* The phone bar is the head row alone (about 60px): anchor
-     jumps and deep links clear it with a small buffer. */
-  html { scroll-padding-top: 76px; }
+  /* The phone header stands 101px tall at 390px wide
+     (measured Dec 5, 2026, after the wallet unit joined the
+     head): anchor jumps and deep links clear it with the
+     same 110px offset the trade panel pin already uses. */
+  html { scroll-padding-top: 110px; }
   .section,
   .section-lg,
   .panel,
   .mkt-card,
   .family-group,
   .tape {
-    scroll-margin-top: 76px;
+    scroll-margin-top: 110px;
   }
 }
 
@@ -5580,7 +5839,7 @@ html {
    prints washed out on the green wedge. */
 .wl-fresh {
   background: var(--bg);
-  border-radius: 6px;
+  border-radius: 12px;
 }
 
 /* Market at a glance: the strongest health cell carries the
@@ -5603,7 +5862,7 @@ html {
   margin-top: 16px;
 }
 .beat-quiet-action {
-  font-size: 15.5px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--accent-bright);
 }
@@ -5622,7 +5881,7 @@ html {
   width: 96px;
   max-width: 60%;
   height: 0.82em;
-  border-radius: 6px;
+  border-radius: 12px;
   background: rgba(255, 255, 255, 0.14);
   vertical-align: baseline;
   animation: factPulse 1.6s ease-in-out infinite;
@@ -5647,7 +5906,7 @@ html {
    words at a size the slot can hold, never a silent blank bar
    as the resting state. */
 .fact-reading {
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.35;
   color: var(--muted);
@@ -5712,7 +5971,7 @@ html {
   background: var(--panel-2);
   border: 1px solid var(--line);
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   padding: 11px 14px;
   border-radius: 14px;
@@ -5724,7 +5983,7 @@ html {
   border: none;
   color: var(--muted-bright);
   font: inherit;
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1;
   padding: 4px 6px;
   cursor: pointer;
@@ -5750,6 +6009,20 @@ html {
   color: var(--accent-bright);
 }
 
+/* The Propose send at rest (Dec 5, 2026, visual upgrade
+   round): it shared the submit ground above and read as a
+   bright tappable button while it waited for its form. Its
+   own waiting dress is quiet and flat, panel ground, muted
+   words, a hairline border, so the eye reads a door that is
+   not open yet, and its words still read clearly. */
+.action.propose-send:disabled {
+  opacity: 1;
+  background: var(--panel-2);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  cursor: not-allowed;
+}
+
 @media (max-width: 640px) {
   /* The formats stage track: five segments squeezed across
      a phone width left every stage's meaning line wrapping
@@ -5763,7 +6036,7 @@ html {
     padding: 10px 12px;
   }
   .stage-seg:first-child { border-top: 0; }
-  .stage-seg-line { font-size: 12.5px; line-height: 1.45; }
+  .stage-seg-line { font-size: 12px; line-height: 1.45; }
 
   /* The format page head: icon, title and pills shared one
      row, so the pills were squeezed into the narrow column
@@ -5789,18 +6062,48 @@ html {
    as the Predict bubble in leap-predict.css, carried here
    because those surfaces do not load that sheet. */
 .vm-coach {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: calc(84px + env(safe-area-inset-bottom, 0px));
-  z-index: 90;
-  width: min(430px, calc(100vw - 28px));
-  background: #0d1520;
+  /* Rebuild Wave 2 (Dec 6, 2026): relative, not static —
+     the close button is absolutely placed inside this card,
+     and on a static card it escaped to the nearest placed
+     ancestor at the page's top right, landing on top of the
+     Rooms announcement's own close button (the founder's
+     Formats page overlap). The card now holds its own ×. */
+  position: relative;
+  width: 100%;
+  margin: 16px 0;
+  background: #101a17;
   border: 1px solid rgba(52, 211, 153, 0.35);
-  border-radius: 18px;
+  border-radius: 20px;
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.55);
   padding: 18px 20px 16px;
 }
+/* The guide's slim bar (Dec 5, 2026, visual upgrade round):
+   the coach's resting form, one line tall, carrying the
+   guide's name and its first lesson's title. The full card
+   it opens into keeps the .vm-coach dress above. */
+.vm-coach.vm-coach-bar {
+  padding: 10px 44px 10px 16px;
+  display: flex;
+  align-items: center;
+}
+.vm-coach-bar-main {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: none;
+  border: none;
+  padding: 4px 0;
+  cursor: pointer;
+  text-align: left;
+  font-family: inherit;
+}
+.vm-coach-bar-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #f2f6f3;
+}
+
 .vm-coach-x {
   position: absolute;
   top: 8px;
@@ -5824,13 +6127,13 @@ html {
 }
 .vm-coach-title {
   margin: 6px 0 0;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 800;
   color: #f2f6f3;
 }
 .vm-coach-body {
   margin: 8px 0 0;
-  font-size: 14.5px;
+  font-size: 15px;
   line-height: 1.55;
   color: rgba(232, 240, 235, 0.78);
 }
@@ -5856,11 +6159,11 @@ html {
 }
 .vm-coach-next {
   padding: 10px 20px;
-  border-radius: 10px;
+  border-radius: 12px;
   border: none;
   background: #2ee06f;
   color: #04120b;
-  font-size: 14.5px;
+  font-size: 15px;
   font-weight: 800;
   cursor: pointer;
 }
@@ -5869,7 +6172,7 @@ html {
   border: none;
   background: transparent;
   color: rgba(232, 240, 235, 0.6);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -5892,7 +6195,7 @@ html {
 .rooms-bar-link {
   flex: 1;
   color: var(--text);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
   text-align: center;
 }
@@ -5904,9 +6207,12 @@ html {
   background: none;
   border: none;
   color: var(--muted);
-  font-size: 18px;
+  font-size: 17px;
   line-height: 1;
-  padding: 2px 6px;
+  /* A 36px hit area (Dec 5, 2026, visual upgrade round):
+     the close measured 23 by 22 on the phone census. */
+  padding: 9px 11px;
+  margin: -5px -5px -5px 0;
   cursor: pointer;
 }
 .rooms-bar-close:hover {
@@ -5943,7 +6249,7 @@ html {
 }
 .room-card-name {
   display: block;
-  font-size: 19px;
+  font-size: 20px;
   font-weight: 700;
   line-height: 1.25;
 }
@@ -5951,15 +6257,50 @@ html {
   display: block;
   margin-top: 8px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
   line-height: 1.55;
 }
 .room-card-open {
   display: block;
   margin-top: 10px;
   color: var(--accent-bright);
-  font-size: 14px;
+  font-size: 13px;
   font-weight: 600;
+}
+
+/* The room card's level and its two doors (Dec 5, 2026,
+   visual upgrade round). */
+.room-card-index {
+  display: block;
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.room-card-index b {
+  color: var(--text);
+  font-size: 17px;
+}
+.room-card-doors {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+.room-card-doors .room-card-open {
+  margin-top: 0;
+}
+.room-card-claim {
+  color: var(--text);
+  font-size: 13px;
+  font-weight: 700;
+  border: 1px solid rgba(16, 185, 129, 0.5);
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+.room-card-claim:hover {
+  border-color: var(--accent-bright);
+  color: var(--accent-bright);
 }
 
 /* ============================================================
@@ -6003,4 +6344,266 @@ html {
     gap: 8px 12px;
     padding-top: 6px;
   }
+}
+
+/* ============================================================
+   VISUAL REBUILD WAVE 1 · DESIGN FOUNDATION (Dec 6, 2026)
+   The design system sheet, Part A, as shared treatments any
+   surface can adopt. Appended last so the shared classes
+   stand as written; other surfaces adopt them in their own
+   waves. Shadows are the sheet's A4 rule exactly: the panel
+   shadow, the hero at double depth, cards at half. No panel
+   class here carries a border; separation is tint and air.
+   ============================================================ */
+
+@keyframes vm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes vm-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes vm-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) rotate(2deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+.vm-hero {
+  background: linear-gradient(180deg, var(--tint-hero), var(--ground-soft));
+  border-radius: 24px;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 32px 64px rgba(0, 0, 0, 0.55),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.vm-card {
+  background: var(--tint-card);
+  border-radius: 20px;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.vm-quiet {
+  background: var(--tint-quiet);
+  border-radius: 20px;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 24px rgba(0, 0, 0, 0.35),
+    0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.vm-statband {
+  background: var(--tint-stat);
+  border-radius: 24px;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.vm-money {
+  background: var(--tint-money);
+  border-radius: 24px;
+  border: none;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 18px 40px rgba(0, 0, 0, 0.45),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.vm-chip {
+  background: var(--tint-chip);
+  border-radius: 999px;
+  border: none;
+}
+
+.vm-chip-on {
+  background: var(--seed);
+  color: var(--seed-ink);
+}
+
+/* Type utilities: the sheet's scale as classes. */
+.vm-display { font-size: 40px; font-weight: 800; line-height: 1.05; }
+.vm-pagetitle { font-size: 32px; font-weight: 800; line-height: 1.1; }
+.vm-sectionhead { font-size: 20px; font-weight: 700; line-height: 1.2; }
+.vm-cardtitle { font-size: 17px; font-weight: 700; line-height: 1.3; }
+.vm-small { font-size: 13px; font-weight: 400; line-height: 1.45; }
+.vm-micro {
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.vm-wow-hero { font-size: 48px; font-weight: 800; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.vm-wow-panel { font-size: 32px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.vm-wow-row { font-size: 24px; font-weight: 800; line-height: 1.15; font-variant-numeric: tabular-nums; }
+
+/* Reduced motion: instant state changes, no entrances, no
+   tilts, no counts — the numbers still land true (A7). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ============================================================
+   VISUAL REBUILD WAVE 5B · TWO GLOBAL LINES (Dec 6, 2026)
+   Appended last so they stand over every earlier block.
+   ============================================================ */
+
+/* The disabled signup's reason line (finding 50): Small,
+   quiet, directly under the form it belongs to. */
+.signup-why {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+  margin: 8px 0 0;
+}
+
+/* The announcement never cuts (spec 5.9): the Rooms bar's
+   words wrap whole at every width — priced at Caption on a
+   phone, where the line takes as many full lines as it
+   needs and the hero moves down by the difference. No
+   ellipsis, no mid-word cut, ever. */
+.rooms-bar-link {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+  overflow-wrap: break-word;
+}
+@media (max-width: 640px) {
+  .rooms-bar-link { font-size: 12px; line-height: 1.4; }
+}
+
+/* ---------- Watch mark (thumbnail click ruling, Dec 6,
+   2026): a specific video's picture opens that video on
+   YouTube in a new tab; the play mark tells the story
+   before the tap. The mark never takes the tap itself;
+   its parent thumb carries the hand. ---------- */
+.watch-mark {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: rgba(6, 10, 8, 0.78);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+.watch-tri {
+  width: 0;
+  height: 0;
+  border-left: 9px solid #fff;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  margin-left: 2px;
+}
+.is-watch { cursor: pointer; }
+.tkt-thumb { position: relative; }
+.race-thumb { position: relative; }
+.mover-frame { position: relative; }
+.race-thumb .watch-mark { width: 22px; height: 22px; right: 5px; bottom: 5px; }
+.race-thumb .watch-tri { border-left-width: 7px; border-top-width: 5px; border-bottom-width: 5px; }
+
+/* Trade history at phone width (density pass, Dec 6, 2026):
+   the table's 520px minimum made its columns slide under
+   each other inside the fold on a phone — the tokens figure
+   ran into the time (head phone roam). At phone width the
+   table fits the fold instead: no minimum, tighter cell
+   padding, and the time cell may wrap to two lines rather
+   than collide. */
+@media (max-width: 640px) {
+  .trades { min-width: 0; }
+  .trades th, .trades td { padding-right: 8px; }
+  .trades td:last-child { white-space: normal; }
+}
+
+/* ============================================================
+   REBUILD WAVE 1 · THE PLAY MARK (Dec 6, 2026, the founder's
+   ruling): the play mark sits in the MIDDLE of every
+   thumbnail everywhere — an emerald circle in the house
+   seed colour with a white triangle, a little smaller than
+   the mark it replaces. One class carries every thumbnail
+   on the site, so one rule moves them all.
+   ============================================================ */
+.watch-mark {
+  left: 50%;
+  top: 50%;
+  right: auto;
+  bottom: auto;
+  transform: translate(-50%, -50%);
+  width: 24px;
+  height: 24px;
+  background: var(--seed);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+.watch-tri {
+  border-left: 8px solid #fff;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  margin-left: 2px;
+}
+.race-thumb .watch-mark {
+  width: 20px;
+  height: 20px;
+  right: auto;
+  bottom: auto;
+}
+.race-thumb .watch-tri {
+  border-left-width: 6px;
+  border-top-width: 4px;
+  border-bottom-width: 4px;
+}
+
+/* The line play mark goes site wide (Dec 7, 2026, item 19):
+   the founder retired the Predict wave's hero exception, so
+   the white line mark (no fill, white outline) is the play
+   mark on every thumbnail surface, the homepage hero first.
+   Its dress is the crowned Predict dress, now standing in
+   the shared sheet. The Index board row's small end chip is
+   not a thumbnail play and keeps its own dress. */
+.watch-mark.line {
+  width: 30px;
+  height: 30px;
+  background: transparent;
+  border: 2px solid #fff;
+  box-shadow: none;
+}
+.race-thumb .watch-mark.line {
+  width: 22px;
+  height: 22px;
+  border-width: 1.6px;
 }

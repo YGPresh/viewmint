@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import W5aCards from "./W5aCards";
+import W5aFold from "./W5aFold";
 
 // The Propose a market form. A visitor hands the house a
 // YouTube link and one line claim; the record lands in the
@@ -59,9 +61,12 @@ export default function ProposeFlow() {
         <p style={{ color: "var(--muted)", fontSize: 15, margin: 0 }}>
           A person reads every proposal and checks it against the
           real numbers before anything can become a market. If
-          yours is picked and you left a way to reach you, we will
-          credit you when it lists. Nothing is promised: most
-          ideas will not become markets.
+          yours is picked, it appears on the Predict page when it
+          opens, and if you left a way to reach you, we will name
+          you as its proposer and tell you it went live. Nothing
+          is promised: most ideas will not become markets, and if
+          yours does not pass we will tell you on the same contact
+          you left, where you left one.
         </p>
       </div>
     );
@@ -78,7 +83,18 @@ export default function ProposeFlow() {
         </div>
       )}
 
-      <div className="panel">
+      <div style={{ marginTop: 24 }}>
+        <W5aCards
+          label="A strong proposal in three"
+          cards={[
+            { line: "Bring a video the world is watching", support: "A market needs a crowd that already cares." },
+            { line: "Set a line it can cross or miss", support: "Too easy is no market. Too hard is no market." },
+            { line: "Write the claim in one line", support: "If the line needs a second sentence, it is not ready." },
+          ]}
+        />
+      </div>
+
+      <div className="panel w5a-formcard w5a-group">
         <h2 className="panel-title">1. The video or channel</h2>
         <label className="field" htmlFor="prop-link">
           YouTube video link, channel link, @handle or channel ID
@@ -92,7 +108,10 @@ export default function ProposeFlow() {
           onChange={(e) => setLink(e.target.value)}
         />
 
-        <h2 className="panel-title" style={{ marginTop: 26 }}>
+      </div>
+
+      <div className="panel w5a-formcard w5a-group">
+        <h2 className="panel-title">
           2. The claim, in one line
         </h2>
         <label className="field" htmlFor="prop-claim">
@@ -118,11 +137,14 @@ export default function ProposeFlow() {
           onChange={(e) => setByWhen(e.target.value)}
         />
 
-        <h2 className="panel-title" style={{ marginTop: 26 }}>
+      </div>
+
+      <div className="panel w5a-formcard w5a-group">
+        <h2 className="panel-title">
           3. Credit, if you want it (optional)
         </h2>
         <label className="field" htmlFor="prop-contact">
-          Email, handle or wallet, so we can credit you if it lists
+          Email, handle or wallet, so we can name you if your market goes live
         </label>
         <input
           id="prop-contact"
@@ -134,16 +156,41 @@ export default function ProposeFlow() {
 
         <p className="note" style={{ marginTop: 18 }}>
           Every proposal is checked by hand before anything
-          lists, and proposing promises nothing. A good proposal
-          names something the real view count can settle, with a
-          date both sides can honestly doubt.
+          goes live, and proposing promises nothing. A good
+          proposal names something the real view count can settle,
+          on a date where either answer could still happen.
         </p>
 
-        <button className="action submit-send" onClick={send} disabled={!ready}>
+        <button className="action propose-send" onClick={send} disabled={!ready}>
           {sending ? "Sending…" : "Send the proposal in"}
         </button>
+        {/* The reason beside the button (Dec 5, 2026, visual
+            upgrade round): the send stood bright and silent
+            while it waited, reading as tappable when it was
+            not. The line names the first thing still missing,
+            and the button itself now wears a waiting dress
+            (globals.css, .propose-send) instead of the bright
+            submit ground it shared. */}
+        {!ready && !sending && (
+          <p className="status" style={{ marginTop: 10 }}>
+            {!link.trim()
+              ? "The button opens once the YouTube link stands in step 1."
+              : !claim.trim()
+                ? "The button opens once your one line claim stands in step 2."
+                : "Sending is being switched on. The button opens the moment the intake is live."}
+          </p>
+        )}
         {sendError && <p className="status err">{sendError}</p>}
       </div>
+
+      <W5aFold name="Market rules" summary="a real video, a line, a date we can check">
+        <p>
+          A proposal needs three things. A real video anyone can
+          open. One line the real view count can settle, yes or
+          no. And a date far enough ahead that either answer
+          could still happen on the day.
+        </p>
+      </W5aFold>
     </div>
   );
 }

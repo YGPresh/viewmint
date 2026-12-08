@@ -12,6 +12,16 @@ extraction this house pipeline uses returns no upload dates at all
 "recent" means the channel's latest uploads, newest first off the
 /videos playlist, the same latest 8 window metrics.py calls recent.
 
+Discovery routes (2026-12-05, the Story of X lesson): beside the
+category seeds, the seed list carries searches phrased in the words
+of the title skeletons the engine tracks, so a breakout wearing the
+skeleton in its titles is found by the skeleton itself; and the
+measurement below accepts a channel on the videos it has, however
+few, once a subscriber count reads true, because a two video
+channel with one video breaking out hard is a species, not a
+failed read. Its video count rides on the candidate record, and
+scale is judged at the promotion gate, never hidden at discovery.
+
 Outputs:
   data/radar-candidates.json  merged across runs, earliest found date
                               kept, stats refreshed on each run
@@ -146,6 +156,19 @@ QUERIES = [
     "faceless history channel",
     "food history documentary",
     "invention story documentary",
+    # Widened 2026-12-05 (the Story of X lesson, founder catch):
+    # searches phrased in the words of the title skeletons the
+    # engine already tracks, above all the story of / life of
+    # skeleton. The category seeds above describe territories; they
+    # never surfaced a two video channel whose titles carry the
+    # skeleton itself ("The ENTIRE Story of Agent 47",
+    # "Story of Niko Bellic in 12 Minutes"), so the radar now hunts
+    # with the skeleton's own words as well.
+    "the entire story of",
+    "entire story of a game character",
+    "the whole story of a character",
+    "story of a character in minutes",
+    "full life story of a character",
 ]
 
 # Channels Bami removed from the target world on 2026-11-30 (same list
@@ -155,10 +178,14 @@ EXCLUDE_IDS = {
     "UC1LFwBRy9-ENQ5I20vxw08g",
     "UC-93l1ug0guTtZh0S7F7K6Q",
     "UCEHYEnOkKZJgxcGhPQvFF_Q",
+    # Magicimals, removed from the board 2026-12-05 by the founder's
+    # ruling: made for kids content, excluded by the category law.
+    "UCoytcz-q2FUpXSi-qjX8WHg",
 }
 EXCLUDE_NAMES = {
     "culture covered", "rare car storys", "mma connect",
     "robbers iq", "spacedust", "insane curiosity",
+    "magicimals",
 }
 
 # First pass category. Scored ONLY over the channel description plus its
@@ -431,9 +458,11 @@ def main():
                                      e.get("view_count") or 0)
         print(f"searched: {q} (unique channels so far: {len(found)})")
 
-    # A channel measured thin (no subscriber count, or under 3
-    # videos) is not re-pulled until THIN_RETRY_DAYS have passed;
-    # its slot stays in the backlog with the stamp on it.
+    # A channel measured thin (no subscriber count read, or no
+    # videos at all) is not re-pulled until THIN_RETRY_DAYS have
+    # passed; its slot stays in the backlog with the stamp on it.
+    # Few video channels are measured, not thinned (see the few
+    # video rule at the measurement below).
     thin_cutoff = (now - timedelta(days=THIN_RETRY_DAYS)).strftime("%Y-%m-%d")
     queue = {
         cid: slot for cid, slot in found.items()
@@ -484,6 +513,7 @@ def main():
     fast_videos = []
     for i, (cid, slot) in enumerate(pull, 1):
         st = None
+        best = None
         pull_error = None
         for _try in range(THIN_PULL_TRIES):
             try:
@@ -493,13 +523,29 @@ def main():
                 pull_error = exc
                 st = None
                 continue
+            if st["subscribers"] and (
+                    best is None
+                    or len(st["videos"]) > len(best["videos"])):
+                best = st
             if st["subscribers"] and len(st["videos"]) >= 3:
                 break
-        if pull_error is not None:
+        if best is not None:
+            st = best
+        if st is None:
             print(f"stats failed: {slot['name']}: {pull_error}")
             continue
         subs = st["subscribers"]
-        if not subs or len(st["videos"]) < 3:
+        # The few video rule (2026-12-05, the Story of X lesson):
+        # the old floor stamped every channel under 3 videos thin,
+        # so a two video channel whose one video broke out hard
+        # (232,251 views on 1,060 subscribers) could never be
+        # measured at all. A channel that reads true on subscribers
+        # and carries at least one video is now measured on the
+        # videos it has, best pull winning, and its video count
+        # rides on the candidate record below. Scale is judged at
+        # the promotion gate on that count, the way Sketch Theory
+        # Facts was held on evidence, not hidden at discovery.
+        if not subs or len(st["videos"]) < 1:
             # Thin is a measurement result, not a disappearance: the
             # slot stays in the backlog, stamped, and is retried only
             # after the wait. A zero or missing subscriber count is a
@@ -520,6 +566,7 @@ def main():
             "subscribers": st["subscribers"],
             "avg_views": st["avg_views"],
             "health": st["health"],
+            "video_count": len(st["videos"]),
             "top_video_title": st["top_video_title"],
             "top_video_views": st["top_video_views"],
             "source_query": prev.get("source_query") or slot["source_query"],

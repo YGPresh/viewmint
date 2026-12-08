@@ -52,7 +52,7 @@ export default function SubmitFlow() {
       }
     } catch {
       setFindError(
-        "The lookup did not answer just now. You can still send the channel in below and the engine will check it by hand."
+        "The lookup did not answer just now. You can still send the channel in below and we will check it by hand."
       );
     } finally {
       setFinding(false);
@@ -115,11 +115,10 @@ export default function SubmitFlow() {
   if (done) {
     return (
       <div className="panel intake-done">
-        <h2 className="panel-title">Recorded. {done.name || "The channel"} is in the measurement queue.</h2>
+        <h2 className="panel-title">Recorded. {done.name || "The channel"} is in the queue to be read.</h2>
         <p style={{ color: "var(--muted)", fontSize: 15, margin: 0 }}>
-          The data engine will pull the channel's public numbers on
-          its next grading run, the same road every channel we track
-          travels. If the channel earns a place on the index it will
+          We will pull the channel's public numbers and read them
+          the same way we read every channel here. If the channel earns a place on the index it will
           appear there with its real figures. We reply by email if we
           need anything else.
         </p>
@@ -148,7 +147,7 @@ export default function SubmitFlow() {
             id="sub-input"
             className="amount plain"
             type="text"
-            placeholder="youtube.com/@channelname"
+            placeholder="@channelname"
             value={rawInput}
             onChange={(e) => setRawInput(e.target.value)}
           />
@@ -160,13 +159,21 @@ export default function SubmitFlow() {
             {finding ? "Finding…" : "Find channel"}
           </button>
         </div>
+        {/* The disabled button names its reason from the first
+            render (Wave 5A, free roam Submit item), not only
+            after typing. */}
+        {!rawInput.trim() && !finding && (
+          <p className="w5a-reason">
+            Type a channel link, @handle or channel ID first, then this button can look it up.
+          </p>
+        )}
         {findError && <p className="status err">{findError}</p>}
 
         {findError && (
           <div className="intake-manual">
             <p className="status">
-              Send it in by channel ID instead. The engine will verify
-              the channel itself during measurement.
+              Send it in by channel ID instead. We will verify the
+              channel itself.
             </p>
             <div className="intake-row">
               <input
@@ -210,8 +217,8 @@ export default function SubmitFlow() {
               </a>
               {!channel.previewVerified && (
                 <div className="intake-preview-warn">
-                  Not read from YouTube just now. The engine will
-                  verify this channel itself.
+                  Not read from YouTube just now. We will verify
+                  this channel ourselves.
                 </div>
               )}
             </div>
@@ -268,6 +275,19 @@ export default function SubmitFlow() {
         <button className="action submit-send" onClick={send} disabled={!ready || sending}>
           {sending ? "Sending…" : "Send the channel into measurement"}
         </button>
+        {!ready && !sending && (
+          <p className="w5a-reason">
+            {!channel
+              ? "The button opens once a channel is found above."
+              : !contactName.trim()
+                ? "The button opens once your name stands above."
+                : !/.+@.+\..+/.test(email.trim())
+                  ? "The button opens once an email address that reads whole stands above."
+                  : !consent
+                    ? "The button opens once the measuring box above is ticked."
+                    : "Recording is being switched on. The button opens the moment recording is live."}
+          </p>
+        )}
         {sendError && <p className="status err">{sendError}</p>}
       </div>
     </div>

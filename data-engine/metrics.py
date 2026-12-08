@@ -16,7 +16,25 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 HISTORY = HERE / "data" / "history.jsonl"
 OUT = HERE / "data" / "metrics-latest.json"
+BOARD = HERE / "channels.json"
 RECENT_N = 8
+
+
+def board_ids():
+    """The board list (channels.json) is the one membership truth.
+    The history store is append only and honestly keeps the past
+    rows of channels that were later removed, so this layer must
+    speak only for channels that stand on the board today. Without
+    this filter, any rerun of metrics rebuilt a removed channel
+    straight back onto the board (Magicimals, removed 2026-12-05
+    by the founder's ruling, returned this way the same day).
+    Returns None when the board list cannot be read, in which case
+    no filtering happens and the old behaviour stands."""
+    try:
+        entries = json.loads(BOARD.read_text())
+        return {e["channel_id"] for e in entries}
+    except Exception:
+        return None
 
 
 def load_history():
@@ -60,8 +78,11 @@ def main():
     latest = days[latest_date]
     prev = days.get(prev_date, {}) if prev_date else {}
 
+    allowed = board_ids()
     rows = []
     for cid, rec in latest.items():
+        if allowed is not None and cid not in allowed:
+            continue
         subs = rec.get("subscribers") or 0
         avg = avg_views(rec)
         med = median_views(rec)

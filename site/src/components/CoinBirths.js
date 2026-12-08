@@ -86,6 +86,7 @@ function EvidenceStats({ evidence }) {
       {cells.map(([k, v]) => (
         <span key={k}>
           <b className="num">{v}</b>
+          {" "}
           {k}
         </span>
       ))}
@@ -118,11 +119,6 @@ function BirthCard({ birth }) {
         {birth.name}
       </Link>
       <EvidenceStats evidence={birth.evidence} />
-      {birth.evidence?.as_of && (
-        <p className="birth-asof">
-          Counted by the engine on {fmtDate(birth.evidence.as_of)}.
-        </p>
-      )}
       {born ? (
         <Link href={`/format/${birth.id}`} className="format-open">
           See the coin →
@@ -130,8 +126,8 @@ function BirthCard({ birth }) {
       ) : (
         <p className="birth-wait">
           {birth.scheduled_for
-            ? `Cleared the Spread bar. Its coin is scheduled for ${fmtDate(birth.scheduled_for)}.`
-            : "Cleared the Spread bar. Its coin is being prepared."}
+            ? `${birth.name} has spread far enough for a coin. Its coin is scheduled for ${fmtDate(birth.scheduled_for)}.`
+            : `${birth.name} has spread far enough for a coin. We are building its coin now. It will appear on the Coins page when it is ready to trade.`}
         </p>
       )}
     </article>
@@ -152,13 +148,30 @@ export function CoinBirths({ births }) {
   return (
     <section className="birth-section" aria-label="Coin births">
       <h2 className="section-title">Coin births</h2>
-      <p className="section-sub">
-        When a format or a style spreads far enough, its coin is
-        born. The birth is recorded here with the numbers that
-        earned it, and a birth appears only when the coin exists
-        on chain.
-      </p>
-      <div className="format-grid">
+      <details className="w4-fold birth-fold">
+        <summary className="w4-fold-head">
+          <span className="w4-fold-text">
+            <span className="vm-cardtitle w4-fold-name">How a coin is born</span>
+            <span className="vm-small w4-fold-summary">
+              when enough channels run one format, its coin is created
+            </span>
+          </span>
+          <span className="w4-fold-chevron" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </span>
+        </summary>
+        <div className="w4-fold-body">
+          <p>
+            When enough channels run one format, we create its coin.
+            We record the day here, with the channel count and the
+            views that earned the coin its place. A coin is only
+            listed once it truly exists.
+          </p>
+        </div>
+      </details>
+      <div className="birth-grid">
         {[...born, ...expected].map((b) => (
           <BirthCard key={b.id} birth={b} />
         ))}
@@ -196,9 +209,10 @@ export function LatestBirthStrip({ births }) {
           </span>
           <span className="birth-strip-name">{latest.name}</span>
           <span className="birth-strip-evidence">
-            {fmtInt(latest.evidence?.members)} channels ·{" "}
-            {compact(latest.evidence?.combined_views)} combined views at
-            birth
+            {fmtInt(latest.evidence?.members)}
+            {" channels · "}
+            {compact(latest.evidence?.combined_views)}
+            {" combined views at birth"}
           </span>
           <span className="birth-strip-arrow" aria-hidden="true">
             →

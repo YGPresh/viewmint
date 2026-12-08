@@ -6,14 +6,15 @@ import { LAMPORTS_PER_SOL, PublicKey } from "@solana/web3.js";
 import { TOKEN_DECIMALS } from "../config/testCoin";
 import GrowFill from "./GrowFill";
 
-// The one live coin's three facts, stated plainly at the head of
-// the /coins feature page (Redesign Plan v2, R9 and Movement 5):
-// its price, how many coins have sold, and graduation in plain
-// words. The figures are read from the coin account itself, by
-// the same read path and the same account layout the trade panel
-// below uses, so the facts and the trade box can never disagree.
-// Presentation only: this component reads, it never writes, and
-// the trade panel's behaviour is untouched.
+// The one live coin's facts, stated plainly on the /coins
+// feature page (Redesign Plan v2, R9 and Movement 5): the
+// price, the coins sold and the growth, in one compact lane
+// at the head (Dec 7, 2026, items 16 and 21). The figures
+// are read from the coin account itself, by the same read
+// path and the same account layout the trade panel below
+// uses, so the facts and the trade box can never disagree.
+// Presentation only: these components read, they never
+// write, and the trade panel's behaviour is untouched.
 
 const TOKEN_UNIT = 10 ** TOKEN_DECIMALS;
 const GRADUATION_SOL = 85;
@@ -52,7 +53,7 @@ function fmtTokens(n) {
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
-export default function CoinFacts({ coinData }) {
+function useCoinRead(coinData) {
   const { connection } = useConnection();
   const coinPda = useMemo(
     () => new PublicKey(coinData.coin_pda),
@@ -75,7 +76,7 @@ export default function CoinFacts({ coinData }) {
       } catch (e) {
         if (attempt >= 2) {
           setLoadError(
-            "The test chain is busy just now. Nothing is wrong on your side. Try again in a moment."
+            "The test network is busy just now. Nothing is wrong on your side. Try again in a moment."
           );
           return;
         }
@@ -103,6 +104,13 @@ export default function CoinFacts({ coinData }) {
     return () => clearTimeout(t);
   }, [coin, loadError]);
 
+  return { coin, loadError, readStuck, setLoadError, setReadStuck, refresh };
+}
+
+export default function CoinFacts({ coinData }) {
+  const { coin, loadError, readStuck, setLoadError, setReadStuck, refresh } =
+    useCoinRead(coinData);
+
   const graduationPct =
     coin && coin.realSol > 0
       ? Math.min((coin.realSol / GRADUATION_SOL) * 100, 100)
@@ -126,52 +134,62 @@ export default function CoinFacts({ coinData }) {
           </button>
         </p>
       )}
-      <div className="stat-grid coin-facts">
-        <div className="stat-box">
-          <div className="k">Price per 1M tokens</div>
-          <div className="v coin-price num">
+      {/* The coin facts lane (Dec 7, 2026, items 16 and 21,
+          the founder's sharpening): the three stat boxes
+          that stacked the page long are ONE lane now, a
+          single row of three equal segments at one height.
+          No segment wraps to its own row or takes full
+          width. Every figure stands exact: the price for a
+          million coins, the coins sold, and the growth
+          count against the 85 test SOL line, its hairline
+          bar and percent riding inside the third segment.
+          The growth box that stood between the chart and
+          the trade panel is gone; the growth rides here,
+          so the chart and the panel stand together. */}
+      <div className="coin-facts-lane">
+        <div className="coin-fact-seg">
+          <div className="k">Price · 1M coins</div>
+          <div className="v num">
             {coin ? (
-              `${fmtSol(coin.price * 1000000)} test SOL`
+              fmtSol(coin.price * 1000000)
             ) : (
-              <span className="fact-reading">
-                Reading the coin from the test chain…
-              </span>
+              <span className="fact-reading">Loading</span>
             )}
           </div>
+          <div className="coin-fact-sub">test SOL</div>
         </div>
-        <div className="stat-box">
-          <div className="k">Coins sold so far</div>
+        <div className="coin-fact-seg">
+          <div className="k">Coins sold</div>
           <div className="v num">
             {coin ? (
               fmtTokens(coin.tokensSold)
             ) : (
-              <span className="fact-reading">
-                Reading the coin from the test chain…
-              </span>
+              <span className="fact-reading">Loading</span>
             )}
           </div>
+          <div className="coin-fact-sub">so far</div>
         </div>
-        <div className="stat-box">
-          <div className="k">Growing up to the open market</div>
+        <div className="coin-fact-seg">
+          <div className="k">Growth</div>
           <div className="v num">
             {coin ? (
-              `${fmtSol(coin.realSol)} of 85 test SOL`
+              fmtSol(coin.realSol)
             ) : (
-              <span className="fact-reading">
-                Reading the coin from the test chain…
-              </span>
+              <span className="fact-reading">Loading</span>
             )}
           </div>
-          <div className="s">
-            When the count reaches 85 test SOL, this coin grows
-            up and moves to the open market.
-          </div>
+          <div className="coin-fact-sub">of 85 test SOL</div>
           {coin && (
-            <div className="bigbar coin-fact-bar">
-              <GrowFill
-                className="bigbar-fill"
-                pct={Math.max(graduationPct, coin.realSol > 0 ? 1.5 : 0)}
-              />
+            <div className="coin-lane-bar">
+              <span className="coin-lane-track">
+                <GrowFill
+                  className="coin-lane-fill"
+                  pct={Math.max(graduationPct, coin.realSol > 0 ? 1.5 : 0)}
+                />
+              </span>
+              <span className="coin-lane-pct num">
+                {`${graduationPct.toFixed(1)}%`}
+              </span>
             </div>
           )}
         </div>

@@ -59,7 +59,7 @@ export function IndexChart({ series, name }) {
       viewBox={`0 0 ${W} ${H}`}
       width="100%"
       role="img"
-      aria-label={`Index chart for ${name}: level ${fmtChartNum(last.value)} on the latest counted day, graduation line at 1,000`}
+      aria-label={`Index chart for ${name}: level ${fmtChartNum(last.value)} on the latest counted day, graduation line at 1,000, the level that means 100,000 views a day`}
       className="index-chart"
     >
       <line
@@ -67,7 +67,7 @@ export function IndexChart({ series, name }) {
         x2={W - padR}
         y1={H - padB}
         y2={H - padB}
-        stroke="#1e293b"
+        stroke="rgba(16, 90, 70, 0.35)"
         strokeWidth="1"
       />
       {/* The graduation line, dashed, with its plain words label. */}
@@ -92,7 +92,7 @@ export function IndexChart({ series, name }) {
       <text
         x={padL + 2}
         y={Math.max(gradY - 8, 12)}
-        fontSize="12.5"
+        fontSize="13"
         fill="#fbbf24"
         opacity="0.9"
       >
@@ -117,13 +117,13 @@ export function IndexChart({ series, name }) {
       <text
         x={Math.min(lastXY[0] + 10, W - padR)}
         y={Math.max(lastXY[1] - 10, 13)}
-        fontSize="14"
+        fontSize="13"
         fontWeight="700"
-        fill="#e8eef4"
+        fill="#f2f6f3"
       >
         {fmtChartNum(last.value)}
       </text>
-      <text x={coords[0][0]} y={H - 6} fontSize="12" fill="#8b98a9">
+      <text x={coords[0][0]} y={H - 6} fontSize="12" fill="#94a89b">
         {fmtChartDate(pts[0].date)}
       </text>
       {pts.length > 1 && (
@@ -131,12 +131,95 @@ export function IndexChart({ series, name }) {
           x={coords[coords.length - 1][0]}
           y={H - 6}
           fontSize="12"
-          fill="#8b98a9"
+          fill="#94a89b"
           textAnchor="end"
         >
           {fmtChartDate(last.date)}
         </text>
       )}
+    </svg>
+  );
+}
+
+// The Index row's speed line (Index wave, Dec 6, 2026; the
+// founder's crowned preview seven): a thin pump.fun depth
+// style line, soft gradient depth fill under it, no axes, no
+// grid, no labels. It draws the channel's SPEED from recorded
+// data only — the health series where the engine holds it,
+// otherwise the top video's gains between recorded readings,
+// lightly smoothed — never cumulative view totals. Every
+// stretch wears its own colour: emerald where the stretch
+// climbs, red where it falls; the fill and the end dot take
+// the final stretch's colour. Where no honest series exists
+// it draws nothing.
+
+const SPEED_UP = "#10b981";
+const SPEED_DOWN = "#ef4444";
+
+export function speedSeriesFor(c) {
+  const hs = c.healthSeries;
+  if (hs && hs.length >= 2) return hs.map((v) => Number(v));
+  const tvs = c.topVideoSeries;
+  if (tvs && tvs.length >= 4) {
+    const vals = tvs.slice(-15).map((p) => Number(p.v));
+    let gains = vals.slice(1).map((v, i) => v - vals[i]);
+    if (gains.length >= 6) {
+      gains = gains.map((_, i) => {
+        const win = gains.slice(Math.max(0, i - 1), i + 2);
+        return win.reduce((a, b) => a + b, 0) / win.length;
+      });
+    }
+    return gains;
+  }
+  const rv = c.recentViews || [];
+  if (rv.length >= 2) return rv.map((v) => Number(v)).reverse();
+  return [];
+}
+
+export function SpeedLine({ channel }) {
+  const vals = speedSeriesFor(channel || {});
+  if (!vals || vals.length < 2) return null;
+  const W = 226;
+  const H = 28;
+  const inset = 3;
+  const lo = Math.min(...vals);
+  const hi = Math.max(...vals);
+  const span = hi - lo || 1;
+  const pts = vals.map((v, i) => [
+    (i * W) / (vals.length - 1),
+    H - inset - ((v - lo) / span) * (H - inset * 2),
+  ]);
+  const segColors = pts
+    .slice(1)
+    .map((p, i) => (p[1] <= pts[i][1] ? SPEED_UP : SPEED_DOWN));
+  const lastColor = segColors[segColors.length - 1];
+  const line = pts.map((p) => p.map((n) => n.toFixed(1)).join(",")).join(" ");
+  const area = `${pts[0][0].toFixed(1)},${H} ${line} ${pts[pts.length - 1][0].toFixed(1)},${H}`;
+  const [ex, ey] = pts[pts.length - 1];
+  return (
+    <svg
+      viewBox={`0 0 ${W} ${H}`}
+      width="100%"
+      height={H}
+      role="img"
+      aria-label="Speed line: how fast this channel's numbers have been moving, stretch by stretch"
+      preserveAspectRatio="none"
+      className="idx-speed"
+    >
+      <polygon points={area} fill={lastColor} opacity="0.22" />
+      {pts.slice(1).map((p, i) => (
+        <line
+          key={i}
+          x1={pts[i][0]}
+          y1={pts[i][1]}
+          x2={p[0]}
+          y2={p[1]}
+          stroke={segColors[i]}
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      ))}
+      <circle cx={ex} cy={ey} r="3" fill={lastColor} />
     </svg>
   );
 }

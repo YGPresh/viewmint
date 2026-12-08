@@ -2,12 +2,12 @@ import data from "../../data/channels.json";
 import { allFormats } from "../../lib/formats";
 import SiteHead, { SiteFoot } from "../../components/SiteHead";
 import ClaimFlow from "../../components/ClaimFlow";
-import SurfaceCoach from "../../components/SurfaceCoach";
+import "../leap-w5a.css";
 
 export const metadata = {
   title: "Claim a coin · ViewMint",
   description:
-    "Own a channel on ViewMint, or created a format in a basket? Prove it, accept the Creator Terms, and your claim goes to review.",
+    "Own a channel on ViewMint, or created a format that a group of channels now runs? Prove it, accept the Creator Terms, and your claim goes to review.",
 };
 
 // The claim search runs over what the site already publishes: the
@@ -20,6 +20,7 @@ function claimData() {
     name: c.name,
     avatarUrl: c.avatarUrl || null,
     subscribers: c.subscribers ?? null,
+    viewsPerDay: c.movement?.gain24h ?? c.avgViews ?? null,
   }));
   const formats = allFormats(data).map((f) => ({
     slug: f.slug,
@@ -36,19 +37,10 @@ function claimData() {
 export default function ClaimPage() {
   const { channels, formats } = claimData();
   return (
-    <main className="wrap">
+    <main className="wrap w5a">
       <SiteHead active="claim" />
 
-      <h1 className="section-title">Claim a coin</h1>
-      <p className="section-sub">
-        Is this your channel? Or is this a format you created?
-        Show it is yours, agree to the creator rules, and we will
-        check it. Then the creator money can reach you.
-      </p>
-
       <ClaimFlow channels={channels} formats={formats} />
-
-      <SurfaceCoach surface="claim" />
 
       <p className="note">
         The full rules are in Part B of the terms page, and the

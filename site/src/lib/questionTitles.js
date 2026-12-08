@@ -22,7 +22,7 @@
 // colour and side B's title the NO family colour, the same
 // two families the price pills, the split segments and the
 // trade buttons already wear: emerald for YES, red for NO.
-export const TITLE_TONE_COLORS = { a: "#34d399", b: "#f87171" };
+export const TITLE_TONE_COLORS = { a: "#fbbf24", b: "#f87171" };
 
 export function titleSegments(m) {
   const question = m && m.question ? String(m.question) : "";
