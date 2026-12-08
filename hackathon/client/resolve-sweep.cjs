@@ -63,9 +63,10 @@ function appendLog(entry) {
 }
 
 async function main() {
-  const markets = JSON.parse(
+  const parsed = JSON.parse(
     fs.readFileSync(path.join(HACKATHON, "markets.json"), "utf8")
   );
+  const markets = parsed.markets || parsed;
   const conn = lib.connection();
   const authority = lib.WALLETS.authority();
   const client = lib.clientFor(conn, authority);
@@ -75,13 +76,13 @@ async function main() {
 
   const due = [];
   for (const m of markets) {
-    if (!m.onChain || !m.onChain.pda) continue;
-    const pda = new PublicKey(m.onChain.pda);
+    if (!m.onChain || !m.onChain.marketPda) continue;
+    const pda = new PublicKey(m.onChain.marketPda);
     const st = await client.fetchMarket(pda);
     if (!st) continue;
     if (st.resolved) continue;
     if (st.endTs.toNumber() * 1000 > Date.now()) continue;
-    due.push({ id: m.id, pda: m.onChain.pda });
+    due.push({ id: m.id, pda: m.onChain.marketPda });
   }
 
   console.log(`due for resolve: ${due.length ? due.map((d) => d.id).join(", ") : "none"}`);

@@ -1,0 +1,165 @@
+{
+  "ranAt": "2026-12-08T12:08:06.244Z",
+  "marketsCounted": 39,
+  "uniqueWallets": 5,
+  "totalTrades": 45,
+  "volumeTestUsdc": 321.802,
+  "perMarket": {
+    "M1": {
+      "signatures": 26,
+      "trades": 24
+    },
+    "M2": {
+      "signatures": 8,
+      "trades": 7
+    },
+    "W1": {
+      "signatures": 2,
+      "trades": 1
+    },
+    "W2": {
+      "signatures": 3,
+      "trades": 2
+    },
+    "W3": {
+      "signatures": 3,
+      "trades": 1
+    },
+    "D13": {
+      "signatures": 6,
+      "trades": 5
+    },
+    "L3": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "L8": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "N3": {
+      "signatures": 5,
+      "trades": 4
+    },
+    "N4": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "N5": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "N6": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "N7": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S1": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S2": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S3": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S4": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S5": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S6": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S8": {
+      "signatures": 2,
+      "trades": 1
+    },
+    "S9": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "S10": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B1": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B2": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B3": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B4": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B5": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B6": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B7": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B8": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B9": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B10": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B11": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B12": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B13": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B14": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B15": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B16": {
+      "signatures": 1,
+      "trades": 0
+    },
+    "B17": {
+      "signatures": 1,
+      "trades": 0
+    }
+  }
+}

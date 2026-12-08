@@ -1,0 +1,45 @@
+{
+  "ranAt": "2026-12-08T11:33:28.109Z",
+  "markets": {
+    "M1": {
+      "pda": "2qQHZW2psC2rFExdJqRKNFmB2yPwtGNQJo2tfzgNxUWj",
+      "side": "yes",
+      "before": {
+        "resolved": false,
+        "winningSide": 0,
+        "endTs": 1796684341
+      },
+      "sendOk": false,
+      "signature": "3ducjRV5MKnVanehHtUHamb26FFWd34B9ao66fakis6ZN5w5yqPM3mcG2MLXSGRMgoSKtGQgFGBK6YQyDsXCNos9",
+      "sendError": "Transaction was not confirmed in 180.00 seconds. It is unknown if it succeeded or failed. Check signature 3ducjRV5MKnVanehHtUHamb26FFWd34B9ao66fakis6ZN5w5yqPM3mcG2MLXSGRMgoSKtGQgFGBK6YQyDsXCNos9 using the Solana Explorer or CLI tools.",
+      "after": {
+        "resolved": true,
+        "winningSide": 1,
+        "endTs": 1796684341
+      },
+      "action": "resolved-this-run",
+      "verified": "finalized, slot 530808799, checked 2026-12-08"
+    },
+    "W3": {
+      "pda": "5nwJ2AVicQwNpwhJR8KwvZUdCTYYporZVSvqn7HCbWdT",
+      "side": "no",
+      "before": {
+        "resolved": false,
+        "winningSide": 0,
+        "endTs": 1796684341
+      },
+      "sendOk": false,
+      "signature": "5iUuU9VvyPsDbDBapQHm5x4aDEtauN9cqHXiho1Eh5njgSixHwQCmonNegy445kzsFPFALpyWb72qgxznCLvZLDt",
+      "sendError": "Transaction was not confirmed in 180.00 seconds. It is unknown if it succeeded or failed. Check signature 5iUuU9VvyPsDbDBapQHm5x4aDEtauN9cqHXiho1Eh5njgSixHwQCmonNegy445kzsFPFALpyWb72qgxznCLvZLDt using the Solana Explorer or CLI tools.",
+      "after": {
+        "resolved": true,
+        "winningSide": 2,
+        "endTs": 1796684341
+      },
+      "action": "resolved-this-run",
+      "verified": "finalized, slot 530809552, checked 2026-12-08"
+    }
+  },
+  "authority": "EXDE3fm4AX82LroHYWD3Byr5LM9vdZDqPdhbAsaaGpXo",
+  "authoritySol": 0.743188261
+}
