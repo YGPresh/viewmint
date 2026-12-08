@@ -22,6 +22,8 @@ https://viewmintapp.vercel.app/predict
 
 Every market shows its measured current value, its line, its deadline, its resolution rule and its live price read from the chain, with Buy Yes and Buy No in test mode. The channel index the markets are built on is at https://viewmintapp.vercel.app
 
+Infrastructure: Helius RPC on Devnet carries every read and trade on the site.
+
 ## What is in this repo
 
 - `site/` — the public site and the Predict demo page (Next.js). Trade surfaces, market pages, the faucet for test funds, and the wallet connect flow.
